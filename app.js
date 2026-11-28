@@ -390,7 +390,7 @@ function agencyBanner0() {
 }
 function shell(active, inner) {
   const isAdmin = state.profile?.role === 'admin';
-  const name = isAdmin ? t('adminTitle') : state.lang === 'ar' ? state.agency.name_ar || state.agency.name : state.agency.name;
+  const name = isAdmin ? t('adminTitle') : state.lang === 'ar' ? state.agency?.name_ar || state.agency?.name || '' : state.agency?.name || '';
   const link = (key, href, label, count) =>
     `<a href="${href}" ${active === key ? 'aria-current="page"' : ''}><span>${esc(label)}</span>${count ? `<span class="count">${count}</span>` : ''}</a>`;
   $app.innerHTML = `
