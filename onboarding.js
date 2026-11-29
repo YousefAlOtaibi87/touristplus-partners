@@ -19,7 +19,7 @@ export function installOnboarding(ctx) {
     companyName: 'اسم الشركة (إنجليزي) *', companyNameAr: 'اسم الشركة (عربي)', licenseNo: 'رقم الرخصة التجارية *', licenseExpiry: 'تاريخ انتهاء الرخصة *',
     docLicense: 'صورة الرخصة التجارية *', docTourism: 'ترخيص مزاولة نشاط السياحة والسفر *', docArticles: 'عقد التأسيس أو آخر عقد تعديل *', docOther: 'شهادات وتراخيص إضافية لنشاط السياحة والسفر (مثل IATA، عضوية اتحاد مكاتب السفر…) — تقدر ترفق أكثر من ملف', removeFile: 'حذف', ownerName: 'اسم صاحب الرخصة *', ownerCivil: 'الرقم المدني لصاحب الرخصة *',
     docCivil: 'صورة البطاقة المدنية (الوجهين) *', signatory: 'اسم المفوّض بالتوقيع *', docSignature: 'اعتماد توقيع المفوّض *',
-    phoneL: 'رقم الجوال *', emailCo: 'إيميل المكتب *', address: 'عنوان المكتب (المحافظة، المنطقة، القطعة، الشارع، المبنى، الدور/المكتب) *', paci: 'الرقم الآلي لعنوان المكتب *', secAddress: 'عنوان المكتب', bankName: 'اسم البنك *', holder: 'اسم الشركة كما هو مسجّل في البنك *', iban: 'رقم IBAN *', docIban: 'شهادة IBAN من البنك (لازم يكون فيها اسم الشركة كما هو مسجّل في البنك) *', bankNote: 'التحويلات تتم لهذا الحساب فقط، فتأكد إن اسم الشركة ورقم IBAN مطابقين للشهادة.',
+    phoneL: 'رقم الجوال *', igL: 'حساب إنستغرام المكتب (اختياري)', igPh: 'مثال: @youragency', errIg: 'اسم حساب إنستغرام غير صحيح. اكتبه مثل @youragency.', emailCo: 'إيميل المكتب *', address: 'عنوان المكتب (المحافظة، المنطقة، القطعة، الشارع، المبنى، الدور/المكتب) *', paci: 'الرقم الآلي لعنوان المكتب *', secAddress: 'عنوان المكتب', bankName: 'اسم البنك *', holder: 'اسم الشركة كما هو مسجّل في البنك *', iban: 'رقم IBAN *', docIban: 'شهادة IBAN من البنك (لازم يكون فيها اسم الشركة كما هو مسجّل في البنك) *', bankNote: 'التحويلات تتم لهذا الحساب فقط، فتأكد إن اسم الشركة ورقم IBAN مطابقين للشهادة.',
     uploaded: 'تم الرفع', replace: 'استبدال', view: 'عرض', saveDraft: 'حفظ كمسودة', submitApp: 'إرسال الطلب للمراجعة', draftSaved: 'تم حفظ المسودة.',
     err_incomplete: 'كمّل كل الحقول المطلوبة وارفق كل المستندات (*).', missingList: 'باقي هالحقول، ومعلّمة باللون الأحمر تحت:', err_license_expired: 'تاريخ انتهاء الرخصة المكتوب ({d}) تاريخ فات. تأكد من السنة، أو ارفق رخصة مجدّدة.', err_bad_iban: 'رقم IBAN غير صحيح. لازم يبدأ بـ KW ويكون 30 خانة.', err_bad_paci: 'الرقم الآلي غير صحيح، اكتبه أرقام فقط كما هو في شهادة العنوان.',
     fileTooBig: 'حجم الملف أكبر من 10MB.', underReview: 'طلبك تحت المراجعة. عند الموافقة المبدئية بيوصلك إيميل، ويظهر لك عقد الشراكة في نفس الصفحة لتوقّعه.',
@@ -45,7 +45,7 @@ export function installOnboarding(ctx) {
     companyName: 'Company name (English) *', companyNameAr: 'Company name (Arabic)', licenseNo: 'Commercial license no. *', licenseExpiry: 'License expiry date *',
     docLicense: 'Commercial license copy *', docTourism: 'Tourism & travel activity license *', docArticles: 'Articles of association or latest amendment *', docOther: 'Additional tourism & travel certificates and licenses (e.g. IATA, travel agencies union membership…) — you can attach several files', removeFile: 'Remove', ownerName: 'License owner name *', ownerCivil: 'Owner civil ID no. *',
     docCivil: 'Civil ID copy (both sides) *', signatory: 'Authorized signatory name *', docSignature: 'Signatory signature authorization *',
-    phoneL: 'Mobile *', emailCo: 'Agency email *', address: 'Office address (governorate, area, block, street, building, floor/office) *', paci: 'Office PACI number *', secAddress: 'Office address', bankName: 'Bank name *', holder: 'Company name as registered at the bank *', iban: 'IBAN *', docIban: 'IBAN certificate from the bank (must show the company name as registered at the bank) *', bankNote: 'Payouts go to this account only, so make sure the company name and IBAN match the certificate.',
+    phoneL: 'Mobile *', igL: 'Agency Instagram (optional)', igPh: 'e.g. @youragency', errIg: 'Invalid Instagram handle. Write it like @youragency.', emailCo: 'Agency email *', address: 'Office address (governorate, area, block, street, building, floor/office) *', paci: 'Office PACI number *', secAddress: 'Office address', bankName: 'Bank name *', holder: 'Company name as registered at the bank *', iban: 'IBAN *', docIban: 'IBAN certificate from the bank (must show the company name as registered at the bank) *', bankNote: 'Payouts go to this account only, so make sure the company name and IBAN match the certificate.',
     uploaded: 'Uploaded', replace: 'Replace', view: 'View', saveDraft: 'Save draft', submitApp: 'Submit for review', draftSaved: 'Draft saved.',
     err_incomplete: 'Fill in all required fields and attach all documents (*).', missingList: 'These are still missing (marked in red below):', err_license_expired: 'The license expiry date entered ({d}) is in the past. Check the year, or attach a renewed license.', err_bad_iban: 'Invalid IBAN. It must start with KW and be 30 characters.', err_bad_paci: 'Invalid PACI number. Enter digits only, as on the address certificate.',
     fileTooBig: 'File is larger than 10MB.', underReview: 'Your application is under review. On pre-approval you will get an email and the partnership agreement will appear on this page for you to sign.',
@@ -148,7 +148,7 @@ export function installOnboarding(ctx) {
         ${sec('secOwner', two(f('ownerName', 'owner_name', a.owner_name, 'required'), f('ownerCivil', 'owner_civil_id', a.owner_civil_id, 'dir="ltr" inputmode="numeric" maxlength="12" required'))
           + docRow('civil_id', 'docCivil') + f('expCivil', 'exp_civil_id', (a.doc_expiry || {}).civil_id, `type="date" dir="ltr" required min="${new Date().toISOString().slice(0, 10)}"`)
           + f('signatory', 'signatory_name', a.signatory_name) + docRow('signature', 'docSignature') + f('expSignature', 'exp_signature', (a.doc_expiry || {}).signature, `type="date" dir="ltr" min="${new Date().toISOString().slice(0, 10)}"`))}
-        ${sec('secContact', two(f('phoneL', 'phone', a.phone, 'dir="ltr" inputmode="tel" required'), f('emailCo', 'email', a.email, 'type="email" dir="ltr" required')))}
+        ${sec('secContact', two(f('phoneL', 'phone', a.phone, 'dir="ltr" inputmode="tel" required'), f('emailCo', 'email', a.email, 'type="email" dir="ltr" required')) + f('igL', 'instagram', a.instagram ? '@' + a.instagram : '', `dir="ltr" autocapitalize="none" placeholder="${esc(t('igPh'))}"`))}
         ${sec('secAddress', f('address', 'address', a.address, 'required') + f('paci', 'paci_no', a.paci_no, 'dir="ltr" inputmode="numeric" maxlength="10" required'))}
         ${sec('secBank', two(f('bankName', 'bank_name', a.bank_name, 'required'), f('holder', 'account_holder', a.account_holder, 'required'))
           + f('iban', 'iban', a.iban, 'dir="ltr" placeholder="KW00XXXX0000000000000000000000" maxlength="34" required') + docRow('iban_cert', 'docIban')
@@ -166,6 +166,9 @@ export function installOnboarding(ctx) {
       const row = {};
       ['company_name', 'company_name_ar', 'license_no', 'license_expiry', 'owner_name', 'owner_civil_id', 'signatory_name', 'phone', 'email', 'address', 'paci_no', 'bank_name', 'account_holder', 'iban']
         .forEach((k) => { const v = String(fd.get(k) || '').trim(); row[k] = v || null; });
+      const ig = String(fd.get('instagram') || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+      if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) throw new Error('badIg');
+      row.instagram = ig || null;
       const nd = { ...docs };
       nd.other = [...others];
       for (const inp of form.querySelectorAll('input[data-doc]')) {
@@ -203,7 +206,7 @@ export function installOnboarding(ctx) {
         viewApplication();
       } catch (ex) {
         console.error(ex);
-        toast(ex.message === 'fileTooBig' ? t('fileTooBig') : t('errGeneric'));
+        toast(ex.message === 'fileTooBig' ? t('fileTooBig') : ex.message === 'badIg' ? t('errIg') : t('errGeneric'));
         btn.disabled = false;
       }
     };
@@ -277,7 +280,7 @@ export function installOnboarding(ctx) {
           <span class="row" style="gap:8px"><span class="muted" style="font-size:13px">${a.submitted_at ? esc(fmtDate(a.submitted_at)) : ''}</span><span class="badge ${tone(a.status)}">${esc(stLabel(a))}</span></span></summary>
         <dl class="kv" style="margin-top:12px">
           ${kv('companyNameAr', a.company_name_ar)}${kv('licenseNo', a.license_no)}${kv('licenseExpiry', a.license_expiry)}${kv('ownerName', a.owner_name)}${kv('ownerCivil', a.owner_civil_id)}
-          ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${kv('emailCo', a.email)}${kv('address', a.address)}${kv('paci', a.paci_no)}${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}<dt>${esc(t('secTerms'))}</dt><dd>${a.terms_version ? esc(t('acceptedOn', { v: a.terms_version, d: a.terms_accepted_at ? fmtDate(a.terms_accepted_at) : '—', n: a.terms_signer || '—' })) : esc(t('notAccepted'))}
+          ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${kv('emailCo', a.email)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}<dt>${esc(t('secTerms'))}</dt><dd>${a.terms_version ? esc(t('acceptedOn', { v: a.terms_version, d: a.terms_accepted_at ? fmtDate(a.terms_accepted_at) : '—', n: a.terms_signer || '—' })) : esc(t('notAccepted'))}
             ${a.terms_signature ? `<div><img src="${esc(a.terms_signature)}" alt="" style="max-height:70px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-top:6px"></div>` : ''}</dd>
         </dl>
         <div class="chips">${DOCS.filter(([k]) => docs[k]).map(([k, l]) => `<button class="btn ghost small" type="button" data-view="${esc(docs[k])}">📄 ${esc(t(l).replace(' *', ''))}</button>`).join('')}
@@ -444,7 +447,7 @@ export function installOnboarding(ctx) {
           <div class="card"><h2 style="margin-bottom:8px">${esc(t('companyData'))}</h2><dl class="kv">
             ${kv('agCode', a.code)}${kv('expTourism', (a.doc_expiry || {}).tourism)}${kv('expCivil', (a.doc_expiry || {}).civil_id)}${kv('expSignature', (a.doc_expiry || {}).signature)}
             ${kv('licenseNo', a.license_no)}${kv('licenseExpiry', a.license_expiry)}${kv('ownerName', a.owner_name)}${kv('ownerCivil', a.owner_civil_id)}
-            ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${kv('address', a.address)}${kv('paci', a.paci_no)}
+            ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}
             ${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}</dl></div>
           <div class="card"><h2 style="margin-bottom:8px">${esc(t('documents'))}</h2><div class="chips">
             ${DOCS.filter(([k]) => docs[k]).map(([k, l]) => `<button class="btn ghost small" type="button" data-view="${esc(docs[k])}">📄 ${esc(t(l).replace(' *', '').split(' (')[0])}</button>`).join('')}
