@@ -14,7 +14,7 @@ import { installEvents } from './events.js?v=5';
 import { installAddons } from './addons.js?v=2';
 import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
-import { installIssue } from './issue.js?v=4';
+import { installIssue } from './issue.js?v=5';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
