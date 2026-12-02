@@ -38,7 +38,7 @@ export function install(ctx) {
     newPackage: 'عرض جديد', editPackage: 'تعديل العرض', noPackages: 'ما أضفت أي عرض للحين.', pkgTitle: 'اسم العرض', pkgDesc: 'الوصف والبرنامج',
     pkgPrice: 'السعر للشخص (د.ك)', pkgNights: 'عدد الليالي', tripType: 'نوع الرحلة', availFrom: 'متاحة من', availTo: 'متاحة إلى', pkgImage: 'صورة العرض (تظهر في شريط الإعلانات)',
     active: 'فعّالة', hidden: 'مخفية', save: 'حفظ', saved: 'تم الحفظ.', del: 'حذف', delConfirm: 'تبي تحذف هذا العرض؟', deleted: 'تم الحذف.',
-    errFields: 'كمّل الحقول المطلوبة (الاسم، الوجهة، الليالي، السعر).', perPerson: 'للشخص', uploading: 'جاري رفع الصورة…',
+    errFields: 'كمّل الحقول المطلوبة (الوجهة، الليالي، السعر).', perPerson: 'للشخص', uploading: 'جاري رفع الصورة…',
     adminTitle: 'لوحة الإدارة', navOverview: 'نظرة عامة', navPartners: 'الشركاء', navAllBookings: 'كل الحجوزات',
     st_travelers: 'المسافرين', st_partners: 'الشركاء الفعّالين', st_requests: 'طلبات السفر', st_open: 'طلبات مفتوحة', st_offers: 'العروض', st_bookings: 'الحجوزات',
     st_packages: 'العروض الخاصة', st_paid: 'إجمالي المدفوع', st_commission: 'إجمالي العمولات',
@@ -82,7 +82,7 @@ export function install(ctx) {
     newPackage: 'New offer', editPackage: 'Edit offer', noPackages: 'You have not added any offers yet.', pkgTitle: 'Offer name', pkgDesc: 'Description & itinerary',
     pkgPrice: 'Price per person (KWD)', pkgNights: 'Nights', tripType: 'Trip type', availFrom: 'Available from', availTo: 'Available until', pkgImage: 'Offer image (shown in the banner)',
     active: 'Active', hidden: 'Hidden', save: 'Save', saved: 'Saved.', del: 'Delete', delConfirm: 'Delete this offer?', deleted: 'Deleted.',
-    errFields: 'Fill in the required fields (name, destination, nights, price).', perPerson: 'per person', uploading: 'Uploading image…',
+    errFields: 'Fill in the required fields (destination, nights, price).', perPerson: 'per person', uploading: 'Uploading image…',
     adminTitle: 'Admin', navOverview: 'Overview', navPartners: 'Partners', navAllBookings: 'All bookings',
     st_travelers: 'Travelers', st_partners: 'Active partners', st_requests: 'Trip requests', st_open: 'Open requests', st_offers: 'Offers', st_bookings: 'Bookings',
     st_packages: 'Special offers', st_paid: 'Total paid', st_commission: 'Total commission',
@@ -152,7 +152,7 @@ export function install(ctx) {
     const cards = (data || []).map((p) => `<div class="card rfq offer-card">
       <a href="#/package/${p.id}" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px">
         ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:12px">` : `<div class="offer-cover"><span>⚡ ${esc(place(p.destination))}</span></div>`}
-        <div class="row between"><span class="dest">${esc(p.title)}</span>${status(p)}</div>
+        <div class="row between"><span class="dest">${esc(p.destination || p.title)}</span>${status(p)}</div>
         <div class="muted" style="font-size:14px">${esc(place(p.destination))} · ${esc(t('type_' + p.trip_type))} · ${esc(t('nights', { n: p.nights }))}</div>
         <div class="foot"><span><b>${esc(money(p.price))}</b> <span class="muted">${esc(t('perPerson'))}</span></span><span class="muted">${esc(t('bookingsN', { n: nBk(p.id) }))}</span></div>
       </a>
@@ -220,14 +220,13 @@ export function install(ctx) {
       <a class="back" href="#/packages">${rtl ? '›' : '‹'} ${esc(t('back'))}</a>
       <div class="top"><h1>${esc(id === 'new' ? t('newPackage') : t('editPackage'))}</h1></div>
       <form id="pkg-form" data-keep class="card" style="display:flex;flex-direction:column;gap:14px;max-width:760px" novalidate>
-        ${field(t('pkgTitle') + ' *', `<input name="title" required maxlength="120" value="${esc(p.title)}">`)}
         <div class="row" style="gap:12px;align-items:flex-start">
           <div class="grow">${field(t('destination') + ' *', `<input name="destination" required value="${esc(p.destination)}" placeholder="Istanbul">`)}</div>
           <div class="grow">${field(t('tripType'), `<select name="trip_type">${TYPES.map((x) => `<option value="${x}" ${p.trip_type === x ? 'selected' : ''}>${esc(t('type_' + x))}</option>`).join('')}</select>`)}</div>
         </div>
         <div class="row" style="gap:12px;align-items:flex-start">
-          <div class="grow">${field(t('pkgNights') + ' *', `<input name="nights" type="number" min="1" max="60" required value="${esc(p.nights)}" dir="ltr">`)}</div>
-          <div class="grow">${field(t('pkgPrice') + ' *', `<input name="price" type="number" min="1" step="0.001" required value="${esc(p.price)}" dir="ltr">`)}</div>
+          <div class="grow">${field(t('pkgNights') + ' *', `<select name="nights" required dir="ltr">${Array.from({ length: 30 }, (_, i) => i + 1).map((n) => `<option value="${n}" ${Number(p.nights) === n ? 'selected' : ''}>${n}</option>`).join('')}</select>`)}</div>
+          <div class="grow">${field(t('pkgPrice') + ' *', `<input name="price" type="text" inputmode="decimal" autocomplete="off" required value="${esc(p.price)}" placeholder="350" dir="ltr">`)}</div>
         </div>
         <fieldset style="border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:600;color:#3C4E50;margin-bottom:6px">${esc(t('includes'))}</legend>
           <div class="chips">${SERVICES.map((s) => `<label class="chip ${inc.has(s) ? 'on' : ''}"><input type="checkbox" name="inc" value="${s}" ${inc.has(s) ? 'checked' : ''}> ${esc(t('svc_' + s))}</label>`).join('')}</div></fieldset>
@@ -257,13 +256,13 @@ export function install(ctx) {
       const f = new FormData(form);
       const err = document.getElementById('pkg-err');
       const row = {
-        title: String(f.get('title') || '').trim(), destination: String(f.get('destination') || '').trim(), trip_type: f.get('trip_type'),
-        nights: Number(f.get('nights')), price: Number(f.get('price')), includes: f.getAll('inc'),
+        title: String(f.get('destination') || '').trim(), destination: String(f.get('destination') || '').trim(), trip_type: f.get('trip_type'),
+        nights: Number(f.get('nights')), price: Number(String(f.get('price') || '').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g, '.').replace(/[^0-9.]/g, '')), includes: f.getAll('inc'),
         airline: String(f.get('airline') || '').trim() || null, hotel: String(f.get('hotel') || '').trim() || null,
         hotel_stars: f.get('hotel_stars') ? Number(f.get('hotel_stars')) : null, description: String(f.get('description') || '').trim() || null,
         available_from: f.get('available_from') || null, available_to: f.get('available_to') || null, active: !!f.get('active'),
       };
-      if (row.title.length < 3 || !row.destination || !(row.nights >= 1) || !(row.price > 0)) { err.textContent = t('errFields'); err.hidden = false; return; }
+      if (!row.destination || !(row.nights >= 1) || !(row.price > 0)) { err.textContent = t('errFields'); err.hidden = false; return; }
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       try {
