@@ -12,7 +12,7 @@ export function installIssue(ctx) {
     hName: 'اسم الفندق', hConf: 'رقم تأكيد الفندق', hRoom: 'نوع الغرفة وعددها', hIn: 'تاريخ الدخول', hOut: 'تاريخ الخروج', hBoard: 'الوجبات', hCancel: 'سياسة الإلغاء',
     b_ro: 'بدون وجبات', b_bb: 'شامل الإفطار', b_hb: 'إفطار وعشاء', b_fb: 'ثلاث وجبات', b_ai: 'شامل كلياً',
     c_ref: 'قابل للاسترداد', c_non: 'غير قابل للاسترداد',
-    fPnr: 'رقم الحجز (PNR)', fOut: 'رحلة الذهاب', fRet: 'رحلة العودة', fAir: 'شركة الطيران', fCab: 'درجة المقعد', cab_economy: 'سياحية', cab_premium: 'سياحية مميزة', cab_business: 'رجال الأعمال', cab_first: 'الأولى', fNo: 'رقم الرحلة', fDate: 'التاريخ', fTime: 'وقت الإقلاع', fBag: 'الأمتعة', bChk: 'أمتعة الشحن (لا يُسمح بها داخل الطائرة)', bCab: 'حقيبة المقصورة (يُسمح بها مع المسافر داخل الطائرة)', bCnt: 'العدد لكل مسافر', bKg: 'الوزن المسموح للقطعة', bNone: 'بدون', kg: 'kg', fPax: 'اسم المسافر كما في الجواز', fTicket: 'رقم التذكرة',
+    fPnr: 'رقم الحجز (PNR)', fOut: 'رحلة الذهاب', fRet: 'رحلة العودة', fAir: 'شركة الطيران', fCab: 'درجة المقعد', cab_economy: 'سياحية', cab_premium: 'سياحية مميزة', cab_business: 'رجال الأعمال', cab_first: 'الأولى', fNo: 'رقم الرحلة', fDate: 'التاريخ', fTime: 'وقت الإقلاع', fBag: 'الأمتعة', bChk: 'أمتعة الشحن (لا يُسمح بها داخل الطائرة)', bCab: 'حقيبة المقصورة (يُسمح بها مع المسافر داخل الطائرة)', bCnt: 'العدد لكل مسافر', bKg: 'الوزن المسموح للقطعة', bNone: 'بدون', bTotal: 'إجمالي وزن', bFare: 'نوع تذكرة الطيران (يعبّي الأوزان الرسمية للشركة)', bFareOther: 'غير ذلك (أعبّيها بنفسي)', bFareNote: 'الأوزان من الموقع الرسمي للشركة للوجهات خارج الأمريكتين وأفريقيا. تأكد منها على التذكرة.', kg: 'kg', fPax: 'اسم المسافر كما في الجواز', fTicket: 'رقم التذكرة',
     x_transfers: 'التوصيل (من وين لوين، التاريخ)', x_tours: 'الجولات (الأسماء والتواريخ)', x_visa: 'التأشيرة (النوع ورقمها)', x_insurance: 'تأمين السفر (الشركة ورقم الوثيقة)',
     k_hotel: 'تأكيد الفندق', k_ticket: 'التذاكر الإلكترونية', k_transfers: 'تأكيد التوصيل', k_tours: 'تأكيد الجولات', k_visa: 'التأشيرة', k_insurance: 'وثيقة التأمين', k_other: 'ملف آخر',
     isAttach: 'إرفاق ملف', isFileHint: 'PDF أو صورة، حتى 10 ميغا', isFileBad: 'نوع الملف لازم PDF أو صورة وحجمه أقل من 10 ميغا.', isUploaded: 'تم رفع الملف', isRemove: 'حذف', isOpen: 'فتح',
@@ -28,7 +28,7 @@ export function installIssue(ctx) {
     hName: 'Hotel name', hConf: 'Hotel confirmation number', hRoom: 'Room type and count', hIn: 'Check-in', hOut: 'Check-out', hBoard: 'Meals', hCancel: 'Cancellation policy',
     b_ro: 'Room only', b_bb: 'Breakfast', b_hb: 'Half board', b_fb: 'Full board', b_ai: 'All inclusive',
     c_ref: 'Refundable', c_non: 'Non-refundable',
-    fPnr: 'Booking reference (PNR)', fOut: 'Outbound flight', fRet: 'Return flight', fAir: 'Airline', fCab: 'Cabin', cab_economy: 'Economy', cab_premium: 'Premium Economy', cab_business: 'Business', cab_first: 'First', fNo: 'Flight number', fDate: 'Date', fTime: 'Departure time', fBag: 'Baggage', bChk: 'Checked baggage (not allowed in the cabin)', bCab: 'Cabin bag (allowed on board with the traveler)', bCnt: 'Pieces per traveler', bKg: 'Allowed weight per piece', bNone: 'None', kg: 'kg', fPax: 'Passenger name as in passport', fTicket: 'Ticket number',
+    fPnr: 'Booking reference (PNR)', fOut: 'Outbound flight', fRet: 'Return flight', fAir: 'Airline', fCab: 'Cabin', cab_economy: 'Economy', cab_premium: 'Premium Economy', cab_business: 'Business', cab_first: 'First', fNo: 'Flight number', fDate: 'Date', fTime: 'Departure time', fBag: 'Baggage', bChk: 'Checked baggage (not allowed in the cabin)', bCab: 'Cabin bag (allowed on board with the traveler)', bCnt: 'Pieces per traveler', bKg: 'Allowed weight per piece', bNone: 'None', bTotal: 'Total weight', bFare: 'Fare type (fills the airline\'s official allowance)', bFareOther: 'Other (I\'ll fill it in)', bFareNote: 'Allowances from the airline\'s official site, for routes outside the Americas and Africa. Check them on the ticket.', kg: 'kg', fPax: 'Passenger name as in passport', fTicket: 'Ticket number',
     x_transfers: 'Transfers (from, to, date)', x_tours: 'Tours (names and dates)', x_visa: 'Visa (type and number)', x_insurance: 'Travel insurance (company and policy number)',
     k_hotel: 'Hotel confirmation', k_ticket: 'E-tickets', k_transfers: 'Transfer confirmation', k_tours: 'Tour confirmation', k_visa: 'Visa', k_insurance: 'Insurance policy', k_other: 'Other file',
     isAttach: 'Attach file', isFileHint: 'PDF or image, up to 10 MB', isFileBad: 'The file must be a PDF or image under 10 MB.', isUploaded: 'File uploaded', isRemove: 'Remove', isOpen: 'Open',
@@ -64,18 +64,28 @@ export function installIssue(ctx) {
     return `<fieldset class="f" style="border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;grid-column:1/-1"><legend style="font-weight:700;padding:0 4px">${esc(label)} *</legend>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label class="f">${esc(t('fAir'))} *<select name="${key}_air" data-air="${key}" ${ro ? 'disabled' : ''}>${airOpts(air)}</select></label>${input(key + '_no', t('fNo'), no, { ltr: true, max: 12, ro })}${input(key + '_date', t('fDate'), d || defDate || '', { type: 'date', ro })}${input(key + '_time', t('fTime'), tm, { type: 'time', ro })}<label class="f">${esc(t('fCab'))} *<select name="${key}_cab" ${ro ? 'disabled' : ''}><option value=""></option>${['economy', 'premium', 'business', 'first'].map((c) => `<option value="${c}" ${(cab || defCab) === c ? 'selected' : ''}>${esc(t('cab_' + c))}</option>`).join('')}</select></label></div></fieldset>`;
   };
-  // Baggage: picked, not typed. Stored as "شحن: 2 × 23 kg · مقصورة: 1 × 7 kg" (count 0 → "بدون").
-  const BAG = { chk: { cnt: [0, 1, 2, 3, 4], kg: [15, 20, 23, 25, 30, 32, 35, 40, 46] }, cab: { cnt: [0, 1, 2], kg: [5, 7, 8, 10, 12, 15] } };
+  // Baggage: picked, not typed. Stored as "شحن: 2 × 23 kg · مقصورة: 1 × 7 kg" (count 0 → "بدون", count T → "إجمالي 30 kg" for weight-concept fares).
+  const BAG = { chk: { cnt: [0, 1, 2, 3, 4, 'T'], kg: [15, 20, 23, 25, 30, 32, 35, 40, 46, 50, 60] }, cab: { cnt: [0, 1, 2, 'T'], kg: [5, 7, 8, 10, 11, 12, 14, 15] } };
+  // Official free allowances per airline, cabin and fare type (weight-concept routes, i.e. not to/from the Americas or Africa).
+  // [label, checked count, checked kg, cabin count, cabin kg]. Sources: each airline's own baggage / fare-family page (checked Dec 2026).
+  const FARES = {
+    KU: { economy: [['Economy Zero Bag', 0, '', 1, 7], ['Economy Saver', 1, 32, 1, 7], ['Economy', 2, 23, 1, 7]], business: [['Business', 2, 32, 1, 11]], first: [['First / Royal', 3, 32, 1, 11]] },
+    EK: { economy: [['Economy Special', 'T', 20, 1, 7], ['Economy Saver', 'T', 25, 1, 7], ['Economy Flex', 'T', 30, 1, 7], ['Economy Flex Plus', 'T', 35, 1, 7]], premium: [['Premium Economy', 'T', 35, 1, 7]], business: [['Business', 'T', 40, 2, 7]], first: [['First', 'T', 50, 2, 7]] },
+    QR: { economy: [['Economy Lite', 'T', 20, 1, 7], ['Economy Classic', 'T', 25, 1, 7], ['Economy Convenience', 'T', 30, 1, 7], ['Economy Comfort', 'T', 35, 1, 7]], business: [['Business', 'T', 40, 'T', 15]], first: [['First Elite', 'T', 50, 'T', 15]] },
+    EY: { economy: [['Economy Basic', 0, '', 1, 7], ['Economy Value', 'T', 25, 1, 7], ['Economy Comfort', 'T', 30, 1, 7], ['Economy Deluxe', 'T', 40, 1, 7]] },
+    J9: { economy: [['Economy Light', 0, '', 1, 7], ['Economy Value', 1, 20, 1, 7], ['Economy Extra', 'T', 30, 1, 7]], business: [['Business', 'T', 60, 'T', 15]] },
+    SV: { economy: [['Guest Saver', 0, '', 1, 7], ['Guest Flex', 2, 23, 1, 7]], business: [['Business Semi Flex / Flex', 2, 32, 2, 7]], first: [['First Flex', 2, 32, 2, 7]] },
+  };
   const parseBag = (v) => {
-    const one = (word) => { const m = String(v || '').match(new RegExp(word + ':\\s*(?:(\\d+)\\s*×\\s*(\\d+)|(بدون))')); return m ? (m[3] ? { cnt: '0', kg: '' } : { cnt: m[1], kg: m[2] }) : { cnt: '', kg: '' }; };
+    const one = (word) => { const m = String(v || '').match(new RegExp(word + ':\\s*(?:(\\d+)\\s*×\\s*(\\d+)|(بدون)|إجمالي\\s*(\\d+))')); return m ? (m[3] ? { cnt: '0', kg: '' } : m[4] ? { cnt: 'T', kg: m[4] } : { cnt: m[1], kg: m[2] }) : { cnt: '', kg: '' }; };
     return { chk: one('شحن'), cab: one('مقصورة') };
   };
-  const opts = (list, v, unit) => `<option value=""></option>${list.map((n) => `<option value="${n}" ${String(v) === String(n) ? 'selected' : ''}>${n === 0 && !unit ? esc(t('bNone')) : n}${unit ? ' ' + esc(t('kg')) : ''}</option>`).join('')}`;
+  const opts = (list, v, unit) => `<option value=""></option>${list.map((n) => `<option value="${n}" ${String(v) === String(n) ? 'selected' : ''}>${n === 0 && !unit ? esc(t('bNone')) : n === 'T' ? esc(t('bTotal')) : n}${unit ? ' ' + esc(t('kg')) : ''}</option>`).join('')}`;
   const bagFields = (value, ro) => {
     const b = parseBag(value);
     const box = (k, label) => `<fieldset class="f" style="border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;grid-column:1/-1"><legend style="font-weight:700;padding:0 4px">${esc(label)} *</legend>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px"><label class="f">${esc(t('bCnt'))} *<select name="bag_${k}_cnt" ${ro ? 'disabled' : ''}>${opts(BAG[k].cnt, b[k].cnt)}</select></label><label class="f">${esc(t('bKg'))} *<select name="bag_${k}_kg" ${ro ? 'disabled' : ''}>${opts(BAG[k].kg, b[k].kg, true)}</select></label></div></fieldset>`;
-    return box('chk', t('bChk')) + box('cab', t('bCab'));
+    return `<label class="f" id="bag-fare-wrap" style="grid-column:1/-1" hidden>${esc(t('bFare'))}<select id="bag-fare" ${ro ? 'disabled' : ''}></select><span class="muted" style="font-size:12px">${esc(t('bFareNote'))}</span></label>` + box('chk', t('bChk')) + box('cab', t('bCab'));
   };
   const select = (name, label, value, list, prefix, ro) => `<label class="f">${esc(label)} *<select name="${esc(name)}" ${ro ? 'disabled' : ''}><option value=""></option>${list.map((v) => `<option value="${v}" ${value === v ? 'selected' : ''}>${esc(t(prefix + v))}</option>`).join('')}</select></label>`;
 
@@ -142,6 +152,26 @@ export function installIssue(ctx) {
       const code = (sel.value.match(/\(([A-Z0-9]{2})\)$/) || [])[1];
       if (no && code && !no.value.trim()) { no.value = code; no.focus(); }
     }));
+    // Fare type → official allowance of the outbound airline and cabin.
+    const fareSel = document.getElementById('bag-fare');
+    const fareList = () => {
+      const code = (String(document.querySelector('[name="out_air"]')?.value || '').match(/\(([A-Z0-9]{2})\)$/) || [])[1];
+      return (FARES[code] || {})[document.querySelector('[name="out_cab"]')?.value || ''] || [];
+    };
+    const refreshFares = () => {
+      if (!fareSel) return;
+      const list = fareList();
+      document.getElementById('bag-fare-wrap').hidden = !list.length;
+      fareSel.innerHTML = `<option value=""></option>${list.map((f, i) => `<option value="${i}">${esc(f[0])}</option>`).join('')}<option value="x">${esc(t('bFareOther'))}</option>`;
+    };
+    const setSel = (n, v) => { const el = document.querySelector(`[name="${n}"]`); if (el) el.value = String(v); };
+    if (fareSel) fareSel.onchange = () => {
+      const f = fareList()[Number(fareSel.value)];
+      if (!f || fareSel.value === '' || fareSel.value === 'x') return;
+      setSel('bag_chk_cnt', f[1]); setSel('bag_chk_kg', f[2]); setSel('bag_cab_cnt', f[3]); setSel('bag_cab_kg', f[4]);
+    };
+    ['out_air', 'out_cab'].forEach((n) => document.querySelector(`[name="${n}"]`)?.addEventListener('change', refreshFares));
+    refreshFares();
 
     const collect = () => {
       const val = (el, n) => String(el.querySelector(`[name="${n}"]`)?.value || '').trim();
@@ -149,7 +179,7 @@ export function installIssue(ctx) {
       const fe = document.getElementById('is-flight');
       const legVal = (k) => { const a = [val(fe, k + '_air'), val(fe, k + '_no').toUpperCase(), val(fe, k + '_date'), val(fe, k + '_time'), val(fe, k + '_cab')]; return a.every(Boolean) ? a.join(' · ') : ''; };
       const bagVal = () => {
-        const one = (k, word) => { const c = val(fe, `bag_${k}_cnt`), w = val(fe, `bag_${k}_kg`); if (c === '0') return `${word}: بدون`; return c && w ? `${word}: ${c} × ${w} kg` : ''; };
+        const one = (k, word) => { const c = val(fe, `bag_${k}_cnt`), w = val(fe, `bag_${k}_kg`); if (c === '0') return `${word}: بدون`; if (c === 'T') return w ? `${word}: إجمالي ${w} kg` : ''; return c && w ? `${word}: ${c} × ${w} kg` : ''; };
         const a = one('chk', 'شحن'), b = one('cab', 'مقصورة');
         return a && b ? `${a} · ${b}` : '';
       };
