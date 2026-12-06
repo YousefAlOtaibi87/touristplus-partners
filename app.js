@@ -800,6 +800,31 @@ async function viewRequest(id) {
         if (u?.signedUrl) window.open(u.signedUrl, '_blank', 'noopener');
       }));
     }
+    if (body && (r.services || []).includes('visa')) {
+      const ar = state.lang !== 'en';
+      const [{ data: vr }, { data: vis }] = await Promise.all([
+        sb.from('visa_requirements').select('parents').eq('offer_id', live.id).maybeSingle(),
+        sb.from('visa_info').select('*').eq('offer_id', live.id),
+      ]);
+      const nm = (id) => (pax || []).find((p) => p.id === id)?.full_name || '—';
+      body.insertAdjacentHTML('beforeend', `<h3 style="margin:14px 0 6px">${ar ? 'بيانات طلب التأشيرة' : 'Visa application details'}</h3>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="vr-parents" style="width:auto" ${vr?.parents ? 'checked' : ''}> ${ar ? 'التأشيرة تطلب أسماء الوالدين (يُطلب من المسافر شهادة الميلاد)' : 'This visa needs the parents\' names (traveler must attach a birth certificate)'}</label>
+        ${(vis || []).length ? `<div class="tbl-wrap"><table><thead><tr><th>${ar ? 'المسافر' : 'Traveler'}</th><th>${ar ? 'آخر ثلاث دول' : 'Last three countries'}</th><th>${ar ? 'الأب' : 'Father'}</th><th>${ar ? 'الأم' : 'Mother'}</th><th></th></tr></thead><tbody>
+        ${vis.map((v) => `<tr><td dir="ltr">${esc(nm(v.booking_traveler_id))}</td><td>${(v.last_trips || []).map((tp) => `${esc(tp.country)}${tp.date ? ` <span dir="ltr">(${esc(tp.date)})</span>` : ''}`).join('، ') || '—'}</td><td>${esc(v.father_name || '—')}</td><td>${esc(v.mother_name || '—')}</td>
+        <td>${v.birth_cert_path ? `<button class="btn ghost small" type="button" data-bc="${esc(v.birth_cert_path)}">${ar ? 'شهادة الميلاد' : 'Birth certificate'}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+        : `<p class="muted" style="margin:6px 0 0">${ar ? 'المسافر ما عبّى بيانات التأشيرة للحين.' : 'The traveler has not filled in the visa details yet.'}</p>`}
+        <p class="muted" style="font-size:12px;margin:6px 0 0">${ar ? 'قبول التأشيرة أو رفضها قرار خاص بالسفارة وحدها.' : 'Visa approval or refusal is decided by the embassy alone.'}</p>`);
+      body.querySelectorAll('[data-bc]').forEach((b4) => (b4.onclick = async () => {
+        const { data: u } = await sb.storage.from('passports').createSignedUrl(b4.dataset.bc, 300);
+        if (u?.signedUrl) window.open(u.signedUrl, '_blank', 'noopener');
+      }));
+      const cb = document.getElementById('vr-parents');
+      if (cb) cb.onchange = async () => {
+        const { error: er } = await sb.rpc('agency_set_visa_parents', { p_offer: live.id, p_on: cb.checked });
+        if (er) { cb.checked = !cb.checked; return toast(t('errGeneric')); }
+        toast(cb.checked ? (ar ? 'تم، ووصل للمسافر إشعار.' : 'Saved. The traveler was notified.') : (ar ? 'تم' : 'Saved'));
+      };
+    }
   }
 }
 
