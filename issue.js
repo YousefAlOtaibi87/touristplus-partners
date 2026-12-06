@@ -6,6 +6,12 @@ import { AIRLINES } from './airlines.js?v=1';
 export function installIssue(ctx) {
   const { sb, state, t, esc, shell, toast, place, STR } = ctx;
   Object.assign(STR.ar, {
+    erTitle: 'طلبات خدمات إضافية من المسافر', erNone: 'ما في طلبات خدمات إضافية.', erPrice: 'السعر الإجمالي (د.ك)', erNote: 'ملاحظة للمسافر (اختياري)',
+    erQuote: 'أرسل السعر', erDecline: 'اعتذار', erConfirm: 'تأكيد الخدمة', erDetails: 'تفاصيل الخدمة المؤكدة (الوقت، المكان، رقم التأكيد…)',
+    erHint: 'المسافر يقدر يطلب خدمات إضافية من مكتبكم لين تاريخ عودته. الطلب يوصل لكم بس، والتواصل يكون من خلال المنصة.',
+    er_transfer: 'مواصلات', er_tour: 'جولة', er_night: 'ليلة إضافية', er_insurance: 'تأمين', er_visa: 'تأشيرة', er_other: 'خدمة أخرى',
+    ers_requested: 'ينتظر سعركم', ers_quoted: 'أُرسل السعر', ers_accepted: 'وافق المسافر · بانتظار الدفع', ers_paid: 'مدفوع · أكّد الخدمة', ers_confirmed: 'مؤكدة',
+    ers_declined: 'اعتذرتم', ers_rejected: 'رفضها المسافر', ers_cancelled: 'ألغاها المسافر', erSent: 'تم', erBad: 'تأكد من السعر والتفاصيل.',
     isTitle: 'إصدار الحجز', isBtn: 'إصدار الحجز', isView: 'تفاصيل الحجز',
     isSub: 'عبّ تفاصيل الحجز المؤكد وارفق ملفات التأكيد. كل الحقول والملفات مطلوبة قبل التأكيد. المسافر يستلم قسيمة باسم ذا تورست بلس بدون اسم المكتب، وملفاتك تروح لإدارة المنصة فقط.',
     isHotel: 'الفندق', isFlight: 'الطيران', isExtras: 'الخدمات الإضافية', isFiles: 'الملفات المرفقة',
@@ -22,6 +28,12 @@ export function installIssue(ctx) {
     m_hotel: 'تفاصيل الفندق', m_file_hotel: 'ملف تأكيد الفندق', m_file_ticket: 'ملف التذاكر', m_flight_tickets: 'اسم ورقم التذكرة لكل مسافر',
   });
   Object.assign(STR.en, {
+    erTitle: 'Extra service requests from the traveler', erNone: 'No extra service requests.', erPrice: 'Total price (KWD)', erNote: 'Note to the traveler (optional)',
+    erQuote: 'Send price', erDecline: 'Decline', erConfirm: 'Confirm service', erDetails: 'Confirmed service details (time, place, confirmation number…)',
+    erHint: 'The traveler can request extra services from your agency until the return date. Requests reach you only; all contact goes through the platform.',
+    er_transfer: 'Transfer', er_tour: 'Tour', er_night: 'Extra night', er_insurance: 'Insurance', er_visa: 'Visa', er_other: 'Other service',
+    ers_requested: 'Awaiting your price', ers_quoted: 'Price sent', ers_accepted: 'Accepted · awaiting payment', ers_paid: 'Paid · confirm the service', ers_confirmed: 'Confirmed',
+    ers_declined: 'Declined by you', ers_rejected: 'Rejected by traveler', ers_cancelled: 'Cancelled by traveler', erSent: 'Done', erBad: 'Check the price and details.',
     isTitle: 'Issue booking', isBtn: 'Issue booking', isView: 'Booking details',
     isSub: 'Enter the confirmed booking details and attach the confirmation files. Every field and file is required before confirming. The traveler gets a TheTouristPlus voucher without your agency name; your files go to the platform admin only.',
     isHotel: 'Hotel', isFlight: 'Flights', isExtras: 'Extra services', isFiles: 'Attached files',
@@ -94,10 +106,11 @@ export function installIssue(ctx) {
     // One RPC for agency and admin: the admin can't read offers directly.
     const { data: o, error } = await sb.rpc('booking_context', { p_offer: offerId });
     if (error || !o) return shell(admin ? 'allbookings' : 'bookings', `<p class="notice bad">${esc(t('errGeneric'))}</p>`);
-    const [{ data: b, error: e1 }, { data: files, error: e2 }, { data: miss, error: e3 }] = await Promise.all([
+    const [{ data: b, error: e1 }, { data: files, error: e2 }, { data: miss, error: e3 }, { data: xr }] = await Promise.all([
       sb.from('bookings').select('*').eq('offer_id', offerId).maybeSingle(),
       sb.from('booking_files').select('*').eq('offer_id', offerId).order('created_at'),
       sb.rpc('booking_missing', { p_offer: offerId }),
+      sb.from('extra_requests').select('*').eq('offer_id', offerId).order('created_at', { ascending: false }),
     ]);
     // Without these the form would look empty / not issued and could be saved over the real details.
     if (e1 || e2 || e3) return shell(admin ? 'allbookings' : 'bookings', `<p class="notice bad">${esc(t('errGeneric'))}</p>`);
@@ -137,6 +150,18 @@ export function installIssue(ctx) {
         ${ro ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f">${esc(t('isAttach'))}<select id="is-kind">${kinds.map((k) => `<option value="${k}">${esc(t('k_' + k))}</option>`).join('')}</select></label>
           <input id="is-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><span class="muted" style="font-size:12px">${esc(t('isFileHint'))}</span></div>`}
       </section>
+      ${issued ? `<section class="card" style="display:grid;gap:10px;margin-top:14px"><h2 style="margin:0">${esc(t('erTitle'))}</h2><p class="muted" style="margin:0;font-size:13px">${esc(t('erHint'))}</p>
+        ${(xr || []).length ? (xr || []).map((x) => `<div style="border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px" data-xr="${esc(x.id)}">
+          <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(t('er_' + x.kind))}</b><span class="badge">${esc(t('ers_' + x.status))}</span></div>
+          <div style="white-space:pre-wrap">${esc(x.details)}</div>
+          ${x.price ? `<div><b dir="ltr">${esc(Number(x.price).toFixed(3))} KWD</b>${x.agency_note ? ` · ${esc(x.agency_note)}` : ''}</div>` : ''}
+          ${x.confirm_details ? `<div class="notice good" style="margin:0;white-space:pre-wrap">${esc(x.confirm_details)}</div>` : ''}
+          ${admin ? '' : ['requested', 'quoted'].includes(x.status) ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end">
+            <label class="f">${esc(t('erPrice'))}<input name="xr_price" type="text" inputmode="decimal" dir="ltr" value="${x.price ? esc(x.price) : ''}"></label>
+            <label class="f">${esc(t('erNote'))}<input name="xr_note" maxlength="300" value="${esc(x.agency_note || '')}"></label></div>
+            <div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="btn ghost small" data-xr-decline>${esc(t('erDecline'))}</button><button type="button" class="btn small" data-xr-quote>${esc(t('erQuote'))}</button></div>`
+          : x.status === 'paid' ? `<label class="f">${esc(t('erDetails'))}<textarea name="xr_details" rows="3" maxlength="2000"></textarea></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn small" data-xr-confirm>${esc(t('erConfirm'))}</button></div>` : ''}
+        </div>`).join('') : `<p class="muted" style="margin:0">${esc(t('erNone'))}</p>`}</section>` : ''}
       ${ro ? '' : `<p class="muted" style="font-size:13px">${esc(t('isNote'))}</p>
       <div id="is-miss">${missing.length ? `<p class="notice bad" style="margin:0"><b>${esc(t('isMissing'))}</b> ${missing.map((m) => esc(missLabel(m))).join('، ')}</p>` : `<p class="notice good" style="margin:0">${esc(t('isReady'))}</p>`}</div>
       <div class="row" style="gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="btn ghost" id="is-save">${esc(t('isSave'))}</button><button type="button" class="btn" id="is-issue">${esc(t('isIssue'))}</button></div>`}`);
@@ -146,6 +171,15 @@ export function installIssue(ctx) {
       if (er || !s?.signedUrl) return toast(t('errGeneric'));
       window.open(s.signedUrl, '_blank', 'noopener');
     }));
+    // Extra service requests: price, decline, confirm after payment.
+    const num = (v) => Number(String(v || '').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g, '.').replace(/[^0-9.]/g, ''));
+    document.querySelectorAll('[data-xr]').forEach((box) => {
+      const id = box.dataset.xr, v = (n) => box.querySelector(`[name="${n}"]`)?.value || '';
+      const run = async (fn, args) => { const { error: er } = await sb.rpc(fn, args); if (er) return toast(/bad_price|missing_details/.test(er.message) ? t('erBad') : t('errGeneric')); toast(t('erSent')); viewIssue(offerId); };
+      box.querySelector('[data-xr-quote]')?.addEventListener('click', () => { const pr = num(v('xr_price')); if (!(pr > 0)) return toast(t('erBad')); run('agency_quote_extra', { p_id: id, p_price: pr, p_note: v('xr_note') }); });
+      box.querySelector('[data-xr-decline]')?.addEventListener('click', () => run('agency_decline_extra', { p_id: id, p_note: v('xr_note') }));
+      box.querySelector('[data-xr-confirm]')?.addEventListener('click', () => { if (v('xr_details').trim().length < 3) return toast(t('erBad')); run('agency_confirm_extra', { p_id: id, p_details: v('xr_details') }); });
+    });
     if (ro) return;
     document.querySelectorAll('[data-air]').forEach((sel) => sel.addEventListener('change', () => {
       const no = document.querySelector(`[name="${sel.dataset.air}_no"]`);
