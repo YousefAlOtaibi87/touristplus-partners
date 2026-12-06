@@ -281,7 +281,7 @@ export function install(ctx) {
         location.hash = '#/packages';
       } catch (ex) {
         console.error(ex);
-        err.textContent = t('errGeneric'); err.hidden = false; btn.disabled = false;
+        err.textContent = /terms_outdated/.test(String(ex?.message)) ? (state.lang === 'en' ? 'Submitting offers is paused until you sign the new version of the agreement.' : 'تقديم العروض متوقف حتى التوقيع على النسخة الجديدة من العقد.') : t('errGeneric'); err.hidden = false; btn.disabled = false;
       }
     };
     const del = document.getElementById('pkg-del');

@@ -1,12 +1,12 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { install } from './extra.js?v=55';
+import { install } from './extra.js?v=56';
 import { AIRLINES } from './airlines.js?v=1';
 import { setupSuggest, airlineField, hotelField } from './suggest.js?v=1';
 // Departure cities a traveler can pick in the app (IATA code). Requests from older app versions are Kuwait.
 const ORIGINS = { KWI: ['الكويت', 'Kuwait'], RUH: ['الرياض', 'Riyadh'], JED: ['جدة', 'Jeddah'], DMM: ['الدمام', 'Dammam'], MED: ['المدينة المنورة', 'Madinah'], DXB: ['دبي', 'Dubai'], AUH: ['أبوظبي', 'Abu Dhabi'], SHJ: ['الشارقة', 'Sharjah'], DOH: ['الدوحة', 'Doha'], BAH: ['البحرين', 'Bahrain'], MCT: ['مسقط', 'Muscat'] };
 const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[document.documentElement.lang === 'ar' ? 0 : 1]} (${c || 'KWI'})` : c; };
 import { installOnboarding } from './onboarding.js?v=26';
-import { installTerms } from './terms.js?v=20';
+import { installTerms } from './terms.js?v=21';
 import { installEsim } from './esim.js?v=3';
 import { installControl } from './control.js?v=16';
 import { installInsights } from './insights.js?v=1';
@@ -726,7 +726,7 @@ async function viewRequest(id) {
       : await sb.from('offers').insert({ ...row, rfq_id: r.id, agency_id: state.agency.id });
     if (res.error) {
       const m = String(res.error.message || '');
-      err.textContent = m.includes('max_offers') ? t('errMaxOffers') : m.includes('wanted_hotel_first') ? t('errWantedFirst') : m.includes('multi_city') ? t('errMultiCity') : /validity/.test(m) ? t('errValidity') : t('errGeneric');
+      err.textContent = m.includes('terms_outdated') ? (state.lang === 'en' ? 'Submitting offers is paused until you sign the new version of the agreement.' : 'تقديم العروض متوقف حتى التوقيع على النسخة الجديدة من العقد.') : m.includes('max_offers') ? t('errMaxOffers') : m.includes('wanted_hotel_first') ? t('errWantedFirst') : m.includes('multi_city') ? t('errMultiCity') : /validity/.test(m) ? t('errValidity') : t('errGeneric');
       err.hidden = false; of.querySelector('[type=submit]').disabled = false; return;
     }
     toast(editing ? t('offerUpdated') : t('offerSent'));
