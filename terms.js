@@ -8,7 +8,7 @@ export function installTerms(ctx) {
   Object.assign(STR.ar, {
     accTitle: 'الاتفاقية المحدّثة — الإصدار {v}', accSub: 'أهم التحديثات: طلب الخدمات الإضافية بعد الحجز بعمولة 10% (المادة 5 مكرر)، والعرض الأول يكون للفندق اللي اختاره المسافر مع حد أقصى 3 عروض، والطلب يبقى مفتوح للعروض لين قبول المسافر أو انتهاء المدة (المادة 3)، والعروض بدون اسم، وإضافة أوزان الأمتعة للتفاصيل الإلزامية، وحفظ مستندات الحجز لدى المنصة، وإغلاق المحادثة بعد يوم عودة المسافر (المادة 5).',
     accSigner: 'اسم المفوَّض بالتوقيع', accConfirm: 'أقرّ بصفتي المفوَّض بالتوقيع عن المكتب بالاطلاع على الاتفاقية المحدّثة والموافقة عليها، وأن لهذا التوقيع الإلكتروني حجية التوقيع.', accBtn: 'توقيع الاتفاقية المحدّثة', accDone: 'تم توقيع الاتفاقية المحدّثة.',
-    accBanner: 'صدر الإصدار {v} من اتفاقية الشراكة. وقّعه عشان تقدر تقدّم عروض جديدة وتنشر عروض خاصة؛ تقديم العروض متوقف لين التوقيع.', accReview: 'مراجعة وتوقيع', accSigned: 'وقّعتم على الإصدار {v} من الاتفاقية.',
+    accBanner: 'صدر الإصدار {v} من اتفاقية الشراكة. تقديم العروض متوقف حتى التوقيع على النسخة الجديدة من العقد.', accReview: 'مراجعة وتوقيع', accSigned: 'وقّعتم على الإصدار {v} من الاتفاقية.',
     navTerms: 'الاتفاقية', termsTitle: 'اتفاقية الشراكة', termsVersion: 'النسخة {v}', termsPublished: 'نُشرت {d}',
     termsAccept: 'أقرّ بأنني اطّلعت على اتفاقية الشراكة (النسخة {v})، وأوافق عليها نيابةً عن المكتب، وأن لهذا التوقيع الإلكتروني حجية التوقيع.',
     termsSigner: 'اسم المفوَّض بالتوقيع على الاتفاقية *', secTerms: 'اتفاقية الشراكة والتوقيع الإلكتروني', err_terms_required: 'يجب الموافقة على اتفاقية الشراكة وكتابة اسم المفوَّض والتوقيع قبل إرسال الطلب.',
@@ -30,7 +30,7 @@ export function installTerms(ctx) {
   Object.assign(STR.en, {
     accTitle: 'Updated agreement — version {v}', accSub: 'Key updates: extra services after booking at a 10% commission (Article 5 bis); the first offer must be for the traveler\'s chosen hotel, up to 3 offers, and a request stays open until the traveler accepts an offer or the offer window ends (Article 3); offers have no name; baggage allowance is now a required detail; booking documents are kept by the platform; the chat closes after the traveler\'s return day (Article 5).',
     accSigner: 'Authorized signatory', accConfirm: 'As the agency’s authorized signatory, I have read and accept the updated agreement; this electronic signature has the effect of a signature.', accBtn: 'Sign the updated agreement', accDone: 'Updated agreement signed.',
-    accBanner: 'Version {v} of the partnership agreement is out. Sign it to send new offers and special offers; new offers are paused until you sign.', accReview: 'Review & sign', accSigned: 'You signed version {v} of the agreement.',
+    accBanner: 'Version {v} of the partnership agreement is out. Submitting offers is paused until you sign the new version of the agreement.', accReview: 'Review & sign', accSigned: 'You signed version {v} of the agreement.',
     navTerms: 'Agreement', termsTitle: 'Partnership agreement', termsVersion: 'Version {v}', termsPublished: 'Published {d}',
     termsAccept: 'I confirm I have read the partnership agreement (version {v}) and accept it on behalf of the agency; this electronic signature has the effect of a signature.',
     termsSigner: 'Name of the authorized signatory *', secTerms: 'Partnership agreement & e-signature', err_terms_required: 'You must accept the agreement, enter the signatory name and sign before submitting.',

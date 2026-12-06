@@ -726,7 +726,7 @@ async function viewRequest(id) {
       : await sb.from('offers').insert({ ...row, rfq_id: r.id, agency_id: state.agency.id });
     if (res.error) {
       const m = String(res.error.message || '');
-      err.textContent = m.includes('terms_outdated') ? (state.lang === 'en' ? 'A new version of the partnership agreement is out. Sign it from the Agreement page to send new offers.' : 'صدرت نسخة جديدة من اتفاقية الشراكة. وقّعها من صفحة الاتفاقية عشان تقدر تقدّم عروض جديدة.') : m.includes('max_offers') ? t('errMaxOffers') : m.includes('wanted_hotel_first') ? t('errWantedFirst') : m.includes('multi_city') ? t('errMultiCity') : /validity/.test(m) ? t('errValidity') : t('errGeneric');
+      err.textContent = m.includes('terms_outdated') ? (state.lang === 'en' ? 'Submitting offers is paused until you sign the new version of the agreement.' : 'تقديم العروض متوقف حتى التوقيع على النسخة الجديدة من العقد.') : m.includes('max_offers') ? t('errMaxOffers') : m.includes('wanted_hotel_first') ? t('errWantedFirst') : m.includes('multi_city') ? t('errMultiCity') : /validity/.test(m) ? t('errValidity') : t('errGeneric');
       err.hidden = false; of.querySelector('[type=submit]').disabled = false; return;
     }
     toast(editing ? t('offerUpdated') : t('offerSent'));

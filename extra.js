@@ -281,7 +281,7 @@ export function install(ctx) {
         location.hash = '#/packages';
       } catch (ex) {
         console.error(ex);
-        err.textContent = /terms_outdated/.test(String(ex?.message)) ? (state.lang === 'en' ? 'A new version of the partnership agreement is out. Sign it from the Agreement page to publish new special offers.' : 'صدرت نسخة جديدة من اتفاقية الشراكة. وقّعها من صفحة الاتفاقية عشان تقدر تنشر عروض خاصة جديدة.') : t('errGeneric'); err.hidden = false; btn.disabled = false;
+        err.textContent = /terms_outdated/.test(String(ex?.message)) ? (state.lang === 'en' ? 'Submitting offers is paused until you sign the new version of the agreement.' : 'تقديم العروض متوقف حتى التوقيع على النسخة الجديدة من العقد.') : t('errGeneric'); err.hidden = false; btn.disabled = false;
       }
     };
     const del = document.getElementById('pkg-del');
