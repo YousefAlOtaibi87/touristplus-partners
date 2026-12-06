@@ -771,7 +771,7 @@ async function viewRequest(id) {
       if (!body) return;
       inp.value = '';
       const { error } = await sb.from('messages').insert({ offer_id: live.id, body, sender_role: 'agency' });
-      if (error) { inp.value = body; return toast(t('errGeneric')); }
+      if (error) { if (/chat_closed/.test(error.message)) return toast(state.lang === 'en' ? 'This chat closed after the traveler\'s return date.' : 'انتهت المحادثة بعد تاريخ عودة المسافر.'); inp.value = body; return toast(t('errGeneric')); }
       loadChat(live.id);
     };
   }
