@@ -111,11 +111,6 @@ export function install(ctx) {
   const isLive = (p) => p.active && p.review_status !== 'rejected' && p.featured_until && Date.parse(p.featured_until) >= Date.now();
 
   async function startPromo(pkgId, btn, plan = 'month') {
-    const T = ctx.terms;
-    if (T?.latestTermsStatus) {
-      const st = await T.latestTermsStatus();
-      if (st.needs) return T.openAcceptDialog(() => startPromo(pkgId, btn, plan));
-    }
     if (btn) btn.disabled = true;
     toast(t('payOpening'));
     const { data, error } = await sb.functions.invoke('promo-pay', { body: { package_id: pkgId, plan } });
@@ -123,11 +118,6 @@ export function install(ctx) {
     location.href = data.url;
   }
   async function founderPublish(pkgId, btn) {
-    const T = ctx.terms;
-    if (T?.latestTermsStatus) {
-      const st = await T.latestTermsStatus();
-      if (st.needs) return T.openAcceptDialog(() => founderPublish(pkgId, btn));
-    }
     if (btn) btn.disabled = true;
     const { data, error } = await sb.rpc('founder_publish', { p_package: pkgId });
     if (error) { if (btn) btn.disabled = false; return toast(t('errGeneric')); }
