@@ -8,13 +8,13 @@ const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[docum
 import { installOnboarding } from './onboarding.js?v=26';
 import { installTerms } from './terms.js?v=21';
 import { installEsim } from './esim.js?v=3';
-import { installControl } from './control.js?v=16';
+import { installControl } from './control.js?v=17';
 import { installInsights } from './insights.js?v=1';
 import { installEvents } from './events.js?v=5';
 import { installAddons } from './addons.js?v=2';
 import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
-import { installIssue } from './issue.js?v=6';
+import { installIssue } from './issue.js?v=7';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
