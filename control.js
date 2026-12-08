@@ -20,7 +20,7 @@ export function installControl(ctx) {
     sCols: ['الوقت', 'المصدر', 'النوع', 'المرجع'], al_MISMATCH: 'مبلغ أو مرجع غير مطابق', al_BAD_SIGNATURE: 'توقيع Webhook غير صحيح', al_UNKNOWN_INVOICE: 'فاتورة غير معروفة', al_rate_limited: 'محاولات دفع كثيرة', al_error: 'خطأ', al_settle_error: 'خطأ في تأكيد الدفع',
     sAdminsWarn: 'تأكد إن كل حسابات الإدارة مفعّل فيها التحقق بخطوتين (2FA).',
     fWeek: 'أسبوعي (7 أيام)', fMonth: 'شهري (30 يوم)', fQuarter: 'فصلي (90 يوم)',
-    fExtraRate: 'عمولة الخدمات الإضافية بعد الحجز %', fPromoBox: 'العروض الخاصة', fPlans: 'رسوم الإعلان (د.ك)', fPromoRates: 'العمولة %', fPromo: 'العادية', fFounders: 'الفترة التمهيدية (أول 3 شهور)', fMaxOffers: 'أقصى عدد خيارات أسعار لكل مكتب في الطلب', fFreeShare: 'تمويل الليلة المجانية: % من عمولة المنصة', fFreeShareNote: 'قيمة الليلة المجانية لا تتجاوز هذه النسبة من عمولة المنصة على الحجزين (حجز الاستحقاق + حجز الاستخدام)، فلا تدفع المنصة أكثر مما كسبت. 0 = إيقاف البرنامج.', fTesters: 'إيميلات المجربين لبوابة الدفع (وحد بكل سطر)',
+    fExtraRate: 'عمولة الخدمات الإضافية بعد الحجز %', fExtraPkgRate: 'عمولة الخدمات الإضافية لحجوزات العروض الخاصة %', rsTitle: 'مستوى تعامل المكاتب والرد على المسافرين (آخر 90 يوم)', rsSub: 'المحادثات تُحسب من رسالة المسافر لين أول رد من المكتب. «بدون رد» = رسالة مرّ عليها أكثر من 24 ساعة بدون رد. الفترة التمهيدية ما تنطبق على الخدمات الإضافية.', rsAgency: 'المكتب', rsChats: 'محادثات', rsTurns: 'رسائل المسافرين', rsAvg: 'متوسط الرد', rsMed: 'الرد المعتاد', rs1h: 'خلال ساعة', rsNo: 'بدون رد', rsExtra: 'تسعير الخدمات الإضافية', rsLast: 'آخر رد', rsLevel: 'المستوى', lvGood: 'ممتاز', lvOk: 'جيد', lvSlow: 'بطيء', lvNone: 'لا توجد بيانات', rsMin: 'د', rsHr: 'س', fPromoBox: 'العروض الخاصة', fPlans: 'رسوم الإعلان (د.ك)', fPromoRates: 'العمولة %', fPromo: 'العادية', fFounders: 'الفترة التمهيدية (أول 3 شهور)', fMaxOffers: 'أقصى عدد خيارات أسعار لكل مكتب في الطلب', fFreeShare: 'تمويل الليلة المجانية: % من عمولة المنصة', fFreeShareNote: 'قيمة الليلة المجانية لا تتجاوز هذه النسبة من عمولة المنصة على الحجزين (حجز الاستحقاق + حجز الاستخدام)، فلا تدفع المنصة أكثر مما كسبت. 0 = إيقاف البرنامج.', fTesters: 'إيميلات المجربين لبوابة الدفع (وحد بكل سطر)',
     fTestersNote: 'هذولي بس يقدرون يدفعون في الوضع التجريبي (مع حسابات الإدارة).', fIntro: 'تفعيل الفترة التمهيدية للمكاتب (عمولة مخفضة بعد تفعيل العقد)', fIntroRate: 'عمولة الفترة التمهيدية %', fIntroDays: 'مدة الفترة التمهيدية (بالأيام)', fIntroNote: 'تطبَّق على حجوزات طلبات الأسعار من تاريخ تفعيل عقد المكتب، وبعد انتهاء المدة ترجع نسبة العقد (10%) تلقائياً. مكاتب في الفترة الحين: {n}. تمديد أو تقليل المدة لمكتب معيّن من صفحة الشركاء.', e_bad_intro_days: 'مدة الفترة التمهيدية بين 0 و 730 يوم.', fWa: 'تسجيل الدخول برقم الهاتف في التطبيق (الرمز يوصل على الواتساب)', fWaNote: 'لا تفعّله إلا بعد موافقة Meta على رقم الواتساب وقالب رمز الدخول (otp_login) وإضافة المفاتيح، وإلا ما بيوصل الرمز للمسافر.', fSave: 'حفظ الإعدادات', fSaved: 'تم حفظ الإعدادات.', fConfirm: 'تأكيد حفظ الإعدادات؟ التغيير يطبّق فوراً على التطبيق والبوابة.',
     fNotice: '⚠️ حسب الاتفاقية: أي تعديل على الرسوم أو العمولة يُبلَّغ للشركاء قبل 30 يوم من تطبيقه.',
     e_bad_fee: 'الرسوم لازم تكون بين 0 و 1000 د.ك.', e_bad_commission: 'العمولة لازم تكون بين 0 و 30%.', e_bad_max_offers: 'أقصى عدد الخيارات بين 1 و 10.', e_bad_limit: 'حد الليلة المجانية غير صحيح.', e_bad_email: 'في إيميل غير صحيح.', e_too_many_testers: 'الحد الأقصى 20 إيميل.',
@@ -47,7 +47,7 @@ export function installControl(ctx) {
     sCols: ['Time', 'Source', 'Type', 'Reference'], al_MISMATCH: 'Amount or reference mismatch', al_BAD_SIGNATURE: 'Bad webhook signature', al_UNKNOWN_INVOICE: 'Unknown invoice', al_rate_limited: 'Too many payment attempts', al_error: 'Error', al_settle_error: 'Payment confirmation error',
     sAdminsWarn: 'Make sure every admin account has two-factor authentication (2FA) on.',
     fWeek: 'Weekly (7 days)', fMonth: 'Monthly (30 days)', fQuarter: 'Quarterly (90 days)',
-    fExtraRate: 'Extra services after booking commission %', fPromoBox: 'Special offers', fPlans: 'Listing fees (KWD)', fPromoRates: 'Commission %', fPromo: 'Standard', fFounders: 'Introductory period (first 3 months)', fMaxOffers: 'Max price options per agency per request', fFreeShare: 'Free night funding: % of platform commission', fFreeShareNote: 'The free night never exceeds this share of the platform commission on the two bookings (earning + using). 0 = program off.', fTesters: 'Payment tester emails (one per line)',
+    fExtraRate: 'Extra services after booking commission %', fExtraPkgRate: 'Extra services on special-offer bookings commission %', rsTitle: 'Agency responsiveness to travelers (last 90 days)', rsSub: 'Measured from a traveler message to the agency\'s first reply. "No reply" = a message older than 24 hours with no answer. The introductory period does not apply to extra services.', rsAgency: 'Agency', rsChats: 'Chats', rsTurns: 'Traveler messages', rsAvg: 'Avg reply', rsMed: 'Typical reply', rs1h: 'Within 1h', rsNo: 'No reply', rsExtra: 'Extra-service quote', rsLast: 'Last reply', rsLevel: 'Level', lvGood: 'Excellent', lvOk: 'Good', lvSlow: 'Slow', lvNone: 'No data', rsMin: 'min', rsHr: 'h', fPromoBox: 'Special offers', fPlans: 'Listing fees (KWD)', fPromoRates: 'Commission %', fPromo: 'Standard', fFounders: 'Introductory period (first 3 months)', fMaxOffers: 'Max price options per agency per request', fFreeShare: 'Free night funding: % of platform commission', fFreeShareNote: 'The free night never exceeds this share of the platform commission on the two bookings (earning + using). 0 = program off.', fTesters: 'Payment tester emails (one per line)',
     fTestersNote: 'Only these (plus admins) can pay while in test mode.', fIntro: 'Enable the introductory period for agencies (reduced commission after contract activation)', fIntroRate: 'Introductory commission %', fIntroDays: 'Introductory period (days)', fIntroNote: 'Applies to request bookings from the agency’s contract activation date; the contract rate (10%) returns automatically afterwards. Agencies in the period now: {n}. Extend or shorten it per agency from the Partners page.', e_bad_intro_days: 'Introductory period must be 0–730 days.', fWa: 'Phone number sign-in in the app (code sent on WhatsApp)', fWaNote: 'Turn on only after Meta approves the WhatsApp number and the sign-in template (otp_login) and the keys are added, or travelers will not receive the code.', fSave: 'Save settings', fSaved: 'Settings saved.', fConfirm: 'Save the settings? Changes apply to the app and portal immediately.',
     fNotice: '⚠️ Per the agreement: any change to fees or commission must be notified to partners 30 days before it applies.',
     e_bad_fee: 'Fees must be between 0 and 1000 KWD.', e_bad_commission: 'Commission must be between 0 and 30%.', e_bad_max_offers: 'Max options must be 1–10.', e_bad_limit: 'Invalid free night cap.', e_bad_email: 'An email is invalid.', e_too_many_testers: 'Maximum 20 emails.',
@@ -173,7 +173,7 @@ export function installControl(ctx) {
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">${fld(t('fWeek'), n('week', plan('week'), '0.001', 0, 1000))}${fld(t('fMonth'), n('month', plan('month'), '0.001', 0, 1000))}${fld(t('fQuarter'), n('quarter', plan('quarter'), '0.001', 0, 1000))}</div>
           <b style="font-size:14px">${esc(t('fPromoRates'))}</b>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">${fld(t('fPromo'), n('promo_commission', st.promo_commission, '0.1', 0, 30))}${fld(t('fFounders'), n('founders_commission', st.founders_commission, '0.1', 0, 30))}<div></div></div></fieldset>
-        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fMaxOffers'), n('max_offers', st.max_offers, '1', 1, 10))}</div>${st.extra_commission === undefined ? '' : `<div class="grow">${fld(t('fExtraRate'), n('extra_commission', st.extra_commission, '0.1', 0, 50))}</div>`}
+        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fMaxOffers'), n('max_offers', st.max_offers, '1', 1, 10))}</div>${st.extra_commission === undefined ? '' : `<div class="grow">${fld(t('fExtraRate'), n('extra_commission', st.extra_commission, '0.1', 0, 50))}</div>`}${st.extra_package_commission === undefined ? '' : `<div class="grow">${fld(t('fExtraPkgRate'), n('extra_package_commission', st.extra_package_commission, '0.1', 0, 50))}</div>`}
           </div>
         ${st.intro_days === undefined ? '' : `<label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" name="intro_enabled" style="width:auto" ${st.intro_enabled ? 'checked' : ''}> 🎁 ${esc(t('fIntro'))}</label>
         <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fIntroRate'), n('intro_commission', st.intro_commission, '0.1', 0, 30))}</div>
@@ -217,6 +217,7 @@ export function installControl(ctx) {
         if (ed) { const k = +ed.dataset.holEdit, h = holList[k]; holEdit = k; nm.value = h.name; fr.value = h.from; to.value = h.to; add.textContent = t('wHolSave'); holRender(); nm.focus(); }
       });
     }
+    loadResponsiveness();
     document.getElementById('cp-form').onsubmit = async (e) => {
       e.preventDefault();
       if (!confirm(t('fConfirm'))) return;
@@ -224,7 +225,7 @@ export function installControl(ctx) {
       const p = {
         plans: { week: +f.get('week'), month: +f.get('month'), quarter: +f.get('quarter') },
         promo_commission: +f.get('promo_commission'), founders_commission: +f.get('founders_commission'),
-        max_offers: parseInt(f.get('max_offers'), 10), ...(f.has('extra_commission') ? { extra_commission: +f.get('extra_commission') } : {}), 
+        max_offers: parseInt(f.get('max_offers'), 10), ...(f.has('extra_commission') ? { extra_commission: +f.get('extra_commission') } : {}), ...(f.has('extra_package_commission') ? { extra_package_commission: +f.get('extra_package_commission') } : {}), 
         ...(f.has('intro_days') ? { intro_enabled: f.get('intro_enabled') === 'on', intro_commission: +f.get('intro_commission'), intro_days: parseInt(f.get('intro_days'), 10) } : {}),
         ...(f.has('free_night_nights') ? { free_night_enabled: f.get('free_night_enabled') === 'on', free_night_nights: parseInt(f.get('free_night_nights'), 10), free_night_days: parseInt(f.get('free_night_days'), 10),
           free_night_share: +f.get('free_night_share'), free_night_block_weekend: f.get('free_night_block_weekend') === 'on', free_night_block_holidays: f.get('free_night_block_holidays') === 'on',
@@ -241,6 +242,25 @@ export function installControl(ctx) {
       toast(t('fSaved'));
       viewControl();
     };
+  }
+
+  // Agency responsiveness: how fast each agency answers travelers in chat.
+  async function loadResponsiveness() {
+    const { data, error } = await sb.rpc('admin_agency_responsiveness');
+    const main = document.querySelector('main.main') || document.getElementById('app');
+    if (!main || error) return;
+    const dur = (m) => m == null ? '—' : m < 60 ? `${Math.round(m)} ${t('rsMin')}` : `${(m / 60).toFixed(1)} ${t('rsHr')}`;
+    const level = (r) => !Number(r.traveler_turns) ? ['', t('lvNone')]
+      : (Number(r.median_reply_min) <= 60 && Number(r.unanswered) === 0) ? ['good', t('lvGood')]
+      : (Number(r.median_reply_min) <= 240 && Number(r.unanswered) <= 1) ? ['', t('lvOk')] : ['bad', t('lvSlow')];
+    const rows = (data || []).map((r) => { const lv = level(r); return `<tr><td><b>${esc(r.agency_name || '')}</b> <span class="muted" dir="ltr">${esc(r.agency_code || '')}</span></td>
+      <td><span class="badge ${lv[0]}">${esc(lv[1])}</span></td><td>${esc(r.chats)}</td><td>${esc(r.traveler_turns)}</td>
+      <td>${esc(dur(r.median_reply_min))}</td><td>${esc(dur(r.avg_reply_min))}</td><td>${r.within_1h_pct == null ? '—' : esc(r.within_1h_pct) + '%'}</td>
+      <td>${Number(r.unanswered) ? `<b style="color:var(--bad)">${esc(r.unanswered)}</b>` : '0'}</td>
+      <td>${r.extra_quote_avg_hrs == null ? '—' : esc(r.extra_quote_avg_hrs) + ' ' + esc(t('rsHr'))}</td><td>${r.last_reply ? esc(when(r.last_reply)) : '—'}</td></tr>`; }).join('');
+    main.insertAdjacentHTML('beforeend', `<section class="card" style="margin-top:16px"><h2 style="margin:0 0 4px">${esc(t('rsTitle'))}</h2><p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('rsSub'))}</p>
+      <div class="tbl-wrap"><table><thead><tr><th>${esc(t('rsAgency'))}</th><th>${esc(t('rsLevel'))}</th><th>${esc(t('rsChats'))}</th><th>${esc(t('rsTurns'))}</th><th>${esc(t('rsMed'))}</th><th>${esc(t('rsAvg'))}</th><th>${esc(t('rs1h'))}</th><th>${esc(t('rsNo'))}</th><th>${esc(t('rsExtra'))}</th><th>${esc(t('rsLast'))}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="10" class="muted">${esc(t('lvNone'))}</td></tr>`}</tbody></table></div></section>`);
   }
 
   return { viewControl };

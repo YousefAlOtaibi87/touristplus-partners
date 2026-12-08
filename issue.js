@@ -7,7 +7,7 @@ export function installIssue(ctx) {
   const { sb, state, t, esc, shell, toast, place, STR } = ctx;
   Object.assign(STR.ar, {
     erTitle: 'طلبات خدمات إضافية من المسافر', erNone: 'ما في طلبات خدمات إضافية.', erPrice: 'السعر الإجمالي (د.ك)', erNote: 'ملاحظة للمسافر (اختياري)',
-    erQuote: 'أرسل السعر', erDecline: 'اعتذار', erConfirm: 'تأكيد الخدمة', erDetails: 'تفاصيل الخدمة المؤكدة (الوقت، المكان، رقم التأكيد…)',
+    erQuote: 'أرسل السعر', erDecline: 'اعتذار', erConfirm: 'تأكيد الخدمة', erDetails: 'تفاصيل الخدمة المؤكدة (الوقت، المكان، رقم التأكيد…)', erProof: 'مستند تأكيد الخدمة وسعرها', erProofHint: 'إلزامي مثل باقي الحجوزات (PDF أو صورة، 10MB كحد أقصى). يبقى محفوظ عندنا للمطابقة، والمسافر توصله فاتورة باسم التطبيق.', erProofNeed: 'أرفق مستند تأكيد الخدمة وسعرها، واكتب التفاصيل.', erProofOpen: 'مستند التأكيد', erRate: 'عمولة المنصة على هذي الخدمة', erNoPromo: 'الفترة التمهيدية ما تنطبق على الخدمات الإضافية.',
     erHint: 'المسافر يقدر يطلب خدمات إضافية من مكتبكم لين تاريخ عودته. الطلب يوصل لكم بس، والتواصل يكون من خلال المنصة.',
     er_transfer: 'مواصلات', er_tour: 'جولة', er_night: 'ليلة إضافية', er_insurance: 'تأمين', er_visa: 'تأشيرة', er_other: 'خدمة أخرى',
     ers_requested: 'ينتظر سعركم', ers_quoted: 'أُرسل السعر', ers_accepted: 'وافق المسافر · بانتظار الدفع', ers_paid: 'مدفوع · أكّد الخدمة', ers_confirmed: 'مؤكدة',
@@ -29,7 +29,7 @@ export function installIssue(ctx) {
   });
   Object.assign(STR.en, {
     erTitle: 'Extra service requests from the traveler', erNone: 'No extra service requests.', erPrice: 'Total price (KWD)', erNote: 'Note to the traveler (optional)',
-    erQuote: 'Send price', erDecline: 'Decline', erConfirm: 'Confirm service', erDetails: 'Confirmed service details (time, place, confirmation number…)',
+    erQuote: 'Send price', erDecline: 'Decline', erConfirm: 'Confirm service', erDetails: 'Confirmed service details (time, place, confirmation number…)', erProof: 'Document confirming the service and its price', erProofHint: 'Required, like every booking (PDF or image, max 10MB). It stays on file with us for reconciliation; the traveler gets an invoice in the app\'s name.', erProofNeed: 'Attach the document confirming the service and its price, and write the details.', erProofOpen: 'Confirmation document', erRate: 'Platform commission on this service', erNoPromo: 'The introductory period does not apply to extra services.',
     erHint: 'The traveler can request extra services from your agency until the return date. Requests reach you only; all contact goes through the platform.',
     er_transfer: 'Transfer', er_tour: 'Tour', er_night: 'Extra night', er_insurance: 'Insurance', er_visa: 'Visa', er_other: 'Other service',
     ers_requested: 'Awaiting your price', ers_quoted: 'Price sent', ers_accepted: 'Accepted · awaiting payment', ers_paid: 'Paid · confirm the service', ers_confirmed: 'Confirmed',
@@ -155,12 +155,14 @@ export function installIssue(ctx) {
           <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(t('er_' + x.kind))}</b><span class="badge">${esc(t('ers_' + x.status))}</span></div>
           <div style="white-space:pre-wrap">${esc(x.details)}</div>
           ${x.price ? `<div><b dir="ltr">${esc(Number(x.price).toFixed(3))} KWD</b>${x.agency_note ? ` · ${esc(x.agency_note)}` : ''}</div>` : ''}
+          ${x.commission_rate != null ? `<div class="muted" style="font-size:13px">${esc(t('erRate'))}: <b dir="ltr">${esc(Number(x.commission_rate))}%</b> · ${esc(t('erNoPromo'))}</div>` : ''}
           ${x.confirm_details ? `<div class="notice good" style="margin:0;white-space:pre-wrap">${esc(x.confirm_details)}</div>` : ''}
+          ${x.proof_path ? `<div><button type="button" class="btn ghost small" data-open="${esc(x.proof_path)}">📎 ${esc(t('erProofOpen'))}: ${esc(x.proof_name || '')}</button></div>` : ''}
           ${admin ? '' : ['requested', 'quoted'].includes(x.status) ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end">
             <label class="f">${esc(t('erPrice'))}<input name="xr_price" type="text" inputmode="decimal" dir="ltr" value="${x.price ? esc(x.price) : ''}"></label>
             <label class="f">${esc(t('erNote'))}<input name="xr_note" maxlength="300" value="${esc(x.agency_note || '')}"></label></div>
             <div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="btn ghost small" data-xr-decline>${esc(t('erDecline'))}</button><button type="button" class="btn small" data-xr-quote>${esc(t('erQuote'))}</button></div>`
-          : x.status === 'paid' ? `<label class="f">${esc(t('erDetails'))}<textarea name="xr_details" rows="3" maxlength="2000"></textarea></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn small" data-xr-confirm>${esc(t('erConfirm'))}</button></div>` : ''}
+          : x.status === 'paid' ? `<label class="f">${esc(t('erDetails'))}<textarea name="xr_details" rows="3" maxlength="2000"></textarea></label><label class="f">${esc(t('erProof'))} *<input name="xr_proof" type="file" accept="application/pdf,image/jpeg,image/png"><small class="muted">${esc(t('erProofHint'))}</small></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn small" data-xr-confirm>${esc(t('erConfirm'))}</button></div>` : ''}
         </div>`).join('') : `<p class="muted" style="margin:0">${esc(t('erNone'))}</p>`}</section>` : ''}
       ${ro ? '' : `<p class="muted" style="font-size:13px">${esc(t('isNote'))}</p>
       <div id="is-miss">${missing.length ? `<p class="notice bad" style="margin:0"><b>${esc(t('isMissing'))}</b> ${missing.map((m) => esc(missLabel(m))).join('، ')}</p>` : `<p class="notice good" style="margin:0">${esc(t('isReady'))}</p>`}</div>
@@ -178,7 +180,19 @@ export function installIssue(ctx) {
       const run = async (fn, args) => { const { error: er } = await sb.rpc(fn, args); if (er) return toast(/bad_price|missing_details/.test(er.message) ? t('erBad') : t('errGeneric')); toast(t('erSent')); viewIssue(offerId); };
       box.querySelector('[data-xr-quote]')?.addEventListener('click', () => { const pr = num(v('xr_price')); if (!(pr > 0)) return toast(t('erBad')); run('agency_quote_extra', { p_id: id, p_price: pr, p_note: v('xr_note') }); });
       box.querySelector('[data-xr-decline]')?.addEventListener('click', () => run('agency_decline_extra', { p_id: id, p_note: v('xr_note') }));
-      box.querySelector('[data-xr-confirm]')?.addEventListener('click', () => { if (v('xr_details').trim().length < 3) return toast(t('erBad')); run('agency_confirm_extra', { p_id: id, p_details: v('xr_details') }); });
+      box.querySelector('[data-xr-confirm]')?.addEventListener('click', async () => {
+        if (v('xr_details').trim().length < 3) return toast(t('erBad'));
+        const f = box.querySelector('[name="xr_proof"]')?.files?.[0];
+        if (!f) return toast(t('erProofNeed'));
+        if (!MIME.includes(f.type) || f.size > 10 * 1024 * 1024) return toast(t('isFileBad'));
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const path = `${o.agency_id}/${offerId}/extra-${id}-${crypto.randomUUID()}-${safe}`;
+        const { error: up } = await sb.storage.from('booking-docs').upload(path, f, { contentType: f.type, upsert: false });
+        if (up) return toast(t('errGeneric'));
+        const { error: er } = await sb.rpc('agency_confirm_extra', { p_id: id, p_details: v('xr_details'), p_proof_path: path, p_proof_name: f.name.slice(0, 200) });
+        if (er) { await sb.storage.from('booking-docs').remove([path]); return toast(/missing_details|missing_proof/.test(er.message) ? t('erProofNeed') : t('errGeneric')); }
+        toast(t('erSent')); viewIssue(offerId);
+      });
     });
     if (ro) return;
     document.querySelectorAll('[data-air]').forEach((sel) => sel.addEventListener('change', () => {
