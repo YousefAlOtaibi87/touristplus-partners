@@ -8,7 +8,7 @@ const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[docum
 import { installOnboarding } from './onboarding.js?v=26';
 import { installTerms } from './terms.js?v=22';
 import { installEsim } from './esim.js?v=3';
-import { installControl } from './control.js?v=19';
+import { installControl } from './control.js?v=20';
 import { installLevel } from './level.js?v=1';
 import { installInsights } from './insights.js?v=1';
 import { installEvents } from './events.js?v=5';
@@ -16,6 +16,7 @@ import { installAddons } from './addons.js?v=2';
 import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
 import { installIssue } from './issue.js?v=7';
+import { installPayouts } from './payouts.js?v=1';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
@@ -204,6 +205,7 @@ const IN = installInsights({ sb, state, t, esc, money, place, fmtDate, shell, ST
 const EV = installEvents({ sb, t, esc, shell, toast, place, STR });
 const AD = installAddons({ sb, t, esc, shell, toast, STR });
 const FL = installFlags({ sb, state, t, esc, shell, toast, fmtDate, STR });
+const PO = installPayouts({ sb, t, esc, shell, toast, fmtDate, money, STR });
 const IS = installIssue({ sb, state, t, esc, shell, toast, place, STR });
 setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
@@ -299,6 +301,7 @@ async function route() {
     if (view === 'events') return EV.viewEvents();
     if (view === 'addons') return AD.viewAddons();
     if (view === 'flags') return FL.viewFlags();
+    if (view === 'payouts') return PO.viewPayouts();
     if (view === 'issue' && id) return IS.viewIssue(id);
     if (view === 'strengths') return X.viewStrengths();
     if (view === 'esim') return ES.viewEsim();
@@ -407,6 +410,7 @@ function shell(active, inner) {
         ${link('apps', '#/apps', t('navApps'), state.pendingApps)}
         ${link('promos', '#/promos', t('navPromos'))}
         ${link('users', '#/users', t('navUsers'))}
+        ${link('payouts', '#/payouts', t('navPayouts'))}
         ${link('flags', '#/flags', t('navFlags'), state.openFlags)}
         ${link('perf', '#/perf', t('navPerf'))}
         ${link('insights', '#/insights', t('navInsights'))}

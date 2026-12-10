@@ -25,7 +25,7 @@ export function installControl(ctx) {
     fNotice: '⚠️ حسب الاتفاقية: أي تعديل على الرسوم أو العمولة يُبلَّغ للشركاء قبل 30 يوم من تطبيقه.',
     e_bad_fee: 'الرسوم لازم تكون بين 0 و 1000 د.ك.', e_bad_commission: 'العمولة لازم تكون بين 0 و 30%.', e_bad_max_offers: 'أقصى عدد الخيارات بين 1 و 10.', e_bad_limit: 'حد الليلة المجانية غير صحيح.', e_bad_email: 'في إيميل غير صحيح.', e_too_many_testers: 'الحد الأقصى 20 إيميل.',
     cpNotReady: 'لوحة التحكم تحتاج تحديث قاعدة البيانات (control_panel.sql). هذي النظرة العامة المختصرة لين يتم التحديث.',
-    lk_apps: '📝 طلبات الانضمام', lk_partners: '🏢 الشركاء', lk_allbookings: '🧾 كل الحجوزات', lk_promos: '📣 العروض الخاصة', lk_push: '🔔 الإشعارات', lk_esim: '📶 شرائح eSIM', lk_terms: '📄 الشروط والأحكام',
+    lk_apps: '📝 طلبات الانضمام', lk_partners: '🏢 الشركاء', lk_allbookings: '🧾 كل الحجوزات', lk_payouts: '💸 التحويلات للمكاتب', lk_promos: '📣 العروض الخاصة', lk_push: '🔔 الإشعارات', lk_esim: '📶 شرائح eSIM', lk_terms: '📄 الشروط والأحكام',
     lk_supabase: '🗄️ Supabase', lk_mf: '💳 MyFatoorah', lk_asc: '🍎 App Store Connect',
   });
   Object.assign(STR.en, {
@@ -52,7 +52,7 @@ export function installControl(ctx) {
     fNotice: '⚠️ Per the agreement: any change to fees or commission must be notified to partners 30 days before it applies.',
     e_bad_fee: 'Fees must be between 0 and 1000 KWD.', e_bad_commission: 'Commission must be between 0 and 30%.', e_bad_max_offers: 'Max options must be 1–10.', e_bad_limit: 'Invalid free night cap.', e_bad_email: 'An email is invalid.', e_too_many_testers: 'Maximum 20 emails.',
     cpNotReady: 'The control panel needs the database update (control_panel.sql). Showing the short overview until then.',
-    lk_apps: '📝 Applications', lk_partners: '🏢 Partners', lk_allbookings: '🧾 All bookings', lk_promos: '📣 Special offers', lk_push: '🔔 Notifications', lk_esim: '📶 eSIMs', lk_terms: '📄 Terms',
+    lk_apps: '📝 Applications', lk_partners: '🏢 Partners', lk_allbookings: '🧾 All bookings', lk_payouts: '💸 Agency payouts', lk_promos: '📣 Special offers', lk_push: '🔔 Notifications', lk_esim: '📶 eSIMs', lk_terms: '📄 Terms',
     lk_supabase: '🗄️ Supabase', lk_mf: '💳 MyFatoorah', lk_asc: '🍎 App Store Connect',
   });
 
@@ -141,7 +141,7 @@ export function installControl(ctx) {
     const alerts = (s.alerts || []).map((a) => `<tr><td>${esc(when(a.at))}</td><td dir="ltr">${esc(a.source || '')}</td>
       <td><span class="badge bad">${esc(t('al_' + a.kind) || a.kind)}</span></td><td dir="ltr" style="font-size:12px">${esc(a.ref || '')}</td></tr>`).join('');
 
-    const links = ['apps', 'partners', 'allbookings', 'promos', 'push', 'esim', 'terms'].map((r) => `<a class="btn ghost small" href="#/${r}">${esc(t('lk_' + r))}</a>`).join('')
+    const links = ['apps', 'partners', 'allbookings', 'payouts', 'promos', 'push', 'esim', 'terms'].map((r) => `<a class="btn ghost small" href="#/${r}">${esc(t('lk_' + r))}</a>`).join('')
       + `<a class="btn ghost small" href="https://supabase.com/dashboard/project/eyuezkeuxobuvakqpwlu" target="_blank" rel="noopener">${esc(t('lk_supabase'))}</a>`
       + `<a class="btn ghost small" href="https://appstoreconnect.apple.com" target="_blank" rel="noopener">${esc(t('lk_asc'))}</a>`;
 
