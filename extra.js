@@ -6,7 +6,7 @@ export function install(ctx) {
     promoHow: 'طريقة النشر', promoHow1: 'أضف العرض واحفظه.', promoHow2: 'اختر مدة الإعلان وادفع رسومه عن طريق بوابة الدفع: {plansText}.', promoHow3: 'يظهر العرض فوراً في التطبيق، ويتوقف تلقائياً بنهاية المدة ويمكنك تجديده.',
     promoHow4: 'عمولة المنصة {rate}% من كل حجز يتم عن طريق العروض الخاصة. هوية مكتبكم وبيانات التواصل تبقى مخفية عن المسافر دائماً، حتى بعد الدفع.',
     liveUntil: 'منشور حتى {d}', notLive: 'غير منشور', stoppedByAdmin: 'موقوف من الإدارة', publishBtn: '📣 {plan} — {fee} د.ك', renewBtn: '🔁 تجديد {plan} — {fee} د.ك', plan_week: 'أسبوعي (7 أيام)', plan_month: 'شهري (30 يوماً)', plan_quarter: 'فصلي (90 يوماً)', planDays: '{n} يوماً',
-    founderBanner: '🎉 مزايا الإطلاق لحسابكم: نشر عروضكم الخاصة بدون رسوم إعلان، وعمولة مخفّضة 3% بدل 4% على حجوزات العروض الخاصة حتى {d}.', founderBtn: '📣 نشر مجاني حتى {d}', founderDone: 'نُشر العرض مجاناً حتى {d}.',
+    founderBanner: '🎉 مزايا الإطلاق لحسابكم: نشر عروضكم الخاصة بدون رسوم إعلان، وعمولة مخفّضة 3% بدل 4% على حجوزات العروض الخاصة حتى {d}.', founderBtn: '📣 نشر مجاني حتى {d}', goldFreeBtn: 'إعلان أسبوعي مجاني (المستوى الذهبي)', goldFreeUsed: 'استخدمت إعلانك المجاني لهالشهر.', goldNot: 'الإعلان المجاني للمستوى الذهبي فقط.', founderDone: 'نُشر العرض مجاناً حتى {d}.',
     foundersTitle: 'مزايا الإطلاق: {n} مكتب في أول 3 شهور', foundersSub: 'كل مكتب جديد: بدون رسوم إعلان، وعمولة العروض الخاصة 3% بدل 4% لمدة 3 أشهر من تفعيل العقد.', founderRemove: 'إنهاء مزايا الإطلاق', founderRemoveConfirm: 'إنهاء مزايا الإطلاق لهذا المكتب الآن؟', noFounders: 'لا يوجد مكاتب في فترة مزايا الإطلاق حالياً.', founderNo: 'رقم', founderEnds: 'ينتهي العرض',
     payOpening: 'جاري فتح صفحة الدفع…', promoPaid: 'تم الدفع ونُشر العرض في التطبيق.', promoFailed: 'لم يكتمل الدفع، ولم يُنشر العرض.', needSave: 'احفظ العرض أولاً.', bookingsN: '{n} حجز',
     uDel: 'حذف', uDelAsk: 'حذف حساب {e} وكل بياناته (الطلبات، المحادثات، الجوازات، المحفظة) نهائياً؟ ما يمكن التراجع، ويقدر يسجّل من جديد بنفس الإيميل.\n\nللتأكيد اكتب الإيميل:', uDelReason: 'سبب الحذف (اختياري):', uDeleted: 'تم حذف الحساب وبياناته.', uDelMismatch: 'الإيميل غير مطابق، ما تم الحذف.',
@@ -50,7 +50,7 @@ export function install(ctx) {
     promoHow: 'How publishing works', promoHow1: 'Add the offer and save it.', promoHow2: 'Choose the listing period and pay its fee through the payment gateway: {plansText}.', promoHow3: 'The offer goes live in the app at once, stops automatically at the end of the period, and can be renewed.',
     promoHow4: 'Platform commission is {rate}% on every booking made through special offers. Your identity and contact details always stay hidden from travelers, even after they pay.',
     liveUntil: 'Live until {d}', notLive: 'Not published', stoppedByAdmin: 'Stopped by admin', publishBtn: '📣 {plan} — {fee} KWD', renewBtn: '🔁 Renew {plan} — {fee} KWD', plan_week: 'Weekly (7 days)', plan_month: 'Monthly (30 days)', plan_quarter: 'Quarterly (90 days)', planDays: '{n} days',
-    founderBanner: '🎉 Your launch benefits: publish your special offers with no listing fees and a reduced 3% (instead of 4%) special-offers commission until {d}.', founderBtn: '📣 Publish free until {d}', founderDone: 'Offer published free until {d}.',
+    founderBanner: '🎉 Your launch benefits: publish your special offers with no listing fees and a reduced 3% (instead of 4%) special-offers commission until {d}.', founderBtn: '📣 Publish free until {d}', goldFreeBtn: 'Free weekly ad (Gold level)', goldFreeUsed: 'You have used your free ad this month.', goldNot: 'The free ad is for Gold level only.', founderDone: 'Offer published free until {d}.',
     foundersTitle: 'Launch benefits: {n} agencies in their first 3 months', foundersSub: 'Every new agency: no listing fees and a 3% (instead of 4%) special-offers commission for 3 months from contract activation.', founderRemove: 'End launch benefits', founderRemoveConfirm: 'End the launch benefits for this agency now?', noFounders: 'No agencies in the launch-benefits period right now.', founderNo: 'No.', founderEnds: 'Offer ends',
     payOpening: 'Opening payment page…', promoPaid: 'Paid — your offer is live in the app.', promoFailed: 'Payment was not completed; the offer is not published.', needSave: 'Save the offer first.', bookingsN: '{n} bookings',
     uDel: 'Delete', uDelAsk: 'Permanently delete {e} and all their data (requests, chats, passports, wallet)? This cannot be undone; they can sign up again with the same email.\n\nType the email to confirm:', uDelReason: 'Reason (optional):', uDeleted: 'Account and data deleted.', uDelMismatch: 'Email does not match; nothing was deleted.',
@@ -128,10 +128,11 @@ export function install(ctx) {
   async function viewPackages() {
     const q = new URLSearchParams(location.hash.split('?')[1] || '');
     if (q.get('promo') === 'paid') toast(t('promoPaid')); else if (q.get('promo') === 'failed') toast(t('promoFailed'));
-    const [{ data, error }, ps, fUntil] = await Promise.all([
+    const [{ data, error }, ps, fUntil, { data: lvl }] = await Promise.all([
       sb.from('packages').select('*').eq('agency_id', state.agency.id).order('created_at', { ascending: false }),
-      promoSettings(), founderUntil(),
+      promoSettings(), founderUntil(), sb.rpc('my_level'),
     ]);
+    const goldFree = lvl?.level === 'gold' && lvl?.rules?.gold?.free_week_ad && !lvl?.free_ad_used;
     if (error) return shell('packages', `<p class="notice bad">${esc(t('errGeneric'))}</p>`);
     const ids = (data || []).map((p) => p.id);
     const { data: bk } = ids.length ? await sb.from('offers').select('source_package').in('source_package', ids) : { data: [] };
@@ -149,7 +150,7 @@ export function install(ctx) {
       ${p.review_status === 'rejected' ? (p.review_note ? `<p class="notice bad" style="margin:0">${esc(p.review_note)}</p>` : '')
         : fUntil ? (isLive(p) && Date.parse(p.featured_until) >= Date.parse(fUntil) - 60000 ? ''
           : `<button class="btn accent" type="button" data-free="${p.id}" ${p.active ? '' : 'disabled'}>${esc(t('founderBtn', { d: fmtDate(fUntil) }))}</button>`)
-        : `<div class="row" style="gap:6px;flex-wrap:wrap">${ps.plans.map((pl) => `<button class="btn small ${isLive(p) ? 'ghost' : 'accent'}" type="button" data-promo="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t(isLive(p) ? 'renewBtn' : 'publishBtn', { plan: pl.label, fee: pl.fee }))}</button>`).join('')}</div>`}
+        : `<div class="row" style="gap:6px;flex-wrap:wrap">${goldFree ? `<button class="btn accent small" type="button" data-goldfree="${p.id}" ${p.active ? '' : 'disabled'}>🥇 ${esc(t('goldFreeBtn'))}</button>` : ''}${ps.plans.map((pl) => `<button class="btn small ${isLive(p) ? 'ghost' : 'accent'}" type="button" data-promo="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t(isLive(p) ? 'renewBtn' : 'publishBtn', { plan: pl.label, fee: pl.fee }))}</button>`).join('')}</div>`}
     </div>`).join('');
     shell('packages', `
       <div class="top"><div><h1>${esc(t('packagesTitle'))}</h1><p class="muted" style="margin:4px 0 0">${esc(t('packagesSub'))}</p></div>
@@ -161,6 +162,12 @@ export function install(ctx) {
       ${cards ? `<div class="list">${cards}</div>` : `<div class="card empty">${esc(t('noPackages'))}</div>`}`);
     document.querySelectorAll('[data-promo]').forEach((b) => (b.onclick = () => startPromo(b.dataset.promo, b, b.dataset.plan)));
     document.querySelectorAll('[data-free]').forEach((b) => (b.onclick = () => founderPublish(b.dataset.free, b)));
+    document.querySelectorAll('[data-goldfree]').forEach((b) => (b.onclick = async () => {
+      b.disabled = true;
+      const { data: until, error: ge } = await sb.rpc('gold_free_ad', { p_package: b.dataset.goldfree });
+      if (ge) { b.disabled = false; return toast(/free_ad_used/.test(ge.message) ? t('goldFreeUsed') : /not_gold/.test(ge.message) ? t('goldNot') : t('errGeneric')); }
+      toast(t('founderDone', { d: fmtDate(until) })); viewPackages();
+    }));
   }
 
   // ------------------------------------------------------------ admin: special offers
