@@ -9,7 +9,7 @@ export function installPayouts(ctx) {
     poHeld: 'محجوز للمكاتب', poSent: 'محوّل للمكاتب', poComm: 'إجمالي عمولتك',
     poBookings: 'الحجوزات المدفوعة', poAgencies: 'حسابات المكاتب في ماي فاتورة',
     poCols: ['رقم الحجز', 'المكتب', 'المبلغ', 'النسبة', 'عمولتك', 'حصة المكتب', 'تاريخ الدفع', 'الحالة'],
-    poTriDoc: 'تحميل العقد للتوقيع', poTriOk: 'وقّع عقد الأطراف الثلاثة', poTriNo: 'لم يوقّع عقد الأطراف الثلاثة', poAgCols: ['المكتب', 'بيانات البنك', 'حساب ماي فاتورة', ''],
+    poKyc: 'ملف MyFatoorah', poTriDoc: 'تحميل العقد للتوقيع', poTriOk: 'وقّع عقد الأطراف الثلاثة', poTriNo: 'لم يوقّع عقد الأطراف الثلاثة', poAgCols: ['المكتب', 'بيانات البنك', 'حساب ماي فاتورة', ''],
     ps_waiting_issue: 'بانتظار إصدار الحجز', ps_held: 'جاهز للتحويل', ps_sending: 'جاري التحويل', ps_sent: 'تم التحويل',
     ps_failed: 'فشل — يعاد تلقائياً', ps_na: 'لا يوجد تحويل',
     poNone: 'ما في حجوزات مدفوعة للحين.', poBankOk: 'موجودة', poBankMissing: 'ناقصة',
@@ -22,7 +22,7 @@ export function installPayouts(ctx) {
     poHeld: 'Held for agencies', poSent: 'Paid to agencies', poComm: 'Your total commission',
     poBookings: 'Paid bookings', poAgencies: 'Agency MyFatoorah accounts',
     poCols: ['Booking', 'Agency', 'Amount', 'Rate', 'Commission', 'Agency share', 'Paid on', 'Status'],
-    poTriDoc: 'Download to sign', poTriOk: 'Signed the tripartite agreement', poTriNo: 'Tripartite agreement not signed', poAgCols: ['Agency', 'Bank details', 'MyFatoorah account', ''],
+    poKyc: 'MyFatoorah file', poTriDoc: 'Download to sign', poTriOk: 'Signed the tripartite agreement', poTriNo: 'Tripartite agreement not signed', poAgCols: ['Agency', 'Bank details', 'MyFatoorah account', ''],
     ps_waiting_issue: 'Waiting for issuance', ps_held: 'Ready to pay', ps_sending: 'Paying', ps_sent: 'Paid',
     ps_failed: 'Failed — retrying', ps_na: 'No payout',
     poNone: 'No paid bookings yet.', poBankOk: 'Complete', poBankMissing: 'Missing',
@@ -46,7 +46,7 @@ export function installPayouts(ctx) {
         ${p.payout_error ? `<div class="muted" style="font-size:12px" dir="ltr">${esc(p.payout_error)}</div>` : ''}</td></tr>`).join('');
     const agRows = ags.map((a) => `<tr><td>${esc(a.name || '')}</td>
       <td><span class="badge ${a.has_bank ? 'good' : 'bad'}">${esc(t(a.has_bank ? 'poBankOk' : 'poBankMissing'))}</span>
-        <div style="margin-top:4px">${a.tri_signed_at ? `<span class="badge good">${esc(t('poTriOk'))}</span> <span class="muted" style="font-size:12px">${esc(a.tri_signer || '')} · ${esc(fmtDate(a.tri_signed_at))}</span> <button class="btn ghost small" type="button" data-tri-doc="${esc(a.id)}">📄 ${esc(t('poTriDoc'))}</button>` : `<span class="badge bad">${esc(t('poTriNo'))}</span>`}</div></td>
+        <div style="margin-top:4px">${a.tri_signed_at ? `<span class="badge good">${esc(t('poTriOk'))}</span> <span class="muted" style="font-size:12px">${esc(a.tri_signer || '')} · ${esc(fmtDate(a.tri_signed_at))}</span> <button class="btn ghost small" type="button" data-tri-doc="${esc(a.id)}">📄 ${esc(t('poTriDoc'))}</button> <a class="btn ghost small" href="#/mfkyc/${esc(a.id)}">🗂 ${esc(t('poKyc'))}</a>` : `<span class="badge bad">${esc(t('poTriNo'))}</span> <a class="btn ghost small" href="#/mfkyc/${esc(a.id)}">🗂 ${esc(t('poKyc'))}</a>`}</div></td>
       <td>${a.code ? `<span class="badge good" dir="ltr">#${esc(a.code)}</span>` : `<span class="muted">${esc(t('poNoAcc'))}</span>`}
         ${a.mf_error ? `<div class="muted" style="font-size:12px" dir="ltr">${esc(a.mf_error)}</div>` : ''}</td>
       <td>${!a.code && a.has_bank && a.tri_signed_at && a.status === 'active' ? `<button class="btn ghost small" type="button" data-create="${esc(a.id)}">${esc(t('poCreate'))}</button>` : ''}</td></tr>`).join('');
