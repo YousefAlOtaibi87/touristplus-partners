@@ -3,7 +3,7 @@
 // registration (licence, signature authorisation, civil ID, IBAN certificate) are reused, not asked again.
 // Admin sees the same file read-only, plus the ready-to-paste text for MyFatoorah support (bank details).
 export function installMfKyc(ctx) {
-  const { sb, t, esc, fmtDate, shell, state, toast, route, downloadTripartite } = ctx;
+  const { sb, t, esc, fmtDate, shell, state, toast, route, downloadTripartite, buildTripartite, loadZip, saveBlob } = ctx;
   const STR = {
     ar: {
       mkTitle: 'ملف MyFatoorah وعقد الأطراف الثلاثة', mkSub: 'MyFatoorah يطلب هذي البيانات والمستندات عشان يعتمد مكتبك ويحوّل حصتك تلقائياً. المستندات اللي رفعتها عند التسجيل ما تحتاج ترفعها مرة ثانية.',
@@ -19,7 +19,7 @@ export function installMfKyc(ctx) {
       mkMissing: 'باقي لإكمال الملف:', mkComplete: '✓ الملف مكتمل. اقرأ العقد ووقّعه.', mkUploaded: 'مرفوع', mkFiles: '{n} ملف', mkView: 'عرض',
       mkSignSec: 'عقد الأطراف الثلاثة', mkSignFirst: 'أكمل الملف واحفظه أول، بعدها تقدر توقّع.', mkErrKyc: 'أكمل ملف MyFatoorah قبل التوقيع.',
       m_form: 'نوع الكيان والبيانات', m_holder_name_en: 'اسم المستفيد بالإنجليزي', m_social: 'إنستغرام أو موقع', m_estimates: 'متوسط الفاتورة وعدد الطلبات',
-      mkAdminTitle: 'ملف MyFatoorah للمكتب', mkTicket: 'نص طلب تسجيل البيانات البنكية (MyFatoorah ← اتصل بنا ← تفعيل حساب)', mkCopy: 'نسخ', mkCopied: 'تم النسخ', mkNoFile: 'المكتب لم يبدأ الملف بعد.',
+      mkZip: '📦 تحميل ملف MyFatoorah كامل (كل المستندات + العقد + البيانات)', mkZipBusy: 'جاري تجهيز الملف…', mkZipErr: 'تعذّر تجهيز الملف كامل. حاول مرة ثانية.', mkZipMissing: 'تنبيه: الملف ناقص، بيتجهّز بالموجود.', mkAdminTitle: 'ملف MyFatoorah للمكتب', mkTicket: 'نص طلب تسجيل البيانات البنكية (MyFatoorah ← اتصل بنا ← تفعيل حساب)', mkCopy: 'نسخ', mkCopied: 'تم النسخ', mkNoFile: 'المكتب لم يبدأ الملف بعد.',
     },
     en: {
       mkTitle: 'MyFatoorah file & tripartite agreement', mkSub: 'MyFatoorah needs these details and documents to approve your agency and pay your share automatically. Documents you uploaded at registration are reused.',
@@ -35,7 +35,7 @@ export function installMfKyc(ctx) {
       mkMissing: 'Still needed:', mkComplete: '✓ File complete. Read the agreement and sign it.', mkUploaded: 'Uploaded', mkFiles: '{n} file(s)', mkView: 'View',
       mkSignSec: 'Tripartite agreement', mkSignFirst: 'Complete and save the file first, then you can sign.', mkErrKyc: 'Complete the MyFatoorah file before signing.',
       m_form: 'Entity type and details', m_holder_name_en: 'Beneficiary name in English', m_social: 'Instagram or website', m_estimates: 'Average invoice and order counts',
-      mkAdminTitle: 'Agency MyFatoorah file', mkTicket: 'Bank details request text (MyFatoorah → Contact us → Account activation)', mkCopy: 'Copy', mkCopied: 'Copied', mkNoFile: 'The agency has not started the file yet.',
+      mkZip: '📦 Download the full MyFatoorah file (all documents + agreement + data)', mkZipBusy: 'Preparing the file…', mkZipErr: 'Could not prepare the full file. Please try again.', mkZipMissing: 'Note: the file is incomplete; it will include what is available.', mkAdminTitle: 'Agency MyFatoorah file', mkTicket: 'Bank details request text (MyFatoorah → Contact us → Account activation)', mkCopy: 'Copy', mkCopied: 'Copied', mkNoFile: 'The agency has not started the file yet.',
     },
   };
   Object.keys(STR).forEach((l) => Object.assign(ctx.STR[l], STR[l]));
@@ -163,9 +163,50 @@ export function installMfKyc(ctx) {
         <div>${esc(t('mkAvg').replace(' *', ''))}: <b>${esc(k.avg_invoice ?? '')}</b> · ${esc(t('mkMax').replace(' *', ''))}: <b>${esc(k.max_orders ?? '')}</b> · ${esc(t('mkMin').replace(' *', ''))}: <b>${esc(k.min_orders ?? '')}</b></div>
         <div><button class="btn ghost small" type="button" data-tri-doc="${esc(agencyId)}">📄 ${esc(t('poTriDoc'))}</button></div>
       </div>
+      <div class="card" style="margin-bottom:12px"><button class="btn" type="button" id="mkZip">${esc(t('mkZip'))}</button></div>
       <div class="card"><b>${esc(t('mkTicket'))}</b><pre id="mkTicket" style="white-space:pre-wrap;direction:rtl;margin:8px 0">${esc(ticket)}</pre>
         <button class="btn ghost small" type="button" id="mkCopy">${esc(t('mkCopy'))}</button></div>`);
     document.querySelectorAll('[data-mkview]').forEach((b) => (b.onclick = () => openDoc(b.dataset.mkview)));
+    document.getElementById('mkZip').onclick = async (ev) => {
+      const b = ev.currentTarget; b.disabled = true; toast(L.missing.length ? t('mkZipMissing') : t('mkZipBusy'));
+      try {
+        const JSZip = await loadZip(); const zip = new JSZip();
+        const safe = (x) => String(x || '').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 60);
+        const add = async (folder, label, path, i) => {
+          const { data: blob, error } = await sb.storage.from('partner-docs').download(path);
+          if (error || !blob) throw new Error('doc');
+          const ext = (path.split('.').pop() || 'pdf').toLowerCase();
+          zip.file(`${folder}/${safe(label)}${i != null ? '-' + (i + 1) : ''}.${ext}`, blob);
+        };
+        const reg = L.app.docs || {};
+        for (const r of REG) if (reg[r] && !(r === 'civil_id' && k.entity_type === 'company')) await add('01-مستندات التسجيل', t('d_' + r), reg[r]);
+        for (const x of all) {
+          const v = d[x]; if (!v) continue;
+          if (Array.isArray(v)) { for (const [i, p] of v.entries()) await add('02-مستندات MyFatoorah', t('d_' + x).replace(' *', ''), p, i); }
+          else await add('02-مستندات MyFatoorah', t('d_' + x).replace(' *', ''), v);
+        }
+        const tri = await buildTripartite(sb, agencyId);
+        if (tri.error) throw new Error('tri');
+        zip.file('03-العقد الثلاثي/' + tri.name, tri.blob);
+        const sheet = [
+          `ملف المورد لدى MyFatoorah — ${ag?.name || ''}`, '',
+          `نوع الكيان: ${t('mk_' + k.entity_type)}`,
+          `رقم المورد: ${ag?.mf_supplier_code || '—'}`,
+          `اسم المستفيد بالإنجليزي: ${k.holder_name_en || ''}`,
+          `الآيبان: ${L.app.iban || ''}`,
+          `السوشال ميديا / الموقع: ${k.social || ''}`,
+          `متوسط الفاتورة الشهرية (د.ك): ${k.avg_invoice ?? ''}`,
+          `أعلى عدد طلبات تقريبي بالشهر: ${k.max_orders ?? ''}`,
+          `أقل عدد طلبات تقريبي بالشهر: ${k.min_orders ?? ''}`,
+          L.missing.length ? `ناقص: ${L.missing.map(mLabel).join('، ')}` : 'الملف مكتمل.', '',
+          'نص طلب تسجيل البيانات البنكية:', ticket,
+        ].join('\r\n');
+        zip.file('00-بيانات المورد.txt', '\ufeff' + sheet);
+        const out = await zip.generateAsync({ type: 'blob' });
+        saveBlob(out, `MyFatoorah-${safe(ag?.name || 'agency')}.zip`);
+      } catch { toast(t('mkZipErr')); }
+      b.disabled = false;
+    };
     document.getElementById('mkCopy').onclick = async () => { try { await navigator.clipboard.writeText(ticket); toast(t('mkCopied')); } catch { toast(t('errGeneric')); } };
   }
 

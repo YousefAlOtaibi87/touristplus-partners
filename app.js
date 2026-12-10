@@ -17,8 +17,8 @@ import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
 import { installIssue } from './issue.js?v=7';
 import { installPayouts } from './payouts.js?v=4';
-import { downloadTripartite } from './tripartite.js?v=1';
-import { installMfKyc } from './mfkyc.js?v=1';
+import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=2';
+import { installMfKyc } from './mfkyc.js?v=2';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
@@ -213,7 +213,7 @@ setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
 const X = install({ sb, state, t, esc, money, place, fmtDate, shell, toast, STR, SERVICES, TYPES, route, terms: TM, suggest: { airlineField, hotelField }, support: SP });
 const LV = installLevel({ sb, t, esc, fmtDate, shell, STR });
-const MK = installMfKyc({ sb, t, esc, fmtDate, shell, STR, state, toast: (m) => toast(m), route: () => route(), downloadTripartite });
+const MK = installMfKyc({ sb, t, esc, fmtDate, shell, STR, state, toast: (m) => toast(m), route: () => route(), downloadTripartite, buildTripartite, loadZip, saveBlob });
 const CP = installControl({ sb, state, t, esc, money, fmtDate, shell, toast, STR, fallback: () => X.viewOverview() });
 const O = installOnboarding({ sb, state, t, esc, fmtDate, shell, toast, STR, $app, brand, langToggle, route, terms: TM });
 
