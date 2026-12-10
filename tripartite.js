@@ -1,10 +1,11 @@
 // MyFatoorah tripartite agreement (official MyFatoorah form, Arabic, August 2024).
-// The blank official template (docs/myfatoorah-tripartite-template.docx) is filled in the browser with
+// The official MyFatoorah file is kept byte-for-byte (fonts, layout, order unchanged); only the blanks carry
+// {{placeholders}}, filled in the browser with
 // the agency's registration data, so the owner can sign it as party two and send it to MyFatoorah.
 // Party two is the company that runs the app (not the app name). Bank details come from the agency's
 // own application (readable only by that agency and by admins under RLS).
 const PARTY2 = {
-  name: 'شركة واي اي او لإدارة المشاريع (تطبيق TheTouristPlus)',
+  name: 'شركة واي اي او لإدارة المشاريع',
   signer: 'يوسف عبدالله لاحق العتيبي',
   email: 'bo_yucuob@hotmail.com',
 };
@@ -45,11 +46,10 @@ export async function buildTripartite(sb, agencyId) {
     MF_DATE: ps?.mf_contract_date ? ymd(ps.mf_contract_date) : '',
     P3_ACTIVITY: 'وكالة سفر وسياحة',
     BANK_HOLDER: app?.account_holder || '', BANK_NAME: app?.bank_name || '', IBAN: app?.iban || '',
-    P3_ESIGN: ag.mf_tri_signed_at ? `وقّع الطرف الثالث إلكترونياً عبر بوابة شركاء TheTouristPlus: ${ag.mf_tri_signer || ''} — ${ymd(ag.mf_tri_signed_at)}` : '',
   };
   let JSZip;
   try { JSZip = await loadZip(); } catch { return { error: 'zip' }; }
-  const res = await fetch('docs/myfatoorah-tripartite-template.docx?v=1');
+  const res = await fetch('docs/myfatoorah-tripartite-template.docx?v=2');
   if (!res.ok) return { error: 'template' };
   const zip = await JSZip.loadAsync(await res.arrayBuffer());
   let doc = await zip.file('word/document.xml').async('string');

@@ -17,7 +17,7 @@ import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
 import { installIssue } from './issue.js?v=7';
 import { installPayouts } from './payouts.js?v=4';
-import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=2';
+import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=3';
 import { installMfKyc } from './mfkyc.js?v=2';
 
 const CFG = window.TP_CONFIG || {};
