@@ -36,7 +36,7 @@ export function install(ctx) {
     navPromos: 'العروض الخاصة', promosTitle: 'العروض الخاصة والإعلانات', promosSub: 'كل عرض منشور برسوم إعلان حسب مدته (أسبوعي أو شهري أو فصلي)، وعمولة العروض الخاصة تُحتسب تلقائياً على حجوزاتها، وخلال أول 3 أشهر من تفعيل العقد: بدون رسوم إعلان، وعمولة العروض الخاصة 3% بدل 4%.', colOffer: 'العرض', colFee: 'الرسوم', colPaid: 'تاريخ الدفع', colEnds: 'ينتهي', colLive: 'الحالة', stopBtn: 'إيقاف', resumeBtn: 'إعادة تفعيل', stopNote: 'سبب الإيقاف (يظهر للمكتب)', noPromos: 'لا توجد عروض منشورة بعد.', pay_pending: 'بانتظار الدفع', pay_failed: 'فشل الدفع', pay_paid: 'مدفوع', pay_refunded: 'مسترد',
     navPackages: 'العروض الخاصة', packagesTitle: 'العروض الخاصة', packagesSub: 'عروض بسعر ثابت تظهر للمسافرين في قسم «العروض» وفي شريط الإعلانات بالتطبيق، ويحجزونها ويدفعون مباشرة من التطبيق.',
     newPackage: 'عرض جديد', editPackage: 'تعديل العرض', noPackages: 'ما أضفت أي عرض للحين.', pkgTitle: 'اسم العرض', pkgDesc: 'الوصف والبرنامج',
-    pkgPrice: 'السعر للشخص (د.ك)', pkgNights: 'عدد الليالي', tripType: 'نوع الرحلة', availFrom: 'متاحة من', availTo: 'متاحة إلى', pkgImage: 'صورة العرض (تظهر في شريط الإعلانات)',
+    pkgPrice: 'السعر للشخص (د.ك)', pkgNights: 'عدد الليالي', tripType: 'نوع الرحلة', availFrom: 'فترة الحجز: من تاريخ', availTo: 'إلى تاريخ', availErr: 'حدد فترة الحجز (من – إلى)، وتاريخ النهاية لازم يكون بعد البداية.', availWindow: 'فترة الحجز: {a} – {b}', availMissing: 'حدد فترة الحجز (من – إلى) من «تعديل العرض».', pkgImage: 'صورة العرض (تظهر في شريط الإعلانات)',
     active: 'فعّالة', hidden: 'مخفية', save: 'حفظ', saved: 'تم الحفظ.', del: 'حذف', delConfirm: 'تبي تحذف هذا العرض؟', deleted: 'تم الحذف.',
     errFields: 'كمّل الحقول المطلوبة (الوجهة، الليالي، السعر).', perPerson: 'للشخص', uploading: 'جاري رفع الصورة…',
     adminTitle: 'لوحة الإدارة', navOverview: 'نظرة عامة', navPartners: 'الشركاء', navAllBookings: 'كل الحجوزات',
@@ -80,7 +80,7 @@ export function install(ctx) {
     navPromos: 'Special offers', promosTitle: 'Special offers & ads', promosSub: 'Each live offer carries a listing fee by period (weekly, monthly or quarterly); the special-offers commission is applied to its bookings automatically. During the first 3 months after contract activation: no listing fees and a 3% (instead of 4%) special-offers commission.', colOffer: 'Offer', colFee: 'Fee', colPaid: 'Paid', colEnds: 'Ends', colLive: 'Status', stopBtn: 'Stop', resumeBtn: 'Resume', stopNote: 'Reason (shown to the agency)', noPromos: 'No published offers yet.', pay_pending: 'Awaiting payment', pay_failed: 'Failed', pay_paid: 'Paid', pay_refunded: 'Refunded',
     navPackages: 'Special offers', packagesTitle: 'Special offers', packagesSub: 'Fixed-price offers shown to travelers in the app’s Offers section and the home banner; they book and pay in the app.',
     newPackage: 'New offer', editPackage: 'Edit offer', noPackages: 'You have not added any offers yet.', pkgTitle: 'Offer name', pkgDesc: 'Description & itinerary',
-    pkgPrice: 'Price per person (KWD)', pkgNights: 'Nights', tripType: 'Trip type', availFrom: 'Available from', availTo: 'Available until', pkgImage: 'Offer image (shown in the banner)',
+    pkgPrice: 'Price per person (KWD)', pkgNights: 'Nights', tripType: 'Trip type', availFrom: 'Booking period: from', availTo: 'to', availErr: 'Set the booking period (from – to); the end date must be after the start.', availWindow: 'Booking period: {a} – {b}', availMissing: 'Set the booking period (from – to) via “Edit offer”.', pkgImage: 'Offer image (shown in the banner)',
     active: 'Active', hidden: 'Hidden', save: 'Save', saved: 'Saved.', del: 'Delete', delConfirm: 'Delete this offer?', deleted: 'Deleted.',
     errFields: 'Fill in the required fields (destination, nights, price).', perPerson: 'per person', uploading: 'Uploading image…',
     adminTitle: 'Admin', navOverview: 'Overview', navPartners: 'Partners', navAllBookings: 'All bookings',
@@ -145,6 +145,7 @@ export function install(ctx) {
         ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:12px">` : `<div class="offer-cover"><span>⚡ ${esc(place(p.destination))}</span></div>`}
         <div class="row between"><span class="dest">${esc(p.destination || p.title)}</span>${status(p)}</div>
         <div class="muted" style="font-size:14px">${esc(place(p.destination))} · ${esc(t('type_' + p.trip_type))} · ${esc(t('nights', { n: p.nights }))}</div>
+        ${p.available_from && p.available_to ? `<div class="muted" style="font-size:13px">📅 ${esc(t('availWindow', { a: fmtDate(p.available_from), b: fmtDate(p.available_to) }))}</div>` : `<div class="notice bad" style="margin:0;font-size:12px">${esc(t('availMissing'))}</div>`}
         <div class="foot"><span><b>${esc(money(p.price))}</b> <span class="muted">${esc(t('perPerson'))}</span></span><span class="muted">${esc(t('bookingsN', { n: nBk(p.id) }))}</span></div>
       </a>
       ${p.review_status === 'rejected' ? (p.review_note ? `<p class="notice bad" style="margin:0">${esc(p.review_note)}</p>` : '')
@@ -233,8 +234,8 @@ export function install(ctx) {
           <div>${field(t('hotelStars'), `<select name="hotel_stars"><option value="">—</option>${[3, 4, 5].map((n) => `<option value="${n}" ${p.hotel_stars === n ? 'selected' : ''}>${'★'.repeat(n)}</option>`).join('')}</select>`)}</div>
         </div>
         <div class="row" style="gap:12px;align-items:flex-start">
-          <div class="grow">${field(t('availFrom'), `<input name="available_from" type="date" value="${esc(p.available_from || '')}" dir="ltr">`)}</div>
-          <div class="grow">${field(t('availTo'), `<input name="available_to" type="date" value="${esc(p.available_to || '')}" dir="ltr">`)}</div>
+          <div class="grow">${field(t('availFrom'), `<input name="available_from" type="date" required min="${new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10)}" value="${esc(p.available_from || '')}" dir="ltr">`)}</div>
+          <div class="grow">${field(t('availTo'), `<input name="available_to" type="date" required value="${esc(p.available_to || '')}" dir="ltr">`)}</div>
         </div>
         ${field(t('pkgDesc'), `<textarea name="description" placeholder="${esc(t('itineraryPh'))}">${esc(p.description || '')}</textarea>`)}
         <div>${p.image_url ? `<img src="${esc(p.image_url)}" alt="" id="pkg-img" style="width:220px;height:130px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px">` : ''}
@@ -260,6 +261,7 @@ export function install(ctx) {
         available_from: f.get('available_from') || null, available_to: f.get('available_to') || null, active: !!f.get('active'),
       };
       if (!row.destination || !(row.nights >= 1) || !(row.price > 0)) { err.textContent = t('errFields'); err.hidden = false; return; }
+      if (!row.available_from || !row.available_to || row.available_to < row.available_from) { err.textContent = t('availErr'); err.hidden = false; return; }
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       try {

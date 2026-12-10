@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { install } from './extra.js?v=58';
+import { install } from './extra.js?v=59';
 import { AIRLINES } from './airlines.js?v=1';
 import { setupSuggest, airlineField, hotelField } from './suggest.js?v=1';
 // Departure cities a traveler can pick in the app (IATA code). Requests from older app versions are Kuwait.
