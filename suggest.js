@@ -90,7 +90,8 @@ export function hotelField(input, getCity, onPick) {
     const my = ++seq;
     timer = setTimeout(async () => {
       const city = getCity ? getCity() : '';
-      const { data: own } = await cfg.sb.rpc('catalog_search', { p_q: q, p_city: city }).catch(() => ({ data: null }));
+      let own = null;
+      try { ({ data: own } = await cfg.sb.rpc('catalog_search', { p_q: q, p_city: city })); } catch { own = null; }
       let rows = (own || []).map((h) => ({ title: h.name, sub: [h.stars ? '★'.repeat(h.stars) : '', h.area, h.city].filter(Boolean).join(' · '), h }));
       if (rows.length < 3) {
         const w = await worldHotels(q, city);
