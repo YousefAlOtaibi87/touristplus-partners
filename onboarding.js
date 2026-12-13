@@ -19,6 +19,7 @@ export function installOnboarding(ctx) {
     companyName: 'اسم الشركة (إنجليزي) *', companyNameAr: 'اسم الشركة (عربي)', licenseNo: 'رقم الرخصة التجارية *', licenseExpiry: 'تاريخ انتهاء الرخصة *',
     docLicense: 'صورة الرخصة التجارية *', docTourism: 'ترخيص مزاولة نشاط السياحة والسفر *', docArticles: 'عقد التأسيس أو آخر عقد تعديل *', docOther: 'شهادات وتراخيص إضافية لنشاط السياحة والسفر (مثل IATA، عضوية اتحاد مكاتب السفر…) — تقدر ترفق أكثر من ملف', removeFile: 'حذف', ownerName: 'اسم صاحب الرخصة *', ownerCivil: 'الرقم المدني لصاحب الرخصة *',
     docCivil: 'صورة البطاقة المدنية (الوجهين) *', signatory: 'اسم المفوّض بالتوقيع *', docSignature: 'اعتماد توقيع المفوّض *',
+    secHours: 'أيام وأوقات العمل (كما هي مسجلة لدى الهيئة العامة للقوى العاملة)', workDays: 'أيام العمل *', wFrom: 'من الساعة *', wTo: 'إلى الساعة *', wFrom2: 'فترة ثانية من (إن وجدت)', wTo2: 'فترة ثانية إلى', docManpower: 'المستند الصادر من الهيئة العامة للقوى العاملة بأوقات وأيام العمل *', hoursNote: 'اكتب الأيام والأوقات يدوياً مطابقة للمستند المرفق.', workHoursL: 'أيام وأوقات العمل', d_sat: 'السبت', d_sun: 'الأحد', d_mon: 'الاثنين', d_tue: 'الثلاثاء', d_wed: 'الأربعاء', d_thu: 'الخميس', d_fri: 'الجمعة',
     phoneL: 'رقم الجوال *', igL: 'حساب إنستغرام المكتب (اختياري)', igPh: 'مثال: @youragency', errIg: 'اسم حساب إنستغرام غير صحيح. اكتبه مثل @youragency.', emailCo: 'إيميل المكتب *', address: 'عنوان المكتب (المحافظة، المنطقة، القطعة، الشارع، المبنى، الدور/المكتب) *', paci: 'الرقم الآلي لعنوان المكتب *', secAddress: 'عنوان المكتب', bankName: 'اسم البنك *', holder: 'اسم الشركة كما هو مسجّل في البنك *', iban: 'رقم IBAN *', docIban: 'شهادة IBAN من البنك (لازم يكون فيها اسم الشركة كما هو مسجّل في البنك) *', bankNote: 'التحويلات تتم لهذا الحساب فقط، فتأكد إن اسم الشركة ورقم IBAN مطابقين للشهادة.',
     uploaded: 'تم الرفع', replace: 'استبدال', view: 'عرض', saveDraft: 'حفظ كمسودة', submitApp: 'إرسال الطلب للمراجعة', draftSaved: 'تم حفظ المسودة.',
     err_incomplete: 'كمّل كل الحقول المطلوبة وارفق كل المستندات (*).', missingList: 'باقي هالحقول، ومعلّمة باللون الأحمر تحت:', err_license_expired: 'تاريخ انتهاء الرخصة المكتوب ({d}) تاريخ فات. تأكد من السنة، أو ارفق رخصة مجدّدة.', err_bad_iban: 'رقم IBAN غير صحيح. لازم يبدأ بـ KW ويكون 30 خانة.', err_bad_paci: 'الرقم الآلي غير صحيح، اكتبه أرقام فقط كما هو في شهادة العنوان.',
@@ -45,6 +46,7 @@ export function installOnboarding(ctx) {
     companyName: 'Company name (English) *', companyNameAr: 'Company name (Arabic)', licenseNo: 'Commercial license no. *', licenseExpiry: 'License expiry date *',
     docLicense: 'Commercial license copy *', docTourism: 'Tourism & travel activity license *', docArticles: 'Articles of association or latest amendment *', docOther: 'Additional tourism & travel certificates and licenses (e.g. IATA, travel agencies union membership…) — you can attach several files', removeFile: 'Remove', ownerName: 'License owner name *', ownerCivil: 'Owner civil ID no. *',
     docCivil: 'Civil ID copy (both sides) *', signatory: 'Authorized signatory name *', docSignature: 'Signatory signature authorization *',
+    secHours: 'Working days and hours (as registered with the Public Authority for Manpower)', workDays: 'Working days *', wFrom: 'From *', wTo: 'To *', wFrom2: 'Second shift from (if any)', wTo2: 'Second shift to', docManpower: 'Public Authority for Manpower document showing working days and hours *', hoursNote: 'Enter the days and hours by hand, matching the attached document.', workHoursL: 'Working days and hours', d_sat: 'Sat', d_sun: 'Sun', d_mon: 'Mon', d_tue: 'Tue', d_wed: 'Wed', d_thu: 'Thu', d_fri: 'Fri',
     phoneL: 'Mobile *', igL: 'Agency Instagram (optional)', igPh: 'e.g. @youragency', errIg: 'Invalid Instagram handle. Write it like @youragency.', emailCo: 'Agency email *', address: 'Office address (governorate, area, block, street, building, floor/office) *', paci: 'Office PACI number *', secAddress: 'Office address', bankName: 'Bank name *', holder: 'Company name as registered at the bank *', iban: 'IBAN *', docIban: 'IBAN certificate from the bank (must show the company name as registered at the bank) *', bankNote: 'Payouts go to this account only, so make sure the company name and IBAN match the certificate.',
     uploaded: 'Uploaded', replace: 'Replace', view: 'View', saveDraft: 'Save draft', submitApp: 'Submit for review', draftSaved: 'Draft saved.',
     err_incomplete: 'Fill in all required fields and attach all documents (*).', missingList: 'These are still missing (marked in red below):', err_license_expired: 'The license expiry date entered ({d}) is in the past. Check the year, or attach a renewed license.', err_bad_iban: 'Invalid IBAN. It must start with KW and be 30 characters.', err_bad_paci: 'Invalid PACI number. Enter digits only, as on the address certificate.',
@@ -56,7 +58,9 @@ export function installOnboarding(ctx) {
     preapprove: '✅ Pre-approve & send agreement to the agency', preapproveDone: 'Agreement sent to the agency for signature.', preapproveMailFail: 'Agreement sent in the portal, but the email to the agency was not sent.', stPreapproved: 'Pre-approval & agreement sent to the agency', rateFixed: 'Commission in the agreement: {r}%', notPreapproved: 'Pre-approval and the agency signature are required before the platform signs.', ast_approved: 'Active', ast_rejected: 'Rejected', submittedAt: 'Submitted',
   });
 
-  const DOCS = [['license', 'docLicense'], ['articles', 'docArticles'], ['tourism', 'docTourism'], ['civil_id', 'docCivil'], ['signature', 'docSignature'], ['iban_cert', 'docIban']];
+  const DOCS = [['license', 'docLicense'], ['articles', 'docArticles'], ['tourism', 'docTourism'], ['civil_id', 'docCivil'], ['signature', 'docSignature'], ['iban_cert', 'docIban'], ['manpower', 'docManpower']];
+  const WDAYS = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+  const hoursText = (a) => { const h = a.work_hours || {}; const days = (a.work_days || []).map((d) => t('d_' + d)).join('، '); if (!days && !h.from) return ''; return `${days} · ${h.from || ''}–${h.to || ''}${h.from2 ? ` / ${h.from2}–${h.to2 || ''}` : ''}`; };
   const f = (label, name, v, attrs = '') => `<label class="f">${esc(t(label))}<input name="${name}" value="${esc(v ?? '')}" ${attrs}></label>`;
   const two = (a, b) => `<div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${a}</div><div class="grow">${b}</div></div>`;
 
@@ -150,6 +154,10 @@ export function installOnboarding(ctx) {
           + f('signatory', 'signatory_name', a.signatory_name) + docRow('signature', 'docSignature') + f('expSignature', 'exp_signature', (a.doc_expiry || {}).signature, `type="date" dir="ltr" min="${new Date().toISOString().slice(0, 10)}"`))}
         ${sec('secContact', two(f('phoneL', 'phone', a.phone, 'dir="ltr" inputmode="tel" required'), f('emailCo', 'email', a.email, 'type="email" dir="ltr" required')) + f('igL', 'instagram', a.instagram ? '@' + a.instagram : '', `dir="ltr" autocapitalize="none" placeholder="${esc(t('igPh'))}"`))}
         ${sec('secAddress', f('address', 'address', a.address, 'required') + f('paci', 'paci_no', a.paci_no, 'dir="ltr" inputmode="numeric" maxlength="10" required'))}
+        ${sec('secHours', `<div class="f" data-daysbox><span style="font-size:14px;font-weight:600;color:#3C4E50">${esc(t('workDays'))}</span><div class="chips">${WDAYS.map((d) => `<label class="chip-check" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px"><input type="checkbox" name="wd" value="${d}" ${(a.work_days || []).includes(d) ? 'checked' : ''}> ${esc(t('d_' + d))}</label>`).join('')}</div></div>`
+          + two(f('wFrom', 'w_from', (a.work_hours || {}).from, 'type="time" dir="ltr" required'), f('wTo', 'w_to', (a.work_hours || {}).to, 'type="time" dir="ltr" required'))
+          + two(f('wFrom2', 'w_from2', (a.work_hours || {}).from2, 'type="time" dir="ltr"'), f('wTo2', 'w_to2', (a.work_hours || {}).to2, 'type="time" dir="ltr"'))
+          + docRow('manpower', 'docManpower') + `<p class="muted" style="margin:0;font-size:13px">${esc(t('hoursNote'))}</p>`)}
         ${sec('secBank', two(f('bankName', 'bank_name', a.bank_name, 'required'), f('holder', 'account_holder', a.account_holder, 'required'))
           + f('iban', 'iban', a.iban, 'dir="ltr" placeholder="KW00XXXX0000000000000000000000" maxlength="34" required') + docRow('iban_cert', 'docIban')
           + `<p class="muted" style="margin:0;font-size:13px">${esc(t('bankNote'))}</p>`)}
@@ -169,6 +177,10 @@ export function installOnboarding(ctx) {
       const ig = String(fd.get('instagram') || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
       if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) throw new Error('badIg');
       row.instagram = ig || null;
+      row.work_days = fd.getAll('wd').map(String).filter((d) => WDAYS.includes(d));
+      const wh = {};
+      ['from', 'to', 'from2', 'to2'].forEach((k) => { const v = String(fd.get('w_' + k) || '').trim(); if (/^\d{2}:\d{2}$/.test(v)) wh[k] = v; });
+      row.work_hours = wh;
       const nd = { ...docs };
       nd.other = [...others];
       for (const inp of form.querySelectorAll('input[data-doc]')) {
@@ -212,7 +224,7 @@ export function installOnboarding(ctx) {
     };
     // Highlight every missing required field / document before sending.
     const REQ = ['company_name', 'license_no', 'license_expiry', 'exp_tourism', 'exp_civil_id', 'owner_name', 'owner_civil_id', 'signatory_name', 'phone', 'email', 'address', 'paci_no', 'bank_name', 'account_holder', 'iban'];
-    const REQ_DOCS = { license: 'docLicense', articles: 'docArticles', tourism: 'docTourism', civil_id: 'docCivil', signature: 'docSignature', iban_cert: 'docIban' };
+    const REQ_DOCS = { license: 'docLicense', articles: 'docArticles', tourism: 'docTourism', civil_id: 'docCivil', signature: 'docSignature', iban_cert: 'docIban', manpower: 'docManpower' };
     const validate = () => {
       form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
       const missing = [];
@@ -225,6 +237,8 @@ export function installOnboarding(ctx) {
         const picked = box?.querySelector('input[type=file]')?.files?.length;
         if (!docs[k] && !picked) { box?.classList.add('invalid'); missing.push(t(l).replace(' *', '').split(' (')[0]); }
       });
+      if (!form.querySelectorAll('input[name="wd"]:checked').length) { form.querySelector('[data-daysbox]')?.classList.add('invalid'); missing.push(t('workDays').replace(' *', '')); }
+      ['w_from', 'w_to'].forEach((n) => { const inp = form.querySelector(`[name="${n}"]`); if (inp && !inp.value) { inp.classList.add('invalid'); missing.push(t(n === 'w_from' ? 'wFrom' : 'wTo').replace(' *', '')); } });
       const errBox = document.getElementById('missing');
       if (missing.length) {
         errBox.innerHTML = `<b>${esc(t('missingList'))}</b><ul style="margin:6px 0 0;padding-inline-start:20px">${missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
@@ -280,7 +294,7 @@ export function installOnboarding(ctx) {
           <span class="row" style="gap:8px"><span class="muted" style="font-size:13px">${a.submitted_at ? esc(fmtDate(a.submitted_at)) : ''}</span><span class="badge ${tone(a.status)}">${esc(stLabel(a))}</span></span></summary>
         <dl class="kv" style="margin-top:12px">
           ${kv('companyNameAr', a.company_name_ar)}${kv('licenseNo', a.license_no)}${kv('licenseExpiry', a.license_expiry)}${kv('ownerName', a.owner_name)}${kv('ownerCivil', a.owner_civil_id)}
-          ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${kv('emailCo', a.email)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}<dt>${esc(t('secTerms'))}</dt><dd>${a.terms_version ? esc(t('acceptedOn', { v: a.terms_version, d: a.terms_accepted_at ? fmtDate(a.terms_accepted_at) : '—', n: a.terms_signer || '—' })) : esc(t('notAccepted'))}
+          ${kv('signatory', a.signatory_name)}${kv('workHoursL', hoursText(a))}${kv('phoneL', a.phone)}${kv('emailCo', a.email)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}<dt>${esc(t('secTerms'))}</dt><dd>${a.terms_version ? esc(t('acceptedOn', { v: a.terms_version, d: a.terms_accepted_at ? fmtDate(a.terms_accepted_at) : '—', n: a.terms_signer || '—' })) : esc(t('notAccepted'))}
             ${a.terms_signature ? `<div><img src="${esc(a.terms_signature)}" alt="" style="max-height:70px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-top:6px"></div>` : ''}</dd>
         </dl>
         <div class="chips">${DOCS.filter(([k]) => docs[k]).map(([k, l]) => `<button class="btn ghost small" type="button" data-view="${esc(docs[k])}">📄 ${esc(t(l).replace(' *', ''))}</button>`).join('')}
@@ -447,7 +461,7 @@ export function installOnboarding(ctx) {
           <div class="card"><h2 style="margin-bottom:8px">${esc(t('companyData'))}</h2><dl class="kv">
             ${kv('agCode', a.code)}${kv('expTourism', (a.doc_expiry || {}).tourism)}${kv('expCivil', (a.doc_expiry || {}).civil_id)}${kv('expSignature', (a.doc_expiry || {}).signature)}
             ${kv('licenseNo', a.license_no)}${kv('licenseExpiry', a.license_expiry)}${kv('ownerName', a.owner_name)}${kv('ownerCivil', a.owner_civil_id)}
-            ${kv('signatory', a.signatory_name)}${kv('phoneL', a.phone)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}
+            ${kv('signatory', a.signatory_name)}${kv('workHoursL', hoursText(a))}${kv('phoneL', a.phone)}${a.instagram ? `<dt>${esc(t('igL').replace(/ \(.*\)/, ''))}</dt><dd dir="ltr"><a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a></dd>` : ''}${kv('address', a.address)}${kv('paci', a.paci_no)}
             ${kv('bankName', a.bank_name)}${kv('holder', a.account_holder)}${kv('iban', a.iban)}</dl></div>
           <div class="card"><h2 style="margin-bottom:8px">${esc(t('documents'))}</h2><div class="chips">
             ${DOCS.filter(([k]) => docs[k]).map(([k, l]) => `<button class="btn ghost small" type="button" data-view="${esc(docs[k])}">📄 ${esc(t(l).replace(' *', '').split(' (')[0])}</button>`).join('')}
