@@ -18,6 +18,7 @@ import { installSupport } from './support.js?v=2';
 import { installIssue } from './issue.js?v=7';
 import { installPayouts } from './payouts.js?v=4';
 import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=3';
+import { installBookFlow } from './bookflow.js?v=1';
 import { installMfKyc } from './mfkyc.js?v=2';
 
 const CFG = window.TP_CONFIG || {};
@@ -213,6 +214,7 @@ setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
 const X = install({ sb, state, t, esc, money, place, fmtDate, shell, toast, STR, SERVICES, TYPES, route, terms: TM, suggest: { airlineField, hotelField }, support: SP });
 const LV = installLevel({ sb, t, esc, fmtDate, shell, STR });
+const BF = installBookFlow({ sb, t, esc, money, fmtDate, STR, toast: (m) => toast(m), route: () => route() });
 const MK = installMfKyc({ sb, t, esc, fmtDate, shell, STR, state, toast: (m) => toast(m), route: () => route(), downloadTripartite, buildTripartite, loadZip, saveBlob });
 const CP = installControl({ sb, state, t, esc, money, fmtDate, shell, toast, STR, fallback: () => X.viewOverview() });
 const O = installOnboarding({ sb, state, t, esc, fmtDate, shell, toast, STR, $app, brand, langToggle, route, terms: TM });
@@ -910,7 +912,7 @@ async function viewOffers(onlyBooked = false) {
     if (!onlyBooked) return '';
     const p = pays[o.id];
     const st = p ? p.status : 'none';
-    return `<td><span class="badge ${st === 'paid' ? 'good' : st === 'none' ? '' : 'accent'}">${esc(t('pay_' + st))}</span></td>
+    return `<td>${BF.confirmCell(o, st === 'paid')}</td><td><span class="badge ${st === 'paid' ? 'good' : st === 'none' ? '' : 'accent'}">${esc(t('pay_' + st))}</span></td>
       <td>${p && p.status === 'paid' ? esc(money(p.commission)) : '—'}</td>
       <td>${p && p.status === 'paid' ? esc(money(p.partner_share)) : '—'}</td>
       <td>${o.confirmed_at ? `<a class="badge good" href="#/issue/${esc(o.id)}">${esc(t('confirmedOn', { d: fmtDate(o.confirmed_at) }))}</a>` : `<a class="btn small" href="#/issue/${esc(o.id)}">${esc(t('isBtn'))}</a>`}</td>`;
@@ -925,8 +927,10 @@ async function viewOffers(onlyBooked = false) {
   shell(key, `
     <div class="top"><h1>${esc(onlyBooked ? t('bookingsTitle') : t('myOffersTitle'))}</h1></div>
     ${rows ? `<div class="tbl-wrap"><table>
-      <thead><tr><th scope="col">${esc(t('destination'))}</th><th scope="col">${esc(t('dates'))}</th><th scope="col">${esc(t('traveler'))}</th><th scope="col">${esc(t('price'))}</th><th scope="col">${esc(t('status'))}</th>${onlyBooked ? `<th scope="col">${esc(t('payStatus'))}</th><th scope="col">${esc(t('commission'))}</th><th scope="col">${esc(t('net'))}</th><th scope="col">${esc(t('confirmCol'))}</th>` : ''}<th scope="col">${esc(t('sentAt'))}</th></tr></thead>
-      <tbody>${rows}</tbody></table></div>` : `<div class="card empty">${esc(onlyBooked ? t('noBookings') : t('noOffers'))}</div>`}`);
+      <thead><tr><th scope="col">${esc(t('destination'))}</th><th scope="col">${esc(t('dates'))}</th><th scope="col">${esc(t('traveler'))}</th><th scope="col">${esc(t('price'))}</th><th scope="col">${esc(t('status'))}</th>${onlyBooked ? `<th scope="col">${esc(t('bfConfirm'))}</th><th scope="col">${esc(t('payStatus'))}</th><th scope="col">${esc(t('commission'))}</th><th scope="col">${esc(t('net'))}</th><th scope="col">${esc(t('confirmCol'))}</th>` : ''}<th scope="col">${esc(t('sentAt'))}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>` : `<div class="card empty">${esc(onlyBooked ? t('noBookings') : t('noOffers'))}</div>`}
+    ${onlyBooked ? await BF.changesHtml() : ''}`);
+  if (onlyBooked) { BF.wireConfirm(); BF.wireChanges(); }
   document.querySelectorAll('tr.link').forEach((tr) => {
     tr.onclick = (e) => { if (!e.target.closest('a') && !e.target.closest('button')) location.hash = tr.dataset.href; };
     tr.onkeydown = (e) => { if (e.key === 'Enter') location.hash = tr.dataset.href; };
