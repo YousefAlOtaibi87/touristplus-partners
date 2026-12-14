@@ -40,10 +40,10 @@ end $function$;
 grant execute on function public.addon_open_provider(uuid, text) to anon, authenticated;
 
 -- 2) P1 Travel row: approved, link template ready, kept OFF until Yousef switches it on before launch.
--- Replace CAMREF with the P1 Travel campaign ref from Partnerize (Tracking links page).
+-- camref 1101l6A2Ye = P1 Travel (default, English) campaign, read from Partnerize Tracking page 14 Dec 2026.
 update public.addon_providers set
   status = 'approved',
-  link = 'https://prf.hn/click/camref:CAMREF/pubref:{sub}/adref:{adref}',
+  link = 'https://p1travel.prf.hn/click/camref:1101l6A2Ye/pubref:{sub}/adref:{adref}',
   active = false,
   admin_note = admin_note || E'\n✅ وافقوا على الانضمام في Partnerize (14 ديسمبر 2026). يبون adref خاص لكل مكان بالتطبيق. نبلغهم لما يشتغل القسم في يناير.'
 where id = '8dc61fae-1001-4fc0-a6ef-c93de78d87a4';
