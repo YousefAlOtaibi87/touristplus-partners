@@ -23,7 +23,7 @@ export function installIssue(ctx) {
     k_hotel: 'تأكيد الفندق', k_ticket: 'التذاكر الإلكترونية', k_transfers: 'تأكيد التوصيل', k_tours: 'تأكيد الجولات', k_visa: 'التأشيرة', k_insurance: 'وثيقة التأمين', k_other: 'ملف آخر',
     isAttach: 'إرفاق ملف', isFileHint: 'PDF أو صورة، حتى 10 ميغا', isFileBad: 'نوع الملف لازم PDF أو صورة وحجمه أقل من 10 ميغا.', isUploaded: 'تم رفع الملف', isRemove: 'حذف', isOpen: 'فتح',
     isSave: 'حفظ', isSaved: 'تم الحفظ', isIssue: '✓ تأكيد الحجز وإرسال القسيمة للمسافر', isIssued: 'تم تأكيد الحجز وإرسال القسيمة للمسافر.',
-    isMissing: 'باقي قبل التأكيد:', isReady: 'كل شي مكتمل، تقدر تأكد الحجز.', isDone: 'الحجز مؤكد', isRef: 'رقم الحجز',
+    fEdit: 'تعديل الطيران', fEditSave: 'حفظ تعديل الطيران', fEditHint: 'إذا تغيّرت رحلة الطيران بعد التأكيد، عدّلها هنا. يوصل المسافر تنبيه في التطبيق وإيميل بالتفاصيل الجديدة.', fEditDone: 'تم حفظ التعديل، وتم إبلاغ المسافر بالتطبيق والإيميل.', fEditBad: 'أكمل بيانات الطيران (رقم الحجز ورحلة الذهاب) قبل الحفظ.', isMissing: 'باقي قبل التأكيد:', isReady: 'كل شي مكتمل، تقدر تأكد الحجز.', isDone: 'الحجز مؤكد', isRef: 'رقم الحجز',
     isNote: 'لا تكتب اسم مكتبك أو أرقامه في الحقول. الملفات المرفقة تراجعها إدارة المنصة ولا تظهر للمسافر.',
     m_hotel: 'تفاصيل الفندق', m_file_hotel: 'ملف تأكيد الفندق', m_file_ticket: 'ملف التذاكر', m_flight_tickets: 'اسم ورقم التذكرة لكل مسافر',
   });
@@ -45,7 +45,7 @@ export function installIssue(ctx) {
     k_hotel: 'Hotel confirmation', k_ticket: 'E-tickets', k_transfers: 'Transfer confirmation', k_tours: 'Tour confirmation', k_visa: 'Visa', k_insurance: 'Insurance policy', k_other: 'Other file',
     isAttach: 'Attach file', isFileHint: 'PDF or image, up to 10 MB', isFileBad: 'The file must be a PDF or image under 10 MB.', isUploaded: 'File uploaded', isRemove: 'Remove', isOpen: 'Open',
     isSave: 'Save', isSaved: 'Saved', isIssue: '✓ Confirm booking and send the voucher', isIssued: 'Booking confirmed and voucher sent to the traveler.',
-    isMissing: 'Still missing:', isReady: 'Everything is complete. You can confirm the booking.', isDone: 'Booking confirmed', isRef: 'Booking ref',
+    fEdit: 'Edit flight', fEditSave: 'Save flight change', fEditHint: 'If the flight changes after confirmation, update it here. The traveler gets an app notification and an e-mail with the new details.', fEditDone: 'Change saved; the traveler was notified in the app and by e-mail.', fEditBad: 'Complete the flight details (booking ref and outbound flight) before saving.', isMissing: 'Still missing:', isReady: 'Everything is complete. You can confirm the booking.', isDone: 'Booking confirmed', isRef: 'Booking ref',
     isNote: 'Do not write your agency name or numbers in the fields. Attached files are reviewed by the platform and never shown to the traveler.',
     m_hotel: 'Hotel details', m_file_hotel: 'Hotel confirmation file', m_file_ticket: 'Ticket file', m_flight_tickets: 'Name and ticket number for each passenger',
   });
@@ -130,7 +130,8 @@ export function installIssue(ctx) {
         ${input('name', t('hName'), h.name || (i === 0 ? o.hotel : ''), { ro })}${input('confirmation', t('hConf'), h.confirmation, { ltr: true, ro })}${input('room', t('hRoom'), h.room, { ro })}
         ${input('check_in', t('hIn'), h.check_in || (i === 0 ? r.depart : ''), { type: 'date', ro })}${input('check_out', t('hOut'), h.check_out || (i === hotels.length - 1 ? r.ret : ''), { type: 'date', ro })}
         ${select('board', t('hBoard'), h.board, BOARDS, 'b_', ro)}${select('cancel', t('hCancel'), h.cancel, ['ref', 'non'], 'c_', ro)}</div>`).join('<hr style="border:0;border-top:1px solid var(--line,#e2e8f0)">')}</section>` : '';
-    const flightBlock = sv.includes('flights') ? `<section class="card" style="display:grid;gap:10px" id="is-flight"><h2 style="margin:0">${esc(t('isFlight'))}</h2>
+    const flightBlock = sv.includes('flights') ? `<section class="card" style="display:grid;gap:10px" id="is-flight"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${esc(t('isFlight'))}</h2>${issued && !admin ? `<button type="button" class="btn ghost small" id="is-fedit">✏️ ${esc(t('fEdit'))}</button>` : ''}</div>
+      ${issued && !admin ? `<p class="muted" style="margin:0;font-size:13px">${esc(t('fEditHint'))}</p>` : ''}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${input('pnr', t('fPnr'), fl.pnr, { ltr: true, max: 20, ro })}${leg('out', t('fOut'), fl.out, r.depart, ro, r.cabin || '')}${r.ret ? leg('ret', t('fRet'), fl.ret, r.ret, ro, r.cabin || '') : ''}${bagFields(fl.baggage, ro)}</div>
       <div style="display:grid;gap:6px">${tickets.map((tk, i) => `<div data-ticket="${i}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${input('name', `${t('fPax')} ${i + 1}`, tk.name, { ltr: true, ro })}${input('number', `${t('fTicket')} ${i + 1}`, tk.number, { ltr: true, max: 30, ro })}</div>`).join('')}</div></section>` : '';
     const extras = EXTRA.filter((k) => sv.includes(k));
@@ -194,7 +195,9 @@ export function installIssue(ctx) {
         toast(t('erSent')); viewIssue(offerId);
       });
     });
-    if (ro) return;
+    // An issued booking is read-only, except that the agency can update the flight (the traveler is told by app notification and e-mail).
+    const canEditFlight = issued && !admin && !!document.getElementById('is-flight');
+    if (ro && !canEditFlight) return;
     document.querySelectorAll('[data-air]').forEach((sel) => sel.addEventListener('change', () => {
       const no = document.querySelector(`[name="${sel.dataset.air}_no"]`);
       const code = (sel.value.match(/\(([A-Z0-9]{2})\)$/) || [])[1];
@@ -242,15 +245,27 @@ export function installIssue(ctx) {
       if (er) { toast(t('errGeneric')); return false; }
       return true;
     };
-    document.getElementById('is-save').onclick = async () => { if (await save()) { toast(t('isSaved')); viewIssue(offerId); } };
-    document.getElementById('is-issue').onclick = async (e) => {
+    const fedit = document.getElementById('is-fedit');
+    if (fedit) fedit.onclick = async () => {
+      const fe = document.getElementById('is-flight');
+      if (!fedit.dataset.on) {
+        fe.querySelectorAll('input,select').forEach((el) => { el.disabled = false; el.readOnly = false; });
+        fedit.dataset.on = '1'; fedit.textContent = t('fEditSave'); fedit.classList.remove('ghost'); return;
+      }
+      fedit.disabled = true;
+      const { error: er } = await sb.rpc('agency_update_flight', { p_offer: offerId, p_flight: collect().p_flight });
+      if (er) { fedit.disabled = false; return toast(/incomplete/.test(er.message) ? t('fEditBad') : t('errGeneric')); }
+      toast(t('fEditDone')); viewIssue(offerId);
+    };
+    if (document.getElementById('is-save')) document.getElementById('is-save').onclick = async () => { if (await save()) { toast(t('isSaved')); viewIssue(offerId); } };
+    if (document.getElementById('is-issue')) document.getElementById('is-issue').onclick = async (e) => {
       e.target.disabled = true;
       if (!(await save())) { e.target.disabled = false; return; }
       const { error: er } = await sb.rpc('agency_issue_booking', { p_offer: offerId });
       if (er) { toast(t('errGeneric')); return viewIssue(offerId); }
       toast(t('isIssued')); viewIssue(offerId);
     };
-    document.getElementById('is-file').onchange = async (e) => {
+    if (document.getElementById('is-file')) document.getElementById('is-file').onchange = async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
       if (!MIME.includes(f.type) || f.size > 10 * 1024 * 1024) { e.target.value = ''; return toast(t('isFileBad')); }
