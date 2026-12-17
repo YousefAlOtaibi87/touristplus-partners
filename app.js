@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { install } from './extra.js?v=59';
+import { install } from './extra.js?v=60';
 import { AIRLINES } from './airlines.js?v=1';
 import { setupSuggest, airlineField, hotelField } from './suggest.js?v=2';
 // Departure cities a traveler can pick in the app (IATA code). Requests from older app versions are Kuwait.
@@ -8,8 +8,8 @@ const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[docum
 import { installOnboarding } from './onboarding.js?v=27';
 import { installTerms } from './terms.js?v=22';
 import { installEsim } from './esim.js?v=3';
-import { installControl } from './control.js?v=20';
-import { installLevel } from './level.js?v=1';
+import { installControl } from './control.js?v=21';
+import { installLevel } from './level.js?v=2';
 import { installInsights } from './insights.js?v=1';
 import { installEvents } from './events.js?v=5';
 import { installAddons } from './addons.js?v=2';
