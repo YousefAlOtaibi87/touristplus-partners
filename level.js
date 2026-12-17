@@ -4,18 +4,18 @@ export function installLevel(ctx) {
   const STR = {
     ar: { lvTitle: 'مستواي وعمولتي', lvSub: 'مستواك يتحدث تلقائياً أول كل شهر من أدائك في آخر 90 يوم، وكل ما ارتفع مستواك نزلت عمولتك.',
       lv_regular: 'عادي', lv_silver: 'فضي 🥈', lv_gold: 'ذهبي 🥇', lvNow: 'مستواك الحالي', lvUpdated: 'آخر تحديث', lvViol: 'رجع مستواك للعادي بسبب مخالفة مسجّلة عليك، ويتحدث من جديد أول الشهر.',
-      lvTiers: 'نسبة العمولة حسب قيمة الحجز', lvUpto: 'حتى {v} د.ك', lvOver: 'أكثر من {v} د.ك', lvYourRate: 'نسبتك بعد خصم مستواك', lvMin: 'الحد الأدنى للعمولة {p}% و {k} د.ك للحجز، وتنثبت النسبة على الحجز وقت الدفع.',
+      lvTiers: 'نسبة العمولة حسب قيمة الحجز', lvUpto: 'حتى {v} د.ك', lvOver: 'أكثر من {v} د.ك', lvYourRate: 'نسبتك بعد خصم مستواك', lvMin: 'العمولة نسبة مئوية فقط بدون حد أدنى أو مبلغ ثابت، وتنثبت النسبة على الحجز وقت الدفع.',
       lvPkg: 'حجوزات العروض الخاصة: {r}%', lvIntro: '🎁 أنت في الفترة التمهيدية: عمولتك {r}% على حجوزات الطلبات حتى {d}، وبعدها تُطبَّق الشرائح.',
       lvNext: 'عشان توصل للمستوى {l}', lvTop: 'أنت في أعلى مستوى 👏 حافظ على أدائك.', lvBookings: 'حجوزات مدفوعة', lvRating: 'تقييم المسافرين', lvResp: 'الرد المعتاد على المسافرين', lvNoViol: 'بدون مخالفات', lvDocs: 'رفع مستندات الحجز خلال 48 ساعة',
-      lvMinutes: '{m} دقيقة', lvNoData: 'لا توجد بيانات بعد', lvNoRating: 'لا يوجد تقييم بعد', lvPerks: 'مزايا المستويات', lvSilverPerk: 'خصم {d}% من نسبة الشريحة', lvGoldPerk: 'خصم {d}% من نسبة الشريحة + إعلان عرض خاص أسبوعي مجاني كل شهر',
-      lvFreeAd: 'إعلانك الأسبوعي المجاني لهالشهر متاح من صفحة «عروضي الخاصة».', lvFreeUsed: 'استخدمت إعلانك الأسبوعي المجاني لهالشهر.' },
+      lvMinutes: '{m} دقيقة', lvNoData: 'لا توجد بيانات بعد', lvNoRating: 'لا يوجد تقييم بعد', lvPerks: 'مزايا المستويات', lvSilverPerk: 'خصم {d}% من نسبة الشريحة', lvGoldPerk: 'خصم {d}% من نسبة الشريحة + نشر العروض الخاصة بدون رسوم إعلان (بحد أقصى عرضين في نفس الوقت)',
+      lvFreeAd: 'تقدر تنشر عروضك الخاصة بدون رسوم إعلان، بحد أقصى {m} عروض منشورة في نفس الوقت (منشور الحين: {n}).', lvFreeUsed: 'وصلت الحد: {m} عروض مجانية منشورة في نفس الوقت.' },
     en: { lvTitle: 'My level & commission', lvSub: 'Your level updates automatically on the 1st of each month from your last 90 days; the higher your level, the lower your commission.',
       lv_regular: 'Regular', lv_silver: 'Silver 🥈', lv_gold: 'Gold 🥇', lvNow: 'Your level', lvUpdated: 'Last updated', lvViol: 'Your level went back to Regular because of a recorded violation; it updates again on the 1st.',
-      lvTiers: 'Commission by booking value', lvUpto: 'Up to {v} KWD', lvOver: 'Over {v} KWD', lvYourRate: 'Your rate after level discount', lvMin: 'Minimum commission {p}% and {k} KWD per booking; the rate is fixed on the booking at payment.',
+      lvTiers: 'Commission by booking value', lvUpto: 'Up to {v} KWD', lvOver: 'Over {v} KWD', lvYourRate: 'Your rate after level discount', lvMin: 'Commission is a percentage only, with no minimum or fixed amount; the rate is fixed on the booking at payment.',
       lvPkg: 'Special-offer bookings: {r}%', lvIntro: '🎁 You are in the introductory period: {r}% on request bookings until {d}, then the tiers apply.',
       lvNext: 'To reach {l}', lvTop: 'You are at the top level 👏 Keep it up.', lvBookings: 'Paid bookings', lvRating: 'Traveler rating', lvResp: 'Typical reply to travelers', lvNoViol: 'No violations', lvDocs: 'Booking documents uploaded within 48h',
-      lvMinutes: '{m} min', lvNoData: 'No data yet', lvNoRating: 'Not rated yet', lvPerks: 'Level benefits', lvSilverPerk: '{d}% off the tier rate', lvGoldPerk: '{d}% off the tier rate + one free weekly special-offer ad each month',
-      lvFreeAd: 'Your free weekly ad for this month is available on the "My special offers" page.', lvFreeUsed: 'You have used your free weekly ad for this month.' },
+      lvMinutes: '{m} min', lvNoData: 'No data yet', lvNoRating: 'Not rated yet', lvPerks: 'Level benefits', lvSilverPerk: '{d}% off the tier rate', lvGoldPerk: '{d}% off the tier rate + special-offer ads with no listing fee (up to two live at the same time)',
+      lvFreeAd: 'You can publish special offers with no listing fee, up to {m} live at the same time (live now: {n}).', lvFreeUsed: 'Limit reached: {m} free offers live at the same time.' },
   };
   Object.keys(STR).forEach((l) => Object.assign(ctx.STR[l], STR[l]));
 
@@ -45,7 +45,7 @@ export function installLevel(ctx) {
       <div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="muted">${esc(t('lvNow'))}</span>
         <div style="font-size:26px;font-weight:800;color:#10272B">${esc(t('lv_' + lv))}</div>
         ${L.updated_at ? `<span class="muted" style="font-size:12px">${esc(t('lvUpdated'))}: ${esc(fmtDate(L.updated_at))}</span>` : ''}
-        ${lv === 'gold' ? `<span class="badge ${L.free_ad_used ? '' : 'good'}" style="align-self:flex-start">${esc(t(L.free_ad_used ? 'lvFreeUsed' : 'lvFreeAd'))}</span>` : ''}</div>
+        ${lv === 'gold' ? `<span class="badge ${L.free_ads_live >= L.free_ads_max ? '' : 'good'}" style="align-self:flex-start">${esc(t(L.free_ads_live >= L.free_ads_max ? 'lvFreeUsed' : 'lvFreeAd', { m: L.free_ads_max, n: L.free_ads_live || 0 }))}</span>` : ''}</div>
       <div class="card" style="margin-top:12px"><h2 style="margin:0 0 8px">${esc(t('lvTiers'))}</h2>
         <div class="tbl-wrap"><table><thead><tr><th></th><th>%</th><th>${esc(t('lvYourRate'))}</th></tr></thead><tbody>${tiers}</tbody></table></div>
         <p class="muted" style="margin:8px 0 0;font-size:13px">${esc(t('lvMin', { p: L.min_pct, k: L.min_kd }))} · ${esc(t('lvPkg', { r: L.package_rate }))}</p></div>
