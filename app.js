@@ -7,7 +7,7 @@ const ORIGINS = { KWI: ['الكويت', 'Kuwait'], RUH: ['الرياض', 'Riyadh
 const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[document.documentElement.lang === 'ar' ? 0 : 1]} (${c || 'KWI'})` : c; };
 import { installOnboarding } from './onboarding.js?v=27';
 import { installTerms } from './terms.js?v=22';
-import { installEsim } from './esim.js?v=3';
+import { installEsim } from './esim.js?v=4';
 import { installControl } from './control.js?v=21';
 import { installLevel } from './level.js?v=2';
 import { installInsights } from './insights.js?v=1';
