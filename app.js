@@ -10,6 +10,7 @@ import { installTerms } from './terms.js?v=22';
 import { installEsim } from './esim.js?v=4';
 import { installControl } from './control.js?v=21';
 import { installLevel } from './level.js?v=2';
+import { installInvoices } from './invoices.js?v=1';
 import { installInsights } from './insights.js?v=1';
 import { installEvents } from './events.js?v=5';
 import { installAddons } from './addons.js?v=3';
@@ -214,6 +215,7 @@ setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
 const X = install({ sb, state, t, esc, money, place, fmtDate, shell, toast, STR, SERVICES, TYPES, route, terms: TM, suggest: { airlineField, hotelField }, support: SP });
 const LV = installLevel({ sb, t, esc, fmtDate, shell, STR });
+const INV = installInvoices({ sb, t, esc, fmtDate, shell, STR, state });
 const BF = installBookFlow({ sb, t, esc, money, fmtDate, STR, toast: (m) => toast(m), route: () => route() });
 const MK = installMfKyc({ sb, t, esc, fmtDate, shell, STR, state, toast: (m) => toast(m), route: () => route(), downloadTripartite, buildTripartite, loadZip, saveBlob });
 const CP = installControl({ sb, state, t, esc, money, fmtDate, shell, toast, STR, fallback: () => X.viewOverview() });
@@ -327,6 +329,7 @@ async function route() {
   if (view === 'notices') return X.viewMyNotices();
   if (view === 'packages') return X.viewPackages();
   if (view === 'level') return LV.viewLevel();
+  if (view === 'invoices') return INV.viewInvoices();
   if (view === 'mf') return MK.viewMf();
   if (view === 'terms') return TM.viewTerms();
   if (view === 'package' && id) return X.viewPackage(id);
@@ -473,6 +476,7 @@ function shell(active, inner) {
         ${link('packages', '#/packages', t('navPackages'))}
         ${link('documents', '#/documents', t('navDocs'))}
         ${link('level', '#/level', t('navLevel'))}
+        ${link('invoices', '#/invoices', t('navInvoices'))}
         ${link('notices', '#/notices', t('navNotices'), (state.unread || 0) + (state.supportUnread || 0))}
         ${link('terms', '#/terms', t('navTerms'))}`}
       </nav>
