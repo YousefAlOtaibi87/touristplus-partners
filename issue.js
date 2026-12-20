@@ -234,7 +234,11 @@ export function installIssue(ctx) {
         const a = one('chk', 'شحن'), b = one('cab', 'مقصورة');
         return a && b ? `${a} · ${b}` : '';
       };
-      const flight = fe ? { pnr: val(fe, 'pnr'), out: legVal('out'), ret: legVal('ret'), baggage: bagVal(), tickets: [...fe.querySelectorAll('[data-ticket]')].map((el) => ({ name: val(el, 'name'), number: val(el, 'number') })) } : null;
+      // Machine-readable legs (IATA airline code + flight number + local date/time) so a flight-status service can track them.
+      const legObj = (k) => { const air = val(fe, k + '_air'), no = val(fe, k + '_no').toUpperCase().replace(/\s+/g, '').replace(new RegExp('^' + air), ''), d = val(fe, k + '_date');
+        return air && no && d ? { dir: k, carrier: air, number: no, flight: air + no, date: d, time: val(fe, k + '_time') } : null; };
+      const legs = fe ? ['out', 'ret'].map(legObj).filter(Boolean) : [];
+      const flight = fe ? { pnr: val(fe, 'pnr'), out: legVal('out'), ret: legVal('ret'), legs, baggage: bagVal(), tickets: [...fe.querySelectorAll('[data-ticket]')].map((el) => ({ name: val(el, 'name'), number: val(el, 'number') })) } : null;
       const xe = document.getElementById('is-extras');
       const extrasOut = {};
       if (xe) extras.forEach((k) => { extrasOut[k] = val(xe, k); });
