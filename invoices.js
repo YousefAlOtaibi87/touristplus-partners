@@ -4,10 +4,10 @@ export function installInvoices(ctx) {
   const STR = {
     ar: { navInvoices: 'فواتيري', invTitle: 'فواتيري', invSub: 'الفواتير اللي تصدرها TheTouristPlus لمكتبك (مثل رسوم الإعلان المميز). كل فاتورة توصلك على إيميل المكتب بعد الدفع.',
       invNo: 'رقم الفاتورة', invDate: 'التاريخ', invDesc: 'الوصف', invAmount: 'المبلغ', invNone: 'ما عندك فواتير للحين.', invPrint: 'عرض وطباعة',
-      invAd: 'رسوم إعلان مميز للعرض: {p}', invAdPeriod: '{d} يوم · من {a} إلى {b}', invPayRef: 'رقم عملية الدفع', invTotal: 'الإجمالي المدفوع', invHead: 'فاتورة', invTo: 'المكتب' },
+      invAd: 'رسوم إعلان مميز', invAdPeriod: '{d} يوم · من {a} إلى {b}', invPayRef: 'رقم عملية الدفع', invTotal: 'الإجمالي المدفوع', invHead: 'فاتورة', invTo: 'المكتب' },
     en: { navInvoices: 'My invoices', invTitle: 'My invoices', invSub: 'Invoices TheTouristPlus issues to your agency (such as featured-ad fees). Each one is also e-mailed to your agency after payment.',
       invNo: 'Invoice no.', invDate: 'Date', invDesc: 'Description', invAmount: 'Amount', invNone: 'No invoices yet.', invPrint: 'View & print',
-      invAd: 'Featured-ad fee for offer: {p}', invAdPeriod: '{d} days · {a} to {b}', invPayRef: 'Payment ref.', invTotal: 'Total paid', invHead: 'Invoice', invTo: 'Agency' },
+      invAd: 'Featured-ad fee', invAdPeriod: '{d} days · {a} to {b}', invPayRef: 'Payment ref.', invTotal: 'Total paid', invHead: 'Invoice', invTo: 'Agency' },
   };
   Object.keys(STR).forEach((l) => Object.assign(ctx.STR[l], STR[l]));
   const kd = (n) => `${Number(n || 0).toFixed(3)} KWD`;
@@ -15,7 +15,7 @@ export function installInvoices(ctx) {
 
   function desc(i) {
     const L = i.lines || {};
-    if (L.type === 'ad') return { main: t('invAd', { p: L.package || '' }), sub: t('invAdPeriod', { d: L.days || '', a: fmtDate(L.starts_at), b: fmtDate(L.ends_at) }) };
+    if (L.type === 'ad') return { main: t('invAd'), sub: t('invAdPeriod', { d: L.days || '', a: fmtDate(L.starts_at), b: fmtDate(L.ends_at) }) };
     return { main: L.type || '', sub: '' };
   }
 
