@@ -27,7 +27,7 @@ export function installInvoices(ctx) {
       return `<tr><td dir="ltr"><b>${esc(i.no)}</b></td><td>${esc(fmtDate(i.date))}</td><td>${esc(d.main)}<br><span class="muted small">${esc(d.sub)}</span></td><td dir="ltr">${esc(kd(i.amount))}</td>
         <td><button class="btn ghost small" type="button" data-inv-print="${n}">${esc(t('invPrint'))}</button></td></tr>`; }).join('');
     shell('invoices', `<h1>${esc(t('invTitle'))}</h1><p class="muted">${esc(t('invSub'))}</p>
-      ${list.length ? `<div class="card"><table class="table"><thead><tr><th>${esc(t('invNo'))}</th><th>${esc(t('invDate'))}</th><th>${esc(t('invDesc'))}</th><th>${esc(t('invAmount'))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+      ${list.length ? `<div class="tbl-wrap"><table><thead><tr><th>${esc(t('invNo'))}</th><th>${esc(t('invDate'))}</th><th>${esc(t('invDesc'))}</th><th>${esc(t('invAmount'))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<p class="notice info">${esc(t('invNone'))}</p>`}`);
   }
 
