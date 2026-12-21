@@ -14,7 +14,7 @@ export function install(ctx) {
     navErrors: 'سجل الأخطاء', errTitle: 'سجل الأخطاء', errSub: 'أخطاء التطبيق ولوحة الإدارة، ومشاكل الدفع والمهام التلقائية والإشعارات اللي ما وصلت لأحد.', errDays: 'آخر', errDaysN: '{n} يوم', errNone: 'ما في أخطاء في هذي الفترة 👍', errCols: ['الوقت', 'المصدر', 'النوع', 'الرسالة', 'تفاصيل', 'المستخدم / المرجع'],
     src_app: 'التطبيق', src_portal: 'لوحة الإدارة', src_site: 'الموقع', src_payments: 'الدفع', src_cron: 'مهمة تلقائية', src_push: 'الإشعارات', errCopy: 'نسخ', errCopied: 'تم النسخ',
     gTitle: 'نمو المستخدمين', gPeriod: 'الفترة', gp_7: 'آخر 7 أيام', gp_30: 'آخر 30 يوم', gp_90: 'آخر 90 يوم', gp_month: 'هذا الشهر', gp_lastmonth: 'الشهر الماضي', gp_year: 'هذي السنة', gp_all: 'من البداية', gp_custom: 'فترة محددة', gFrom: 'من', gTo: 'إلى',
-    gNew: 'مسجّلين جدد في الفترة', gPrev: 'الفترة اللي قبلها', gChange: 'التغيّر', gAvg: 'متوسط باليوم', gTotalAt: 'إجمالي المسجّلين بنهاية الفترة', gBy_day: 'حسب اليوم', gBy_week: 'حسب الأسبوع', gBy_month: 'حسب الشهر', gTableNote: 'الجدول تحت يعرض المسجّلين في هذي الفترة.',
+    gNew: 'مسجّلين جدد في الفترة', gPrev: 'الفترة اللي قبلها', gChange: 'التغيّر', gAvg: 'متوسط باليوم', gTotalAt: 'إجمالي المسجّلين بنهاية الفترة', gBy_day: 'حسب اليوم', gBy_week: 'حسب الأسبوع', gBy_month: 'حسب الشهر', gTableNote: 'الجدول تحت يعرض كل المستخدمين المسجّلين، والفترة تأثر على الأرقام والرسم بس.',
     aTitle: 'نشاط المسافرين في الفترة', oOpens: 'فتحات التطبيق (عدّ دقيق)', oDevices: 'أجهزة فتحت التطبيق', oRetDev: 'أجهزة رجعت بأكثر من يوم', oGuests: 'فتحات بدون تسجيل', aVisits: 'زيارات (مستخدم/يوم)', aActive: 'مستخدمين نشطين', aReturning: 'مستخدمين راجعين', aReq: 'طلبات حجز', aRepeat: 'طلبوا أكثر من مرة', aBooked: 'تم الحجز', aPaid: 'منها مدفوع', aNot: 'لم يتم الحجز',
     aNotDetail: 'عندها عروض ولم تُحجز {a} · بدون عروض {b} · ملغاة {c} · منتهية {d}', aConv: 'نسبة التحويل (حجز ÷ طلبات)', aNote: 'الزيارات تُحسب من دخول المستخدم للتطبيق (مرة لكل مستخدم باليوم). «راجع» = دخل في يومين أو أكثر بالفترة أو مسجّل من قبلها.',
     confirmCol: 'تأكيد الحجز', confirmBtn: '✓ تأكيد الحجز', confirmAsk: 'تأكيد هذا الحجز؟ يوصل إشعار للمسافر إن حجزه تأكد.', confirmDone: 'تم تأكيد الحجز وإشعار المسافر.', confirmedOn: 'مؤكد {d}',
@@ -58,7 +58,7 @@ export function install(ctx) {
     navErrors: 'Error log', errTitle: 'Error log', errSub: 'Errors from the app and the admin portal, plus payment, scheduled-job and undelivered-notification problems.', errDays: 'Last', errDaysN: '{n} days', errNone: 'No errors in this period 👍', errCols: ['Time', 'Source', 'Type', 'Message', 'Details', 'User / ref'],
     src_app: 'App', src_portal: 'Admin portal', src_site: 'Website', src_payments: 'Payments', src_cron: 'Scheduled job', src_push: 'Notifications', errCopy: 'Copy', errCopied: 'Copied',
     gTitle: 'User growth', gPeriod: 'Period', gp_7: 'Last 7 days', gp_30: 'Last 30 days', gp_90: 'Last 90 days', gp_month: 'This month', gp_lastmonth: 'Last month', gp_year: 'This year', gp_all: 'All time', gp_custom: 'Custom range', gFrom: 'From', gTo: 'To',
-    gNew: 'New sign-ups in period', gPrev: 'Previous period', gChange: 'Change', gAvg: 'Average per day', gTotalAt: 'Total users at period end', gBy_day: 'By day', gBy_week: 'By week', gBy_month: 'By month', gTableNote: 'The table below shows users who signed up in this period.',
+    gNew: 'New sign-ups in period', gPrev: 'Previous period', gChange: 'Change', gAvg: 'Average per day', gTotalAt: 'Total users at period end', gBy_day: 'By day', gBy_week: 'By week', gBy_month: 'By month', gTableNote: 'The table below lists every registered user; the period only affects the figures and chart.',
     aTitle: 'Traveler activity in period', oOpens: 'App opens (exact)', oDevices: 'Devices that opened the app', oRetDev: 'Devices back on 2+ days', oGuests: 'Opens without sign-in', aVisits: 'Visits (user-days)', aActive: 'Active users', aReturning: 'Returning users', aReq: 'Trip requests', aRepeat: 'Requested more than once', aBooked: 'Booked', aPaid: 'of which paid', aNot: 'Not booked',
     aNotDetail: 'Has offers, not booked {a} · No offers {b} · Cancelled {c} · Expired {d}', aConv: 'Conversion (booked ÷ requests)', aNote: 'Visits are counted from app sign-ins (once per user per day). “Returning” = active on 2+ days in the period, or signed up before it.',
     confirmCol: 'Confirmation', confirmBtn: '✓ Confirm booking', confirmAsk: 'Confirm this booking? The traveler is notified that it is confirmed.', confirmDone: 'Booking confirmed and traveler notified.', confirmedOn: 'Confirmed {d}',
@@ -602,7 +602,7 @@ export function install(ctx) {
     };
     const draw = (q) => {
       const s = String(q || '').trim().toLowerCase();
-      const base = range ? all.filter((u) => inR(u, range[0], range[1])) : all;
+      const base = all;
       const list = s ? base.filter((u) => [u.full_name, u.email, u.phone].some((v) => String(v || '').toLowerCase().includes(s))) : base;
       body.innerHTML = list.length ? list.map(row).join('') : `<tr><td colspan="13" class="muted">${esc(t('uNone'))}</td></tr>`;
     };
@@ -626,7 +626,7 @@ export function install(ctx) {
     document.getElementById('u-csv').onclick = () => {
       const cell = (v) => { let x = String(v ?? ''); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
       const head = t('uCols');
-      const lines = [head.map(cell).join(',')].concat((range ? all.filter((u) => inR(u, range[0], range[1])) : all).map((u) => [u.full_name, u.email, u.phone, (u.created_at || '').slice(0, 10), (u.last_sign_in_at || '').slice(0, 10), prov(u.provider), u.lang, u.requests, u.bookings, u.spent, Number(u.devices) > 0 ? t('uYes') : t('uNo'), u.notify_promos ? t('uYes') : t('uNo')].map(cell).join(',')));
+      const lines = [head.map(cell).join(',')].concat(all.map((u) => [u.full_name, u.email, u.phone, (u.created_at || '').slice(0, 10), (u.last_sign_in_at || '').slice(0, 10), prov(u.provider), u.lang, u.requests, u.bookings, u.spent, Number(u.devices) > 0 ? t('uYes') : t('uNo'), u.notify_promos ? t('uYes') : t('uNo')].map(cell).join(',')));
       const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `thetouristplus-users-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
