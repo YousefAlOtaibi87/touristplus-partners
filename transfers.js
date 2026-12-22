@@ -6,6 +6,7 @@ export function installTransfers(ctx) {
     navTransfers: 'توصيل المطار', trTitle: 'طلبات توصيل المطار',
     trSub: 'بعد ما يدفع المسافر يوصل الطلب للمورّد. إذا أكّد اضغط «تأكيد»، وإذا اعتذر اضغط «اعتذار» ويرجع المبلغ كامل للمسافر.',
     trNone: 'ما في طلبات بعد.', trErr: 'ما قدرنا نحمّل الطلبات. حدّث الصفحة.', trTest: 'تجربة',
+    trHours: 'تنبيه info@ لو الشركة ما أكدت خلال (ساعات)', trHoursSave: 'حفظ', trHoursBad: 'اكتب رقم من 1 إلى 168.',
     trCols: ['الطلب', 'التوصيل', 'المسافر', 'السعر', 'للمورّد', 'الربح', 'الحالة', ''],
     ts_pending_payment: 'بانتظار الدفع', ts_awaiting_supplier: 'بانتظار التأكيد', ts_confirmed: 'مؤكد', ts_declined: 'اعتذار — المبلغ ما رجع', ts_refunded: 'تم الاسترجاع',
     trConfirm: 'تأكيد', trDecline: 'اعتذار', trPaid: 'تم الدفع للمورّد', trPaidOn: 'دفعنا للمورّد', trRefNo: 'رقم التأكيد',
@@ -20,6 +21,7 @@ export function installTransfers(ctx) {
     navTransfers: 'Airport transfers', trTitle: 'Airport transfer orders',
     trSub: 'Once the traveler pays, the request goes to the supplier. Press Confirm when they accept, or Decline to refund the traveler in full.',
     trNone: 'No orders yet.', trErr: 'Could not load the orders. Refresh the page.', trTest: 'Test',
+    trHours: 'Alert info@ if the company has not confirmed within (hours)', trHoursSave: 'Save', trHoursBad: 'Enter a number from 1 to 168.',
     trCols: ['Order', 'Transfer', 'Traveler', 'Price', 'Supplier', 'Profit', 'Status', ''],
     ts_pending_payment: 'Awaiting payment', ts_awaiting_supplier: 'Awaiting confirmation', ts_confirmed: 'Confirmed', ts_declined: 'Declined — not refunded', ts_refunded: 'Refunded',
     trConfirm: 'Confirm', trDecline: 'Decline', trPaid: 'Supplier paid', trPaidOn: 'Supplier paid', trRefNo: 'Confirmation no.',
@@ -36,8 +38,10 @@ export function installTransfers(ctx) {
   const TONE = { awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad' };
 
   async function viewTransfers() {
-    const { data, error } = await sb.rpc('admin_transfer_orders');
-    const head = `<div class="top"><div><h1>${esc(t('trTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:760px">${esc(t('trSub'))}</p></div></div>`;
+    const [{ data, error }, { data: cfg }] = await Promise.all([sb.rpc('admin_transfer_orders'), sb.from('transfer_settings').select('confirm_hours').eq('id', 1).maybeSingle()]);
+    const hrs = cfg?.confirm_hours;
+    const head = `<div class="top"><div><h1>${esc(t('trTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:760px">${esc(t('trSub'))}</p></div></div>
+      ${hrs ? `<form id="tr-hours" class="row" style="gap:8px;align-items:flex-end;margin:0 0 14px"><label class="f" style="margin:0">${esc(t('trHours'))}<input name="h" type="number" min="1" max="168" step="1" value="${esc(hrs)}" dir="ltr" style="width:110px"></label><button class="btn small" type="submit">${esc(t('trHoursSave'))}</button></form>` : ''}`;
     if (error) return shell('transfers', `${head}<p class="notice bad">${esc(t('trErr'))}</p>`);
     const orders = data || [];
     const btn = (act, o, label, kind = 'ghost') => `<button class="btn ${kind} small" type="button" data-tr="${act}" data-id="${esc(o.id)}">${esc(t(label))}</button>`;
@@ -61,6 +65,14 @@ export function installTransfers(ctx) {
       ? `<div class="tbl-wrap"><table><thead><tr>${t('trCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${orders.map(row).join('')}</tbody></table></div>`
       : `<p class="muted">${esc(t('trNone'))}</p>`}`);
 
+    const hf = document.getElementById('tr-hours');
+    if (hf) hf.onsubmit = async (e) => {
+      e.preventDefault();
+      const h = Math.round(Number(new FormData(hf).get('h')));
+      if (!(h >= 1 && h <= 168)) return toast(t('trHoursBad'));
+      const { error: he } = await sb.from('transfer_settings').update({ confirm_hours: h }).eq('id', 1);
+      toast(he ? t('trFail') : t('trDone'));
+    };
     const all = [...document.querySelectorAll('[data-tr]')];
     all.forEach((b) => (b.onclick = async () => {
       const o = orders.find((x) => x.id === b.dataset.id), action = b.dataset.tr;
