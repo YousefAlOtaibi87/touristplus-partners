@@ -265,12 +265,13 @@ export function installControl(ctx) {
     if (!main) return;
     const { data, error } = await sb.rpc('service_fee');
     if (error) return; // not set up in the database yet
+    if (!main.isConnected) return; // admin left the page while loading
     main.insertAdjacentHTML('beforeend', `<section class="card" style="margin-top:16px"><h2 style="margin:0 0 4px">${esc(t('sfTitle'))}</h2>
       <p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('sfHint'))}</p>
       <form id="sf-form" class="row" style="gap:12px;align-items:flex-end"><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">${esc(t('sfLabel'))}
         <input name="fee" type="number" step="0.001" min="0" max="100" value="${esc(Number(data || 0))}" dir="ltr" required></label>
         <button class="btn" type="submit">${esc(t('sfSave'))}</button></form></section>`);
-    document.getElementById('sf-form').onsubmit = async (e) => {
+    main.querySelector('#sf-form').onsubmit = async (e) => {
       e.preventDefault();
       const fee = Number(new FormData(e.target).get('fee'));
       if (!(fee >= 0 && fee <= 100)) return toast(t('e_bad_fee'));
