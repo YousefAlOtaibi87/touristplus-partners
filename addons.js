@@ -13,6 +13,9 @@ export function installAddons(ctx) {
     adLinkRequired: 'ما تقدر تفعّل الشركة بدون رابط العمولة.', adNameRequired: 'اكتب اسم الشركة.', adClicks: 'ضغطات المسافرين', adClicks30: 'آخر 30 يوم',
     adLive: 'مفعّلة', adSoon: 'قريباً', adAdd: '+ إضافة شركة', adNew: 'شركة جديدة', adCancel: 'إلغاء', adNone: 'ما في شركات للحين.',
     adShowClosed: 'إظهار الشركات المرفوضة والملغاة',
+    adMails: 'إيميلات الحجوزات', adMailsHint: 'أكثر من عنوان بينهم فاصلة. بعد ما يدفع المسافر يوصلهم إيميل الحجز (ونسخة لـ info@) لو الشركة مفعّلة.',
+    adCover: 'المدن والدول اللي تغطيها', adCoverHint: 'بالإنجليزي وبينهم فاصلة، مثل: ZRH, Zurich, Lucerne, Switzerland (كود المطار يكفي). النظام يختار الشركة حسب مدينة التوصيل.',
+    adBadEmail: 'في إيميل مو صحيح.',
   });
   Object.assign(STR.en, {
     navAddons: 'Add-on services', adTitle: 'Add-on services',
@@ -24,11 +27,15 @@ export function installAddons(ctx) {
     adLinkRequired: 'Add the affiliate link before switching the company on.', adNameRequired: 'Write the company name.', adClicks: 'Traveler taps', adClicks30: 'last 30 days',
     adLive: 'Live', adSoon: 'Coming soon', adAdd: '+ Add company', adNew: 'New company', adCancel: 'Cancel', adNone: 'No companies yet.',
     adShowClosed: 'Show rejected and cancelled companies',
+    adMails: 'Booking e-mails', adMailsHint: 'Several addresses separated by commas. After the traveler pays they get the booking e-mail (copy to info@) if the company is live.',
+    adCover: 'Cities and countries covered', adCoverHint: 'In English, separated by commas, e.g. ZRH, Zurich, Lucerne, Switzerland (the airport code is enough). The system picks the company by the transfer city.',
+    adBadEmail: 'One of the e-mails is not valid.',
   });
   const ST = ['pending', 'applied', 'approved', 'rejected', 'cancelled'];
   const TONE = { approved: 'good', rejected: 'bad', cancelled: 'bad', applied: 'accent', pending: '' };
   const isAr = () => document.documentElement.lang === 'ar';
   let showClosed = false;
+  let MAILS = {}; // transfer companies: id -> { booking_emails, coverage }
 
   const providerForm = (p, service) => `<form class="ad-prov${p.active ? ' live' : ''}" data-id="${esc(p.id || '')}" data-service="${esc(service)}" novalidate>
     <div class="row between" style="gap:8px;flex-wrap:wrap"><b style="font-size:16px">${esc(p.name || t('adNew'))}</b>
@@ -43,13 +50,16 @@ export function installAddons(ctx) {
     </div>
     <label class="f">${esc(t('adAccount'))}<input name="account_ref" maxlength="120" dir="ltr" value="${esc(p.account_ref || '')}"></label>
     <label class="f">${esc(t('adLink'))}<input name="link" dir="ltr" maxlength="600" placeholder="https://…?subid={sub}" value="${esc(p.link || '')}"><small class="muted">${esc(t('adLinkHint'))}</small></label>
+    ${service === 'transfer' ? `<label class="f">${esc(t('adMails'))}<input name="booking_emails" maxlength="600" dir="ltr" value="${esc(MAILS[p.id]?.booking_emails || '')}"><small class="muted">${esc(t('adMailsHint'))}</small></label>
+    <label class="f">${esc(t('adCover'))}<input name="coverage" maxlength="600" dir="ltr" value="${esc(MAILS[p.id]?.coverage || '')}"><small class="muted">${esc(t('adCoverHint'))}</small></label>` : ''}
     <label class="f">${esc(t('adNote'))}<textarea name="note" rows="2" maxlength="1000" dir="auto">${esc(p.admin_note || '')}</textarea></label>
     <label class="ad-switch"><input type="checkbox" name="active" ${p.active ? 'checked' : ''}> ${esc(t('adActive'))}</label>
     <div class="row" style="gap:8px"><button class="btn small" type="submit">${esc(t('adSave'))}</button>${p.id ? '' : `<button class="btn small ghost" type="button" data-cancel>${esc(t('adCancel'))}</button>`}</div>
   </form>`;
 
   async function viewAddons() {
-    const [svc, prov] = await Promise.all([sb.rpc('admin_addons'), sb.rpc('admin_addon_providers')]);
+    const [svc, prov, ml] = await Promise.all([sb.rpc('admin_addons'), sb.rpc('admin_addon_providers'), sb.rpc('admin_transfer_provider_mails')]);
+    MAILS = Object.fromEntries((ml.data || []).map((m) => [m.id, m]));
     const list = svc.data || [], all = prov.data || [];
     const closed = (p) => p.status === 'rejected' || p.status === 'cancelled';
     shell('addons', `<div class="top"><div><h1>${esc(t('adTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:75ch">${esc(t('adSub'))}</p></div></div>
@@ -84,13 +94,18 @@ export function installAddons(ctx) {
       const fd = new FormData(f), v = (k) => String(fd.get(k) || '').trim();
       const active = f.querySelector('[name=active]').checked;
       if (!v('name')) return toast(t('adNameRequired'));
-      if (active && !v('link')) return toast(t('adLinkRequired'));
+      const isTr = f.dataset.service === 'transfer';
+      if (active && !v('link') && !isTr) return toast(t('adLinkRequired'));
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-      const { error } = await sb.rpc('admin_addon_provider_save', {
+      const { data: id, error } = await sb.rpc('admin_addon_provider_save', {
         p_id: f.dataset.id || null, p_service: f.dataset.service, p_name: v('name'), p_offers: v('offers'), p_status: v('status'),
         p_commission: v('commission'), p_currency: v('currency'), p_payout: v('payout'), p_account_ref: v('account_ref'),
         p_link: v('link'), p_note: String(fd.get('note') || ''), p_active: active,
       });
+      if (!error && isTr && id) {
+        const { error: me } = await sb.rpc('admin_transfer_provider_mail_save', { p_id: id, p_emails: v('booking_emails'), p_coverage: v('coverage') });
+        if (me) { btn.disabled = false; return toast(/bad_email/.test(me.message) ? t('adBadEmail') : t('errGeneric')); }
+      }
       btn.disabled = false;
       if (error) return toast(/link_required/.test(error.message) ? t('adLinkRequired') : /check/.test(error.message) ? t('adLink') + ' https://' : t('errGeneric'));
       toast(t('adSaved')); viewAddons();
