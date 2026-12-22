@@ -8,6 +8,7 @@ const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[docum
 import { installOnboarding } from './onboarding.js?v=27';
 import { installTerms } from './terms.js?v=22';
 import { installEsim } from './esim.js?v=4';
+import { installTransfers } from './transfers.js?v=1';
 import { installControl } from './control.js?v=21';
 import { installLevel } from './level.js?v=2';
 import { installInvoices } from './invoices.js?v=2';
@@ -205,6 +206,7 @@ window.addEventListener('unhandledrejection', (e) => reportError(e.reason?.messa
 let recoveryMode = /type=(recovery|invite)/.test(location.hash);
 const TM = installTerms({ sb, state, t, esc, fmtDate, shell, toast, STR });
 const ES = installEsim({ sb, state, t, esc, fmtDate, shell, toast, STR });
+const TR = installTransfers({ sb, state, t, esc, fmtDate, shell, toast, STR });
 const IN = installInsights({ sb, state, t, esc, money, place, fmtDate, shell, STR });
 const EV = installEvents({ sb, t, esc, shell, toast, place, STR });
 const AD = installAddons({ sb, t, esc, shell, toast, STR });
@@ -321,6 +323,7 @@ async function route() {
     if (view === 'issue' && id) return IS.viewIssue(id);
     if (view === 'strengths') return X.viewStrengths();
     if (view === 'esim') return ES.viewEsim();
+    if (view === 'transfers') return TR.viewTransfers();
     if (view === 'company' && id) return O.viewCompany(id);
     if (view === 'terms') return TM.viewTerms();
     return CP.viewControl();
@@ -470,6 +473,7 @@ function shell(active, inner) {
         ${link('photos', '#/photos', t('navPhotos'))}
         ${link('push', '#/push', t('navPush'))}
         ${link('esim', '#/esim', t('navEsim'))}
+        ${link('transfers', '#/transfers', t('navTransfers'))}
         ${link('terms', '#/terms', t('navTerms'))}` : `${link('requests', '#/requests', t('navRequests'), state.openCount)}
         ${link('offers', '#/offers', t('navOffers'))}
         ${link('bookings', '#/bookings', t('navBookings'))}
