@@ -1,5 +1,5 @@
-// Admin: private airport transfer orders (Switzerland). Lists orders and runs the three admin actions of the `transfers`
-// Edge Function: confirm, decline (full refund to the traveller) and "supplier paid". The function re-checks the admin role.
+// Admin: private transfer orders (Switzerland) and chauffeur bookings (Portugal). Lists orders and runs the admin actions of the `transfers`
+// Edge Function: confirm, decline (full refund to the traveller), refund after confirmation and "supplier paid". The function re-checks the admin role.
 export function installTransfers(ctx) {
   const { sb, state, t, esc, fmtDate, shell, toast, STR } = ctx;
   Object.assign(STR.ar, {
@@ -16,6 +16,8 @@ export function installTransfers(ctx) {
     trNeedRef: 'رقم التأكيد مطلوب.', trNeedReason: 'سبب الاعتذار مطلوب.', trDone: 'تم', trRefunded: 'تم الاعتذار ورجع المبلغ كامل',
     trRefundFail: 'انسجل الاعتذار بس المبلغ ما رجع. رجّعه يدوي من MyFatoorah.', trBad: 'حالة الطلب تغيّرت. حدّث الصفحة.', trFail: 'ما تم الطلب، جرّب مرة ثانية.',
     trPax: '{p} ركاب · {b} شنط', trFrom: 'من المطار إلى', trTo: 'إلى المطار من',
+    ts_cancelled: 'ملغي — المبلغ ما رجع', trRefund: 'إلغاء واسترجاع', trBack: 'العودة', trDropoff: 'الوصول', tr_arrival: 'من المطار', tr_departure: 'إلى المطار', tr_roundtrip: 'ذهاب وعودة',
+    trAskRefund: 'سبب الإلغاء. انتبه: الحجز مؤكد، وبيرجع المبلغ كامل للمسافر على طول: {n}. بلّغ الشركة بالإلغاء بنفسك.', trRefundedOk: 'تم الإلغاء ورجع المبلغ كامل',
   });
   Object.assign(STR.en, {
     navTransfers: 'Airport transfers', trTitle: 'Airport transfer orders',
@@ -31,11 +33,13 @@ export function installTransfers(ctx) {
     trNeedRef: 'The confirmation number is required.', trNeedReason: 'A reason is required.', trDone: 'Done', trRefunded: 'Declined and refunded in full',
     trRefundFail: 'Declined, but the refund failed. Refund it manually in MyFatoorah.', trBad: 'The order status has changed. Refresh the page.', trFail: 'The request failed. Try again.',
     trPax: '{p} pax · {b} bags', trFrom: 'From the airport to', trTo: 'To the airport from',
+    ts_cancelled: 'Cancelled — not refunded', trRefund: 'Cancel and refund', trBack: 'Return', trDropoff: 'Drop-off', tr_arrival: 'From the airport', tr_departure: 'To the airport', tr_roundtrip: 'Round trip',
+    trAskRefund: 'Reason for cancelling. Note: this booking is confirmed and the traveler is refunded in full right away: {n}. Tell the company about the cancellation yourself.', trRefundedOk: 'Cancelled and refunded in full',
   });
 
   const kwd = (n) => `${Number(n).toFixed(3)} ${state.lang === 'ar' ? 'د.ك' : 'KWD'}`;
   const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString(state.lang === 'ar' ? 'ar-KW' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  const TONE = { awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad' };
+  const TONE = { awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad', cancelled: 'bad' };
 
   async function viewTransfers() {
     const [{ data, error }, { data: cfg }] = await Promise.all([sb.rpc('admin_transfer_orders'), sb.from('transfer_settings').select('confirm_hours').eq('id', 1).maybeSingle()]);
@@ -47,19 +51,19 @@ export function installTransfers(ctx) {
     const btn = (act, o, label, kind = 'ghost') => `<button class="btn ${kind} small" type="button" data-tr="${act}" data-id="${esc(o.id)}">${esc(t(label))}</button>`;
     const row = (o) => {
       const dest = state.lang === 'ar' ? o.destination_ar : o.destination_en;
-      const paid = !!o.paid_at && !['declined', 'refunded'].includes(o.status);
+      const paid = !!o.paid_at && !['declined', 'cancelled', 'refunded'].includes(o.status);
       return `<tr>
         <td style="white-space:nowrap"><b dir="ltr">${esc(o.ref)}</b>${o.is_test ? ` <span class="badge">${esc(t('trTest'))}</span>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDate(o.created_at))}</div></td>
-        <td>${esc(t(o.direction === 'to_airport' ? 'trTo' : 'trFrom'))} <b>${esc(dest)}</b><div class="muted" style="font-size:12px">${esc(fmtDay(o.service_date))} · <span dir="ltr">${esc(o.pickup_time)}</span>${o.flight_no ? ` · <span dir="ltr">${esc(o.flight_no)}</span>` : ''}</div><div class="muted" style="font-size:12px">${esc(o.hotel)}</div></td>
+        <td>${/_airport$/.test(o.direction) ? `${esc(t(o.direction === 'to_airport' ? 'trTo' : 'trFrom'))} ` : ''}<b>${esc(dest)}</b>${['arrival', 'departure', 'roundtrip'].includes(o.direction) ? ` · ${esc(t('tr_' + o.direction))}` : ''}${o.company ? `<div class="muted" style="font-size:12px">${esc(o.company)}</div>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDay(o.service_date))} · <span dir="ltr">${esc(o.pickup_time)}</span>${o.flight_no ? ` · <span dir="ltr">${esc(o.flight_no)}</span>` : ''}</div><div class="muted" style="font-size:12px">${esc(o.hotel)}</div>${o.dropoff ? `<div class="muted" style="font-size:12px">${esc(t('trDropoff'))}: ${esc(o.dropoff)}</div>` : ''}${o.return_date ? `<div class="muted" style="font-size:12px">${esc(t('trBack'))}: ${esc(fmtDay(o.return_date))} · <span dir="ltr">${esc(o.return_time || '')}</span>${o.return_flight ? ` · <span dir="ltr">${esc(o.return_flight)}</span>` : ''}</div>` : ''}</td>
         <td>${esc(o.lead_name)}<div class="muted" style="font-size:12px" dir="ltr">${esc(o.lead_phone)}</div><div class="muted" style="font-size:12px">${esc(t('trPax', { p: o.pax, b: o.bags }))}</div>${o.notes ? `<div class="muted" style="font-size:12px;max-width:220px">${esc(o.notes)}</div>` : ''}</td>
         <td style="white-space:nowrap"><b>${esc(kwd(o.price_kwd))}</b></td>
-        <td style="white-space:nowrap"><span dir="ltr">CHF ${Number(o.net_chf).toFixed(2)}</span><div class="muted" style="font-size:12px">${esc(kwd(o.cost_kwd))}</div></td>
+        <td style="white-space:nowrap"><span dir="ltr">${esc(o.currency || 'CHF')} ${Number(o.net_amount ?? o.net_chf).toFixed(2)}</span><div class="muted" style="font-size:12px">${esc(kwd(o.cost_kwd))}</div></td>
         <td style="white-space:nowrap">${paid ? esc(kwd(Number(o.price_kwd) - Number(o.cost_kwd) - Number(o.pay_fee_kwd || 0))) : '—'}</td>
         <td><span class="badge ${TONE[o.status] || ''}">${esc(t('ts_' + o.status))}</span>
           ${o.supplier_ref ? `<div class="muted" style="font-size:12px">${esc(t('trRefNo'))}: <span dir="ltr">${esc(o.supplier_ref)}</span></div>` : ''}
           ${o.supplier_paid_at ? `<div class="muted" style="font-size:12px">${esc(t('trPaidOn'))}: ${esc(fmtDate(o.supplier_paid_at))}</div>` : ''}
           ${o.decline_reason ? `<div class="muted" style="font-size:12px;max-width:200px">${esc(o.decline_reason)}</div>` : ''}</td>
-        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}</div></td></tr>`;
+        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}${o.status === 'confirmed' ? btn('refund', o, 'trRefund') : ''}</div></td></tr>`;
     };
     shell('transfers', `${head}${orders.length
       ? `<div class="tbl-wrap"><table><thead><tr>${t('trCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${orders.map(row).join('')}</tbody></table></div>`
@@ -85,13 +89,17 @@ export function installTransfers(ctx) {
         const v = prompt(t('trAskReason', { n: kwd(o.price_kwd) })); if (v === null) return;
         if (!v.trim()) return toast(t('trNeedReason'));
         body.reason = v.trim();
+      } else if (action === 'refund') {
+        const v = prompt(t('trAskRefund', { n: kwd(o.price_kwd) })); if (v === null) return;
+        if (!v.trim()) return toast(t('trNeedReason'));
+        body.reason = v.trim();
       } else if (!confirm(t('trAskPaid'))) return;
       all.forEach((x) => (x.disabled = true)); // one action at a time: a second click could repeat a refund
       const { data: r, error: e } = await sb.functions.invoke('transfers', { body });
       if (e || r?.error && r.refunded !== false) {
         let code = r?.error; try { code = (await e.context.json()).error || code; } catch {}
         toast(t(code === 'bad_status' ? 'trBad' : 'trFail'));
-      } else toast(t(action !== 'decline' ? 'trDone' : r.refunded ? 'trRefunded' : 'trRefundFail'));
+      } else toast(t(!['decline', 'refund'].includes(action) ? 'trDone' : !r.refunded ? 'trRefundFail' : action === 'refund' ? 'trRefundedOk' : 'trRefunded'));
       viewTransfers();
     }));
   }
