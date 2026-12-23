@@ -1,11 +1,11 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { install } from './extra.js?v=63';
+import { install } from './extra.js?v=64';
 import { AIRLINES } from './airlines.js?v=1';
 import { setupSuggest, airlineField, hotelField } from './suggest.js?v=2';
 // Departure cities a traveler can pick in the app (IATA code). Requests from older app versions are Kuwait.
 const ORIGINS = { KWI: ['الكويت', 'Kuwait'], RUH: ['الرياض', 'Riyadh'], JED: ['جدة', 'Jeddah'], DMM: ['الدمام', 'Dammam'], MED: ['المدينة المنورة', 'Madinah'], DXB: ['دبي', 'Dubai'], AUH: ['أبوظبي', 'Abu Dhabi'], SHJ: ['الشارقة', 'Sharjah'], DOH: ['الدوحة', 'Doha'], BAH: ['البحرين', 'Bahrain'], MCT: ['مسقط', 'Muscat'] };
 const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[document.documentElement.lang === 'ar' ? 0 : 1]} (${c || 'KWI'})` : c; };
-import { installOnboarding } from './onboarding.js?v=27';
+import { installOnboarding } from './onboarding.js?v=28';
 import { installTerms } from './terms.js?v=27';
 import { installEsim } from './esim.js?v=4';
 import { installTransfers } from './transfers.js?v=2';

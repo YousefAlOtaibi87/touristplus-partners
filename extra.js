@@ -41,7 +41,7 @@ export function install(ctx) {
     errFields: 'كمّل الحقول المطلوبة (الوجهة، الليالي، السعر).', perPerson: 'للشخص', uploading: 'جاري رفع الصورة…',
     adminTitle: 'لوحة الإدارة', navOverview: 'نظرة عامة', navPartners: 'الشركاء', navAllBookings: 'كل الحجوزات',
     st_travelers: 'المسافرين', st_partners: 'الشركاء الفعّالين', st_requests: 'طلبات السفر', st_open: 'طلبات مفتوحة', st_offers: 'العروض', st_bookings: 'الحجوزات',
-    st_packages: 'العروض الخاصة', st_paid: 'إجمالي المدفوع', st_commission: 'إجمالي العمولات',
+    st_packages: 'العروض الخاصة', st_paid: 'إجمالي المدفوع', st_commission: 'إجمالي المبالغ الثابتة',
     verifiedL: 'موثّق', rate: 'العمولة %', supplier: 'كود المورد', sales: 'المبيعات', invite: 'إضافة شريك', inviteSub: 'بيوصل الشريك إيميل دعوة لتعيين كلمة المرور.',
     pkgCol: 'العروض', pkgUntil: 'حتى تاريخ', pkgLockedTitle: 'العروض الخاصة', pkgLockedSub: 'نشر العروض الخاصة متاح للشركاء المفعّلين. للاستفسار، تواصل مع إدارة TheTouristPlus على info@thetouristplus.com.',
     agencyName: 'اسم الشركة (EN)', agencyNameAr: 'اسم الشركة (عربي)', license: 'رقم الترخيص', inviteSent: 'تم إرسال الدعوة للشريك.', partner: 'الشريك', bookedAt: 'تاريخ الحجز',
@@ -85,7 +85,7 @@ export function install(ctx) {
     errFields: 'Fill in the required fields (destination, nights, price).', perPerson: 'per person', uploading: 'Uploading image…',
     adminTitle: 'Admin', navOverview: 'Overview', navPartners: 'Partners', navAllBookings: 'All bookings',
     st_travelers: 'Travelers', st_partners: 'Active partners', st_requests: 'Trip requests', st_open: 'Open requests', st_offers: 'Offers', st_bookings: 'Bookings',
-    st_packages: 'Special offers', st_paid: 'Total paid', st_commission: 'Total commission',
+    st_packages: 'Special offers', st_paid: 'Total paid', st_commission: 'Total fixed fees',
     verifiedL: 'Verified', rate: 'Commission %', supplier: 'Supplier code', sales: 'Sales', invite: 'Add partner', inviteSub: 'The partner receives an invitation email to set a password.',
     pkgCol: 'Offers', pkgUntil: 'Until', pkgLockedTitle: 'Special offers', pkgLockedSub: 'Publishing special offers is available to activated partners. For questions, contact TheTouristPlus at info@thetouristplus.com.',
     agencyName: 'Company name (EN)', agencyNameAr: 'Company name (AR)', license: 'License no.', inviteSent: 'Invitation sent to the partner.', partner: 'Partner', bookedAt: 'Booked',
@@ -324,30 +324,30 @@ export function install(ctx) {
     const appOf = Object.fromEntries((apps || []).map((x) => [x.agency_id, x.id]));
     const codeOf = Object.fromEntries((apps || []).map((x) => [x.agency_id, x.code]));
     if (error) return shell('partners', `<p class="notice bad">${esc(t('errGeneric'))}</p>`);
-    const rows = (data || []).map((a) => `<tr data-id="${a.id}" data-q="${esc([codeOf[a.id], a.name, a.name_ar, a.email, a.license_no].filter(Boolean).join(' ').toLowerCase())}">
+    const rows = (data || []).map((a) => `<tr data-id="${a.id}" data-rate="${esc(a.commission_rate ?? '')}" data-q="${esc([codeOf[a.id], a.name, a.name_ar, a.email, a.license_no].filter(Boolean).join(' ').toLowerCase())}">
       <td>${codeOf[a.id] ? `<span class="badge" dir="ltr" style="margin-inline-end:6px">${esc(codeOf[a.id])}</span>` : ''}${appOf[a.id] ? `<a href="#/company/${appOf[a.id]}" style="font-weight:800">${esc(state.lang === 'ar' ? a.name_ar || a.name : a.name)} ↗</a>` : `<b>${esc(state.lang === 'ar' ? a.name_ar || a.name : a.name)}</b>`}<div class="muted" style="font-size:12px" dir="ltr">${esc(a.email || '')}</div></td>
       <td><input type="checkbox" data-k="active" ${a.active ? 'checked' : ''} hidden><span class="badge ${a.status === 'cancelled' ? 'bad' : a.status === 'suspended' ? 'accent' : 'good'}" title="${esc(a.status_reason || '')}">${esc(t('st_' + (a.status || 'active')))}</span></td>
       <td><input type="checkbox" data-k="verified" ${a.verified ? 'checked' : ''} aria-label="${esc(t('verifiedL'))}" style="width:auto"></td>
-      <td><input type="number" data-k="rate" min="0" max="100" step="0.1" value="${esc(a.commission_rate)}" style="width:90px" dir="ltr"></td>
+      
       <td><input type="number" data-k="supplier" value="${esc(a.mf_supplier_code ?? '')}" style="width:110px" dir="ltr"></td>
       <td><input type="date" data-k="intro" data-was="${esc((introOf[a.id]?.intro_until || '').slice(0, 10))}" value="${esc((introOf[a.id]?.intro_until || '').slice(0, 10))}" style="width:150px" dir="ltr"><div class="muted" style="font-size:12px">${introOf[a.id] ? esc(introOf[a.id].rate) + '%' : ''}</div></td>
       <td>${esc(a.bookings)} · ${esc(money(a.paid_total))}</td><td>${esc(money(a.commission_total))}</td>
       <td><button class="btn small" type="button" data-save>${esc(t('save'))}</button></td></tr>`).join('');
     shell('partners', `<div class="top"><h1>${esc(t('navPartners'))}</h1></div>
       <input id="p-q" type="search" placeholder="${esc(state.lang === 'ar' ? 'ابحث بكود المكتب (مثال TP1001) أو الاسم' : 'Search by agency code (e.g. TP1001) or name')}" style="margin-bottom:14px;width:100%" dir="auto">
-      <div class="tbl-wrap"><table><thead><tr><th>${esc(t('partner'))}</th><th>${esc(t('active'))}</th><th>${esc(t('verifiedL'))}</th><th>${esc(t('rate'))}</th><th>${esc(t('supplier'))}</th><th title="${esc(state.lang === 'ar' ? 'تاريخ نهاية العمولة المخفضة. عدّل التاريخ للتمديد أو التقليل، وامسحه للرجوع للمدة الافتراضية.' : 'End date of the reduced commission. Change it to extend or shorten; clear it to return to the default period.')}">${esc(state.lang === 'ar' ? 'العمولة المخفضة حتى' : 'Reduced rate until')}</th><th>${esc(t('sales'))}</th><th>${esc(t('commission'))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tbl-wrap"><table><thead><tr><th>${esc(t('partner'))}</th><th>${esc(t('active'))}</th><th>${esc(t('verifiedL'))}</th><th>${esc(t('supplier'))}</th><th title="${esc(state.lang === 'ar' ? 'تاريخ نهاية العمولة المخفضة. عدّل التاريخ للتمديد أو التقليل، وامسحه للرجوع للمدة الافتراضية.' : 'End date of the reduced commission. Change it to extend or shorten; clear it to return to the default period.')}">${esc(state.lang === 'ar' ? 'العمولة المخفضة حتى' : 'Reduced rate until')}</th><th>${esc(t('sales'))}</th><th>${esc(t('commission'))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
       <form id="invite" data-keep class="card" style="display:flex;flex-direction:column;gap:12px;max-width:760px;margin-top:20px" novalidate>
         <h2>${esc(t('invite'))}</h2><p class="muted" style="margin:0">${esc(t('inviteSub'))}</p>
         <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${field(t('agencyName'), '<input name="name" required>')}</div><div class="grow">${field(t('agencyNameAr'), '<input name="name_ar">')}</div></div>
         <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${field(t('email'), '<input name="email" type="email" required dir="ltr">')}</div><div class="grow">${field(t('phone'), '<input name="phone" dir="ltr">')}</div></div>
-        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${field(t('license'), '<input name="license" dir="ltr">')}</div><div class="grow">${field(t('rate'), '<input name="rate" type="number" min="0" max="100" step="0.1" value="10" dir="ltr">')}</div></div>
+        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${field(t('license'), '<input name="license" dir="ltr">')}</div></div>
         <button class="btn accent" type="submit">${esc(t('invite'))}</button></form>`);
     document.getElementById('p-q').addEventListener('input', (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll('tr[data-q]').forEach((r) => (r.hidden = !!q && !r.dataset.q.includes(q))); });
     document.querySelectorAll('[data-save]').forEach((b) => (b.onclick = async () => {
       const tr = b.closest('tr');
       const v = (k) => tr.querySelector(`[data-k=${k}]`);
       const sup = v('supplier').value.trim();
-      const { error: e2 } = await sb.rpc('admin_update_agency', { p_agency: tr.dataset.id, p_active: v('active').checked, p_verified: v('verified').checked, p_rate: Number(v('rate').value || 0), p_supplier_code: sup ? Number(sup) : null });
+      const { error: e2 } = await sb.rpc('admin_update_agency', { p_agency: tr.dataset.id, p_active: v('active').checked, p_verified: v('verified').checked, p_rate: tr.dataset.rate === '' ? null : Number(tr.dataset.rate), p_supplier_code: sup ? Number(sup) : null });
       const iv = v('intro'); let e4 = null;
       if (iv && iv.value !== iv.dataset.was) { ({ error: e4 } = await sb.rpc('admin_set_intro', { p_agency: tr.dataset.id, p_until: iv.value ? new Date(iv.value + 'T23:59:59').toISOString() : null })); if (!e4) iv.dataset.was = iv.value; }
       toast(e2 || e4 ? t('errGeneric') : t('saved'));
