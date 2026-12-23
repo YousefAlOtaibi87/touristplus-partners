@@ -6,7 +6,7 @@ import { setupSuggest, airlineField, hotelField } from './suggest.js?v=2';
 const ORIGINS = { KWI: ['الكويت', 'Kuwait'], RUH: ['الرياض', 'Riyadh'], JED: ['جدة', 'Jeddah'], DMM: ['الدمام', 'Dammam'], MED: ['المدينة المنورة', 'Madinah'], DXB: ['دبي', 'Dubai'], AUH: ['أبوظبي', 'Abu Dhabi'], SHJ: ['الشارقة', 'Sharjah'], DOH: ['الدوحة', 'Doha'], BAH: ['البحرين', 'Bahrain'], MCT: ['مسقط', 'Muscat'] };
 const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[document.documentElement.lang === 'ar' ? 0 : 1]} (${c || 'KWI'})` : c; };
 import { installOnboarding } from './onboarding.js?v=27';
-import { installTerms } from './terms.js?v=24';
+import { installTerms } from './terms.js?v=26';
 import { installEsim } from './esim.js?v=4';
 import { installTransfers } from './transfers.js?v=2';
 import { installControl } from './control.js?v=24';
