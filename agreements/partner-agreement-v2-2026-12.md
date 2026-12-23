@@ -1,12 +1,12 @@
 # اتفاقية الشراكة بين منصة TheTouristPlus ومكاتب السياحة والسفر
 
-**الإصدار 2 — ديسمبر 2026**
+**الإصدار 15 — ديسمبر 2026**
 
 تنظّم هذه الاتفاقية عمل مكاتب السياحة والسفر على منصة TheTouristPlus، بما في ذلك تقديم العروض، والمبلغ الثابت، والدفع، وإصدار الحجوزات. ويوافق المكتب عليها إلكترونياً قبل تفعيل حسابه، وتكون لهذه الموافقة حجية التوقيع وفقاً لقانون المعاملات الإلكترونية رقم 20 لسنة 2014.
 
 ## المادة (1): الأطراف والتعريفات
 
-**الطرف الأول (المنصة):** شركة YAO for Project Management، الشركة المالكة لمنصة TheTouristPlus والمشغّلة لها، رخصة تجارية رقم 2025/19505، وعنوانها الكويت – أبراج العوضي – شارع أحمد الجابر – الميزانين – مكتب 17، ويمثّلها في التوقيع يوسف عبدالله العتيبي، مدير الشركة، ويُشار إليها فيما يلي بـ«المنصة».
+**الطرف الأول (المنصة):** شركة YAO for Project Management، الشركة المالكة لمنصة TheTouristPlus والمشغّلة لها، رخصة تجارية رقم 2025/19505، سجل تجاري رقم 537081، شركة شخص واحد، وعنوانها الكويت – أبراج العوضي – شارع أحمد الجابر – الميزانين – مكتب 17، ويمثّلها في التوقيع يوسف عبدالله العتيبي، مدير الشركة، ويُشار إليها فيما يلي بـ«المنصة».
 
 **الطرف الثاني (المكتب):** {{agency_name}}، رخصة تجارية رقم {{agency_license}}، وعنوانه {{agency_address}} (الرقم الآلي {{agency_paci}})، ويمثّله في التوقيع {{agency_signatory}}، ويُشار إليه فيما يلي بـ«المكتب».
 
@@ -58,7 +58,7 @@
 
 ## المادة (4): الدفع والمبلغ الثابت والتحويلات
 
-يسدّد المسافر قيمة الحجز كاملة إلى المنصة عن طريق بوابة الدفع، وتقتطع المنصة المبلغ الثابت، ثم تحوِّل المبلغ المتبقي إلى المكتب. ويتم الدفع داخل التطبيق حصراً عن طريق كي نت (KNET) وApple Pay كي نت، ويُخصم المبلغ الثابت من حصة المكتب عند الدفع.
+يسدّد المسافر قيمة الحجز كاملة إلى المنصة عن طريق بوابة الدفع، وتقتطع المنصة المبلغ الثابت، ثم تحوِّل المبلغ المتبقي إلى المكتب. ويتم الدفع داخل التطبيق عن طريق وسائل الدفع التي تعتمدها المنصة، ولا يؤثر اختلاف وسيلة الدفع على مستحقات المكتب، ويُخصم المبلغ الثابت من حصة المكتب عند الدفع.
 
 1. **حظر التحصيل المباشر:** لا يجوز للمكتب تحصيل أي مبلغ من مسافر قادم عن طريق المنصة بأي وسيلة أخرى، سواء نقداً أو بالتحويل أو عبر رابط دفع خاص.
 2. **المبلغ الثابت:** تستحق المنصة عن كل حجز مدفوع مبلغاً ثابتاً بالدينار الكويتي بدلاً من أي نسبة مئوية، ويُحتسب على حجوزات الفنادق وفق شرائح قيمة الحجز، وعلى تذاكر الطيران بمبلغ عن كل تذكرة، كما هو مبيّن في الملحق رقم (1). وفي العرض الذي يجمع الفندق والطيران، يُحتسب مبلغ شريحة الفندق على قيمة الفندق، ويُضاف إليه مبلغ كل تذكرة، ويلتزم المكتب بإظهار قيمة الطيران منفصلة في العرض. ويُثبَّت المبلغ الثابت على الحجز عند دفعه، ويظهر للمكتب مع كل حجز. ويُطبَّق خلال الفترة التمهيدية تخفيض قدره خمسون بالمئة (50%) من المبلغ الثابت، ثم يُطبَّق المبلغ الكامل تلقائياً بانتهاء هذه المدة دون حاجة إلى إخطار، وللمنصة تمديد الفترة التمهيدية بإشعار المكتب عن طريق بوابة الشركاء، ولا يجوز تقليصها بعد تفعيل الاتفاقية.
@@ -122,7 +122,7 @@
 2. **إخفاء الهوية:** لا تُكشف هوية المكتب ولا اسمه ولا بيانات التواصل معه للمسافر، ولا تُكشف بيانات التواصل مع المسافر للمكتب، قبل الدفع أو بعده. ويتم كل تواصل بشأن الحجز وتنفيذه ومتابعته عبر محادثة المنصة، وتُتاح للمكتب بيانات المسافرين اللازمة لإصدار الحجز فقط (الأسماء وبيانات جوازات السفر).
 3. **مسؤولية الرد على المسافر:** يتولى المكتب وحده الرد على استفسارات المسافر وطلباته كتابياً عبر محادثة المنصة في بوابة الشركاء، ويرد المسافر عبر التطبيق، ولا تتولى المنصة الرد على المسافر نيابةً عن المكتب. ولا يجوز التواصل مع المسافر بالاتصال الهاتفي أو بأي وسيلة أخرى خارج المحادثة.
 4. **التحايل:** خلال اثني عشر (12) شهراً من أول تواصل عن طريق المنصة، تستحق المنصة المبلغ الثابت كاملاً، إضافةً إلى الجزاء المقرر، عن أي حجز يُجريه المكتب للمسافر نفسه خارج المنصة نتيجةً لذلك التواصل.
-5. **حماية البيانات الشخصية:** يستخدم المكتب بيانات المسافر (الأسماء، وبيانات جوازات السفر، ومستندات طلب التأشيرة عند الحاجة) لغرض تنفيذ الحجز فقط، ويُحظر استخدامها لأغراض تسويقية أو مشاركتها مع أي طرف لا يلزم لتنفيذ الحجز. ويلتزم بحفظها بشكل آمن وحذفها بعد انتهاء الغرض منها والمدة النظامية للحفظ، وبإبلاغ المنصة خلال اثنتي عشرة (12) ساعة من علمه بأي اختراق أو تسريب، لتتمكن المنصة من الالتزام بمهلة الإبلاغ الرسمية (24 ساعة) وفقاً للائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات رقم 26 لسنة 2024.
+5. **حماية البيانات الشخصية:** يستخدم المكتب بيانات المسافر (الأسماء، وبيانات جوازات السفر، ومستندات طلب التأشيرة عند الحاجة) لغرض تنفيذ الحجز فقط، ويُحظر استخدامها لأغراض تسويقية أو مشاركتها مع أي طرف لا يلزم لتنفيذ الحجز. ويلتزم بحفظها بشكل آمن وحذفها بعد انتهاء الغرض منها والمدة النظامية للحفظ، وبإبلاغ المنصة خلال اثنتي عشرة (12) ساعة من علمه بأي اختراق أو تسريب، لتمكين المنصة من الوفاء بأي التزام إبلاغ نظامي.
 6. **السرية:** مع مراعاة البند (10) من المادة (3)، تُعدّ المبالغ الثابتة وبيانات المنصة ومعلومات المكاتب الأخرى معلومات سرية، ويستمر الالتزام بسريتها لمدة سنتين بعد انتهاء الاتفاقية.
 7. **العلامة التجارية:** اسم TheTouristPlus وشعارها علامة تجارية مسجّلة، ولا يجوز للمكتب استخدامها إلا بإذن كتابي، ويُستثنى من ذلك استخدامها للتعريف بوجود المكتب في التطبيق والترويج لكود الشريك الخاص به وفقاً للملحق رقم (2).
 
@@ -160,7 +160,7 @@
 1. تخضع هذه الاتفاقية لقوانين دولة الكويت، ومنها: قانون المعاملات الإلكترونية رقم 20 لسنة 2014، وقانون حماية المستهلك رقم 39 لسنة 2014، وقرارات الإدارة العامة للطيران المدني وتعاميمها النافذة وقت الحجز، ولائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات رقم 26 لسنة 2024.
 2. يسعى الطرفان إلى تسوية أي خلاف ودياً خلال 15 يوماً، فإن تعذّر ذلك، تختص محاكم دولة الكويت بالنظر فيه.
 3. يُعتمد النص العربي لهذه الاتفاقية عند وجود أي اختلاف مع أي ترجمة لها.
-4. **تعديل الاتفاقية:** تنشر المنصة أي تعديل على هذه الاتفاقية في بوابة الشركاء، وتُخطر المكتب به قبل ثلاثين (30) يوماً من سريانه، ويوافق عليه المكتب إلكترونياً عبر البوابة، ويُعدّ استمراره في العمل بعد تاريخ السريان موافقةً عليه.
+4. **تعديل الاتفاقية:** تنشر المنصة أي تعديل على هذه الاتفاقية في بوابة الشركاء، وتُخطر المكتب به قبل ثلاثين (30) يوماً من سريانه، ويوافق عليه المكتب إلكترونياً عبر البوابة، ولا يجوز للمكتب تقديم عروض جديدة قبل موافقته الإلكترونية على النسخة المعدّلة.
 
 ## الملحق رقم (1): بيانات المكتب والمبلغ الثابت
 
@@ -219,13 +219,13 @@
 
 # Partnership Agreement between the TheTouristPlus Platform and Travel & Tourism Agencies
 
-**Version 2 — December 2026**
+**Version 15 — December 2026**
 
 This Agreement governs the work of travel and tourism agencies on the TheTouristPlus platform, including submitting offers, the fixed fee, payment and booking issuance. The Agency accepts it electronically before its account is activated, and such acceptance has the force of a signature under Electronic Transactions Law No. 20 of 2014.
 
 ## Article (1): Parties and Definitions
 
-**First Party (the Platform):** YAO for Project Management, owner and operator of the TheTouristPlus platform, Commercial Licence No. 2025/19505, address: Kuwait – Awadhi Towers – Ahmad Al-Jaber St. – Mezzanine – Office 17, represented in signing by Yousef Abdullah Al-Otaibi, Company Manager, hereinafter "the Platform".
+**First Party (the Platform):** YAO for Project Management, owner and operator of the TheTouristPlus platform, Commercial Licence No. 2025/19505, Commercial Registration No. 537081, a single-person company, address: Kuwait – Awadhi Towers – Ahmad Al-Jaber St. – Mezzanine – Office 17, represented in signing by Yousef Abdullah Al-Otaibi, Company Manager, hereinafter "the Platform".
 
 **Second Party (the Agency):** {{agency_name}}, Commercial Licence No. {{agency_license}}, address {{agency_address}} (PACI No. {{agency_paci}}), represented in signing by {{agency_signatory}}, hereinafter "the Agency".
 
@@ -238,7 +238,7 @@ This Agreement governs the work of travel and tourism agencies on the TheTourist
 | Special Offer | A fixed-price trip published by the Agency and booked directly by the Traveller |
 | Booking | An Offer or Special Offer accepted by the Traveller and paid in full through the Platform |
 | Fixed Fee | The flat amount in KWD due to the Platform from the Agency for each paid Booking, set according to the bands in Annex (1) |
-| Platform Service Fee | A fee added by the Platform to the Traveller for operating the Platform and its services, per Clause (10) of Article (4) |
+
 | Introductory Period | The first three (3) months from the Agreement's activation date, during which the benefits in Articles (4) and (10) apply |
 | Payment Gateway | MyFatoorah or any licensed payment gateway approved by the Platform |
 
@@ -276,20 +276,20 @@ The price set by the Agency in an Offer or Special Offer is final and binding an
 12. **Alerts and follow-up:** The Platform emails the Agency's registered address on every new Trip Request. The Agency may ask the Platform to remind the Traveller of its pending Offer once every twenty-four (24) hours, by a Platform notification without revealing either party's contact details.
 13. **Hotel and room photos and location:** The Agency may attach real photos of the hotel and room and a hotel location link on Google Maps or Apple Maps only. Photos and all Offer fields must not include the Agency's name, logo, any contact details or links to other sites; the Platform may delete any violating photo or data and suspend the Offer, and the violation counts as a contact-sharing violation under Article (9). Offers and Special Offers are published without a name or title, showing their details only.
 
-## Article (4): Payment, Fixed Fee, Service Fee and Transfers
+## Article (4): Payment, Fixed Fee and Transfers
 
-The Traveller pays the full Booking value to the Platform through the Payment Gateway; the Platform deducts the Fixed Fee and the Platform Service Fee and transfers the remainder to the Agency. Payment inside the app is made exclusively by KNET and Apple Pay KNET, and the Fixed Fee is deducted from the Agency's share at payment.
+The Traveller pays the full Booking value to the Platform through the Payment Gateway; the Platform deducts the Fixed Fee and then transfers the remainder to the Agency. Payment inside the app is made through the payment methods approved by the Platform; the payment method used does not affect the Agency's dues, and the Fixed Fee is deducted from the Agency's share at payment.
 
 1. **No direct collection:** The Agency may not collect any amount from a Traveller coming through the Platform by any other means, whether cash, transfer or a private payment link.
 2. **Fixed Fee:** For each paid Booking the Platform is due a fixed amount in KWD instead of any percentage, charged on hotel bookings by booking-value bands and on airline tickets per ticket, as set out in Annex (1). In an Offer combining hotel and flights, the hotel band applies to the hotel value plus the per-ticket amount, and the Agency must show the flight value separately in the Offer. The Fixed Fee is fixed on the Booking at payment and shown to the Agency with each Booking. During the Introductory Period a fifty percent (50%) reduction of the Fixed Fee applies; the full amount then applies automatically without notice. The Platform may extend the Introductory Period by notice via the partners portal and may not shorten it after the Agreement is activated.
 3. **Changing the Fixed Fee:** The Platform notifies the Agency of any change to the Fixed Fee or its bands 30 days before it takes effect; it applies to new Bookings only, and the Agency may terminate the Agreement if it does not agree.
-4. **Payment gateway fees:** The Platform bears payment gateway fees out of the Fixed Fee and the Platform Service Fee; they are not deducted from the Agency's share, subject to Clause (5) of Article (7).
+4. **Payment gateway fees:** The Platform bears payment gateway fees out of the Fixed Fee; they are not deducted from the Agency's share, subject to Clause (5) of Article (7).
 5. **Transfer timing:** The Agency's share is split automatically at payment using the Payment Gateway's (MyFatoorah) automatic split feature, after the Agency registers as a supplier with it. If automatic split is not possible, the Platform transfers the Agency's share within five (5) working days of uploading the confirmed booking documents.
 6. **Statement:** The partners portal shows for each Booking its value, the Fixed Fee, the Agency's net due and payment status. Any objection must be raised within 15 days of the Booking date.
 7. **Set-off:** The Platform may deduct from the Agency's dues any refunds or penalties owed by it under this Agreement, after notifying it via the partners portal of the amount, reason and evidence, and giving it three (3) working days to respond before deducting.
 8. **Invoice:** The Platform issues the Booking invoice to the Traveller in its own name and in Arabic, showing the service value and details, after the Agency uploads all booking documents, per Consumer Protection Law No. 39 of 2014.
-9. **Platform promotions for Travellers:** The Platform may offer Travellers promotions at its own expense, including the free night in the Traveller's wallet per the terms announced in the app. These do not reduce the Agency's dues; the Agency's share is calculated on the full Offer price and the Platform bears the discount.
-10. **Platform Service Fee:** The Platform may add a service fee to the Traveller for operating the Platform and its services, added to the Agency's Offer price within the final price shown to the Traveller. This fee is separate from the Offer price and the Fixed Fee, is not deducted from the Agency's dues, creates no obligation on the Agency, and showing the Traveller a final price inclusive of it is not an increase of the Offer price under Article (3).
+9. **Platform promotions for Travellers:** The Platform may offer Travellers promotions at its own expense. These do not reduce the Agency's dues; the Agency's share is calculated on the full Offer price and the Platform bears the discount.
+10. **Final Price in the App:** The Platform determines how the final Booking price is shown in the app, which may include amounts relating to the Platform for its operation and services, set according to its policies. The Agency's dues are in all cases its full Offer price less the Fixed Fee, are not affected by any amounts the Platform adds, and create no obligation on the Agency. The difference between the Offer price and the final price is not an increase of the Offer price under Article (3).
 
 ## Article (5): Issuing Bookings Upon Payment
 
@@ -312,7 +312,7 @@ As soon as the system confirms payment, the Agency must issue all bookings and u
    - (b) If the Agency cannot confirm the Booking because the room is unavailable at the hotel or external provider, it must inform the Traveller via the Platform chat and inform the Platform as soon as it knows, within one hour at most, uploading proof of unavailability (the hotel's or provider's reply).
    - (c) Within the issuance time in the table above, the Agency must offer a substitute of the same level or higher with no price difference; the substitute applies only with the Traveller's written approval via the chat, per Clause (3) of Article (3).
    - (d) If the Traveller refuses the substitute or none is available within the time, the Platform cancels the Booking and refunds the Traveller the full amount paid without deduction, per Clause (4) of Article (7); the Agency must return any amount transferred to it for this Booking within five (5) working days, failing which it is deducted from its dues per Clause (7) of Article (4).
-   - (e) If the Agency proves the unavailability was beyond its control and reported per paragraph (b), the delay penalty in Article (9) does not apply, the Platform refunds the Fixed Fee and the Platform Service Fee, and the parties split non-refundable payment fees equally. Otherwise — including failure to report in time, submitting an Offer without verifying availability, or the case recurring three (3) times within ninety (90) days — the Agency bears the Fixed Fee and payment fees and the delay penalty in Article (9) applies.
+   - (e) If the Agency proves the unavailability was beyond its control and reported per paragraph (b), the delay penalty in Article (9) does not apply, the Platform refunds the Fixed Fee, and the parties split non-refundable payment fees equally. Otherwise — including failure to report in time, submitting an Offer without verifying availability, or the case recurring three (3) times within ninety (90) days — the Agency bears the Fixed Fee and payment fees and the delay penalty in Article (9) applies.
    - (f) The Platform's liability to the Traveller in this case is limited to refunding the amount paid per the Traveller terms and conditions, and the Agency indemnifies the Platform for any amount it is obliged to pay the Traveller due to the Agency's fault, delay or breach of this Clause, per Clause (7) of Article (7).
 
 ## Article (6): Additional Services After Booking
@@ -320,8 +320,7 @@ As soon as the system confirms payment, the Agency must issue all bookings and u
 1. After a Booking is confirmed and until the return date, the Traveller may request additional services from the same Agency through the Platform, such as transport, tours and extra nights.
 2. The Agency sends the service price via the partners portal; the price is binding once the Traveller accepts it, and the Traveller pays inside the app.
 3. After payment the Agency confirms the service, enters its details on the Platform and attaches a document proving the service and its price, like any other Booking; the document is kept on the Platform for reconciliation and reference. The Platform issues the service invoice to the Traveller in its own name.
-4. For each paid additional service the Platform is due a Fixed Fee per the additional-services bands in Annex (1), including the Introductory Period reduction, with no percentage, and may add the Platform Service Fee to the Traveller per Clause (10) of Article (4). All provisions of this Agreement apply to additional services, in particular Article (8).
-5. Extra nights requested during travel, at the same or another hotel, do not count toward nights earned in the free-night programme, and the free night may not be used to pay for any additional service. The free night is earned on new Bookings only and its validity follows the announced terms.
+4. For each paid additional service the Platform is due a Fixed Fee per the additional-services bands in Annex (1), including the Introductory Period reduction, with no percentage. All provisions of this Agreement apply to additional services, in particular Article (8).
 
 ## Article (7): Cancellation, Refunds and Traveller Rights
 
@@ -331,7 +330,7 @@ The Agency complies with the decisions of the Directorate General of Civil Aviat
 2. **Cancellation by the Traveller:** The Agency applies the Offer's terms and the airline's and hotel's terms, refunds the Traveller the full amount recovered from service providers, and uploads proof that any part is non-refundable.
 3. **Cancellation by the airline or by Civil Aviation decision:** The Agency complies with circulars issued by the Directorate General of Civil Aviation, including: full refund of unused tickets even if non-refundable, together with related hotels and services, within 15 working days and by the same payment method; not obliging the Traveller to accept a voucher, credit or date change without consent; and deducting no fees other than the service fee announced and agreed at booking.
 4. **Refunds through the Platform:** All refunds are made through the Platform and the Payment Gateway to the same payment method used by the Traveller. If the amount was already transferred to the Agency, it must return it to the Platform within 5 working days, failing which it is deducted from its dues per Clause (7) of Article (4).
-5. **Fixed Fee on refunds:** If cancellation is at the Traveller's request, the Fixed Fee remains due to the Platform and the Platform Service Fee is not refunded to the Traveller. If cancellation is due to the Agency, the Agency bears the Fixed Fee and payment fees and the Traveller is refunded everything paid. If cancellation is by official decision or force majeure, the Platform refunds the Fixed Fee and the Platform Service Fee, and the parties split non-refundable payment fees equally.
+5. **Fixed Fee on refunds:** If cancellation is at the Traveller's request, the Fixed Fee remains due to the Platform. If cancellation is due to the Agency, the Agency bears the Fixed Fee and payment fees and the Traveller is refunded everything paid. If cancellation is by official decision or force majeure, the Platform refunds the Fixed Fee, and the parties split non-refundable payment fees equally. Amounts relating to the Platform on cancellation are subject to the Platform's policy.
 6. **Complaints:** The Agency answers any complaint referred by the Platform within 48 hours and cooperates with the Platform and with the complaints committees of the Directorate General of Civil Aviation and the Ministry of Commerce and Industry.
 7. **Liability:** The Agency is liable to the Traveller for delivering the service; if the Platform pays any compensation due to the Agency's fault, the Agency must reimburse it.
 
@@ -343,8 +342,8 @@ Every Traveller coming through the Platform is a customer of the Platform and ma
 2. **Anonymity:** The Agency's identity, name and contact details are not revealed to the Traveller, and the Traveller's contact details are not revealed to the Agency, before or after payment. All communication on the Booking, its delivery and follow-up is via the Platform chat; the Agency receives only the traveller data needed to issue the Booking (names and passport details).
 3. **Responsibility for replies:** The Agency alone answers the Traveller's questions and requests in writing via the Platform chat in the partners portal, and the Traveller replies via the app; the Platform does not answer the Traveller on the Agency's behalf. Contacting the Traveller by phone or any other means outside the chat is not permitted.
 4. **Circumvention:** Within twelve (12) months of first contact through the Platform, the Platform is due the full Fixed Fee, plus the applicable penalty, for any booking the Agency makes for the same Traveller outside the Platform as a result of that contact.
-5. **Personal data protection:** The Agency uses Traveller data (names, passport details and visa documents where needed) only to deliver the Booking; using it for marketing or sharing it with any party not needed for the Booking is prohibited. It keeps the data securely, deletes it after its purpose and the statutory retention period, and informs the Platform within twelve (12) hours of becoming aware of any breach or leak, so the Platform can meet the official 24-hour notification deadline under the Data Privacy Protection Regulation No. 26 of 2024 of the Communication and Information Technology Regulatory Authority.
-6. **Confidentiality:** Subject to Clause (10) of Article (3), fixed fees, service fees, Platform data and information about other agencies are confidential, and confidentiality continues for two years after the Agreement ends.
+5. **Personal data protection:** The Agency uses Traveller data (names, passport details and visa documents where needed) only to deliver the Booking; using it for marketing or sharing it with any party not needed for the Booking is prohibited. It keeps the data securely, deletes it after its purpose and the statutory retention period, and informs the Platform within twelve (12) hours of becoming aware of any breach or leak, to enable the Platform to meet any statutory notification obligation.
+6. **Confidentiality:** Subject to Clause (10) of Article (3), fixed fees, Platform data and information about other agencies are confidential, and confidentiality continues for two years after the Agreement ends.
 7. **Trademark:** The TheTouristPlus name and logo are a registered trademark and may not be used by the Agency without written permission, except to announce the Agency's presence on the app and promote its Partner Code under Annex (2).
 
 ## Article (9): Violations and Penalties
@@ -381,7 +380,7 @@ The Platform applies penalties progressively according to the severity of the vi
 1. This Agreement is governed by the laws of the State of Kuwait, including Electronic Transactions Law No. 20 of 2014, Consumer Protection Law No. 39 of 2014, the decisions and circulars of the Directorate General of Civil Aviation in force at the time of booking, and the CITRA Data Privacy Protection Regulation No. 26 of 2024.
 2. The parties will seek to settle any dispute amicably within 15 days; failing that, the courts of the State of Kuwait have jurisdiction.
 3. The Arabic text of this Agreement prevails in case of any discrepancy with any translation.
-4. **Amendments:** The Platform publishes any amendment to this Agreement in the partners portal and notifies the Agency 30 days before it takes effect; the Agency accepts it electronically via the portal, and continuing to work after the effective date constitutes acceptance.
+4. **Amendments:** The Platform publishes any amendment to this Agreement in the partners portal and notifies the Agency 30 days before it takes effect; the Agency accepts it electronically via the portal, and the Agency may not submit new Offers before it accepts the amended version electronically.
 
 ## Annex (1): Agency Details and Fixed Fee
 
