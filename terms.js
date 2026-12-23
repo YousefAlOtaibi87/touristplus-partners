@@ -130,7 +130,7 @@ export function installTerms(ctx) {
       .contract-doc th{background:#F1F5F9}.contract-doc h1{font-size:20px;margin:0 0 10px}.contract-doc h2{font-size:16px;color:#0B3D91;margin:18px 0 6px}.contract-doc ol,.contract-doc ul{padding-inline-start:22px;margin:6px 0 10px}.contract-doc p{margin:0 0 10px}.contract-doc li{margin-bottom:4px}</style>
       <table style="border:0;margin:0 0 14px;border-bottom:3px solid #C0392B"><tr>
         <td style="border:0;padding:0 0 10px;font-weight:800;font-size:20px;color:#0B3D91"><span dir="ltr">TheTourist<span style="color:#C0392B">Plus</span></span></td>
-        <td style="border:0;padding:0 0 10px;font-size:12px;color:#64748B;text-align:left"><span dir="ltr">TTP-${esc((a.id || '').slice(0, 8).toUpperCase())}-V${esc(terms.version)}</span> :${esc(t('docNo'))}</td>
+        <td style="border:0;padding:0 0 10px;font-size:12px;color:#64748B;text-align:left"><span dir="ltr">TTP-${esc((a.id || '').slice(0, 8).toUpperCase())}</span> :${esc(t('docNo'))}</td>
       </tr></table>
       ${md(fill(terms.body, a, ps, terms.version))}
       <div><h2>${esc(t('sigTitle'))}</h2>
