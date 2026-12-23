@@ -4,7 +4,7 @@ export function install(ctx) {
 
   Object.assign(STR.ar, {
     promoHow: 'طريقة النشر', promoHow1: 'أضف العرض واحفظه.', promoHow2: 'اختر مدة الإعلان وادفع رسومه عن طريق بوابة الدفع: {plansText}.', promoHow3: 'يظهر العرض فوراً في التطبيق، ويتوقف تلقائياً بنهاية المدة ويمكنك تجديده.',
-    promoHow4: 'عمولة المنصة {rate}% من كل حجز يتم عن طريق العروض الخاصة. هوية مكتبكم وبيانات التواصل تبقى مخفية عن المسافر دائماً، حتى بعد الدفع.',
+    promoHow4: 'يُحتسب على كل حجز يتم عن طريق العروض الخاصة المبلغ الثابت نفسه المبيّن في المادة (5) من الاتفاقية. هوية مكتبكم وبيانات التواصل تبقى مخفية عن المسافر دائماً، حتى بعد الدفع.',
     liveUntil: 'منشور حتى {d}', notLive: 'غير منشور', stoppedByAdmin: 'موقوف من الإدارة', publishBtn: '📣 {plan} — {fee} د.ك', renewBtn: '🔁 تجديد {plan} — {fee} د.ك', plan_week: 'أسبوعي (7 أيام)', plan_month: 'شهري (30 يوماً)', plan_quarter: 'فصلي (90 يوماً)', planDays: '{n} يوماً',
     founderBanner: '🎉 مزايا الإطلاق لحسابكم: نشر عروضكم الخاصة بدون رسوم إعلان، وخصم 50% من المبلغ الثابت للمنصة على كل حجز حتى {d}.', founderBtn: '📣 نشر مجاني حتى {d}', goldFreeBtn: '🥇 نشر {plan} مجاناً', goldFreeUsed: 'وصلت الحد: عرضين مجانيين منشورين في نفس الوقت. انتظر انتهاء أحدهما أو انشر برسوم.', goldNot: 'الإعلان المجاني للمستوى الذهبي فقط.', founderDone: 'نُشر العرض مجاناً حتى {d}.',
     foundersTitle: 'مزايا الإطلاق: {n} مكتب في أول 3 شهور', foundersSub: 'كل مكتب جديد: بدون رسوم إعلان، وخصم 50% من المبلغ الثابت لمدة 3 أشهر من تفعيل العقد.', founderRemove: 'إنهاء مزايا الإطلاق', founderRemoveConfirm: 'إنهاء مزايا الإطلاق لهذا المكتب الآن؟', noFounders: 'لا يوجد مكاتب في فترة مزايا الإطلاق حالياً.', founderNo: 'رقم', founderEnds: 'ينتهي العرض',
@@ -48,7 +48,7 @@ export function install(ctx) {
   });
   Object.assign(STR.en, {
     promoHow: 'How publishing works', promoHow1: 'Add the offer and save it.', promoHow2: 'Choose the listing period and pay its fee through the payment gateway: {plansText}.', promoHow3: 'The offer goes live in the app at once, stops automatically at the end of the period, and can be renewed.',
-    promoHow4: 'Platform commission is {rate}% on every booking made through special offers. Your identity and contact details always stay hidden from travelers, even after they pay.',
+    promoHow4: 'Every booking made through special offers carries the same fixed fee set out in Article (5) of the agreement. Your identity and contact details always stay hidden from travelers, even after they pay.',
     liveUntil: 'Live until {d}', notLive: 'Not published', stoppedByAdmin: 'Stopped by admin', publishBtn: '📣 {plan} — {fee} KWD', renewBtn: '🔁 Renew {plan} — {fee} KWD', plan_week: 'Weekly (7 days)', plan_month: 'Monthly (30 days)', plan_quarter: 'Quarterly (90 days)', planDays: '{n} days',
     founderBanner: '🎉 Your launch benefits: publish your special offers with no listing fees and 50% off the platform’s fixed fee on every booking until {d}.', founderBtn: '📣 Publish free until {d}', goldFreeBtn: '🥇 Publish {plan} free', goldFreeUsed: 'Limit reached: two free offers live at the same time. Wait for one to end or publish with a fee.', goldNot: 'The free ad is for Gold level only.', founderDone: 'Offer published free until {d}.',
     foundersTitle: 'Launch benefits: {n} agencies in their first 3 months', foundersSub: 'Every new agency: no listing fees and 50% off the fixed fee for 3 months from contract activation.', founderRemove: 'End launch benefits', founderRemoveConfirm: 'End the launch benefits for this agency now?', noFounders: 'No agencies in the launch-benefits period right now.', founderNo: 'No.', founderEnds: 'Offer ends',
@@ -95,10 +95,10 @@ export function install(ctx) {
 
   // ------------------------------------------------------------ partner: packages
   async function promoSettings() {
-    const { data } = await sb.from('platform_settings').select('promo_fee, promo_days, promo_plans, promo_commission, promo_terms_version, founders_limit').eq('id', 1).maybeSingle();
+    const { data } = await sb.from('platform_settings').select('promo_fee, promo_days, promo_plans, promo_terms_version, founders_limit').eq('id', 1).maybeSingle();
     const plans = Array.isArray(data?.promo_plans) && data.promo_plans.length ? data.promo_plans
       : [{ key: 'month', days: Number(data?.promo_days ?? 30), fee: Number(data?.promo_fee ?? 15) }];
-    const ps = { plans, rate: Number(data?.promo_commission ?? 4), foundersLimit: Number(data?.founders_limit ?? 10) };
+    const ps = { plans, foundersLimit: Number(data?.founders_limit ?? 10) };
     ps.plans.forEach((p) => { p.label = STR[state.lang]?.['plan_' + p.key] ? t('plan_' + p.key) : t('planDays', { n: p.days }); });
     ps.plansText = ps.plans.map((p) => `${p.label} ${money(p.fee)}`).join(' · ');
     return ps;
