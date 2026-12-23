@@ -6,11 +6,11 @@ export function installTerms(ctx) {
   const { sb, state, t, esc, fmtDate, shell, toast, STR } = ctx;
 
   Object.assign(STR.ar, {
-    accTitle: 'الاتفاقية المحدّثة — الإصدار {v}', accSub: 'أهم التحديثات: مبلغ ثابت على كل حجز بدل النسبة، مع تخفيض 50% أول 3 شهور (المادتين 4 و5)، والدفع بوسائل الدفع المعتمدة بدون أي أثر على مستحقاتك، والاسترجاع لنفس وسيلة الدفع (المادة 8)، ومبلغ ثابت على الخدمات الإضافية بعد الحجز (المادة 7)، وبرنامج كود الشريك الاختياري: رصيد 1.5 د.ك عن كل حجز رحلة لمسافر سجّل بكودك (المادة 12)، وما تقدر تقدم عروض جديدة قبل ما توافق على أي نسخة معدّلة (المادة 14).',
+    accTitle: 'اتفاقية الشراكة المحدّثة', accSub: 'أهم التحديثات: مبلغ ثابت على كل حجز بدل النسبة، مع تخفيض 50% أول 3 شهور (المادتين 4 و5)، والدفع بوسائل الدفع المعتمدة بدون أي أثر على مستحقاتك، والاسترجاع لنفس وسيلة الدفع (المادة 8)، ومبلغ ثابت على الخدمات الإضافية بعد الحجز (المادة 7)، وبرنامج كود الشريك الاختياري: رصيد 1.5 د.ك عن كل حجز رحلة لمسافر سجّل بكودك (المادة 12)، وما تقدر تقدم عروض جديدة قبل ما توافق على أي نسخة معدّلة (المادة 14).',
     accSigner: 'اسم المفوَّض بالتوقيع', accConfirm: 'أقرّ بصفتي المفوَّض بالتوقيع عن المكتب بالاطلاع على الاتفاقية المحدّثة والموافقة عليها، وأن لهذا التوقيع الإلكتروني حجية التوقيع.', accBtn: 'توقيع الاتفاقية المحدّثة', accDone: 'تم توقيع الاتفاقية المحدّثة.',
-    accBanner: 'صدر الإصدار {v} من اتفاقية الشراكة، ويسري بتاريخ {d} (بعد 30 يوماً من إخطاركم). ويُعدّ استمراركم في العمل بعد هذا التاريخ موافقةً عليه، ويمكنكم مراجعته وتوقيعه الآن.', accReview: 'مراجعة وتوقيع', accSigned: 'وقّعتم على الإصدار {v} من الاتفاقية.',
+    accBanner: 'صدرت نسخة محدّثة من اتفاقية الشراكة، وتسري بتاريخ {d} (بعد 30 يوماً من إخطاركم). يرجى مراجعتها والموافقة عليها إلكترونياً.', accReview: 'مراجعة وتوقيع', accSigned: 'وقّعتم على اتفاقية الشراكة.',
     navTerms: 'الاتفاقية', termsTitle: 'اتفاقية الشراكة', termsVersion: 'النسخة {v}', termsPublished: 'نُشرت {d}',
-    termsAccept: 'أقرّ بأنني اطّلعت على اتفاقية الشراكة (النسخة {v})، وأوافق عليها نيابةً عن المكتب، وأن لهذا التوقيع الإلكتروني حجية التوقيع.',
+    termsAccept: 'أقرّ بأنني اطّلعت على اتفاقية الشراكة، وأوافق عليها نيابةً عن المكتب، وأن لهذا التوقيع الإلكتروني حجية التوقيع.',
     termsSigner: 'اسم المفوَّض بالتوقيع على الاتفاقية *', secTerms: 'اتفاقية الشراكة والتوقيع الإلكتروني', err_terms_required: 'يجب الموافقة على اتفاقية الشراكة وكتابة اسم المفوَّض والتوقيع قبل إرسال الطلب.',
     termsLive: 'تُعبّأ بيانات المكتب في الاتفاقية تلقائياً مما تكتبه في النموذج أعلاه.',
     signHere: 'التوقيع (ارسم توقيعك داخل المربع) *', clearSig: 'مسح التوقيع', sigMissing: 'التوقيع',
@@ -28,11 +28,11 @@ export function installTerms(ctx) {
     resendNotice: 'إعادة إرسال إشعار التوقيع', docNo: 'رقم الاتفاقية', signDlgTitle: 'مراجعة الاتفاقية وتوقيع المنصة', signDlgSub: 'وقّع المكتب على الاتفاقية. راجعها ثم وقّع بصفتك الطرف الأول لاعتمادها وتفعيل المكتب.', close: 'إغلاق', useSavedSig: 'استخدام التوقيع المحفوظ', platformConfirm: 'أقرّ بصفتي المفوَّض بالتوقيع عن المنصة بمراجعة الاتفاقية والموافقة عليها، وأن لهذا التوقيع الإلكتروني حجية التوقيع.', signApprove: 'توقيع الاتفاقية واعتماد المكتب', sigRequired: 'ارسم توقيعك أولاً.', confirmRequired: 'أشّر على الإقرار قبل التوقيع.', reviewSign: 'مراجعة الاتفاقية والتوقيع', agencyNotSigned: 'لا يمكن توقيع المنصة قبل توقيع المكتب على الاتفاقية.',
   });
   Object.assign(STR.en, {
-    accTitle: 'Updated agreement — version {v}', accSub: 'Key updates: a fixed fee per booking instead of a percentage, reduced 50% for the first 3 months (Articles 4 and 5); payment by the Platform's approved methods with no effect on your dues, with refunds to the same payment method (Article 8); a fixed fee on additional services after booking (Article 7); an optional Partner Code programme: KWD 1.5 credit per trip booking by a traveller who signed up with your code (Article 12); no new offers before you accept an amended version (Article 14).'s approved methods with no effect on your dues, with refunds to the same payment method (Article 7); no new offers before you accept an amended version (Article 12); a fixed fee on additional services after booking (Article 6).',
+    accTitle: 'Updated partnership agreement', accSub: 'Key updates: a fixed fee per booking instead of a percentage, reduced 50% for the first 3 months (Articles 4 and 5); payment by the Platform's approved methods with no effect on your dues, with refunds to the same payment method (Article 8); a fixed fee on additional services after booking (Article 7); an optional Partner Code programme: KWD 1.5 credit per trip booking by a traveller who signed up with your code (Article 12); no new offers before you accept an amended version (Article 14).'s approved methods with no effect on your dues, with refunds to the same payment method (Article 7); no new offers before you accept an amended version (Article 12); a fixed fee on additional services after booking (Article 6).',
     accSigner: 'Authorized signatory', accConfirm: 'As the agency’s authorized signatory, I have read and accept the updated agreement; this electronic signature has the effect of a signature.', accBtn: 'Sign the updated agreement', accDone: 'Updated agreement signed.',
-    accBanner: 'Version {v} of the partnership agreement is out and takes effect on {d} (30 days after notice). Continuing to work after that date counts as acceptance. You can review and sign it now.', accReview: 'Review & sign', accSigned: 'You signed version {v} of the agreement.',
+    accBanner: 'An updated partnership agreement is out and takes effect on {d} (30 days after notice). Please review and accept it electronically.', accReview: 'Review & sign', accSigned: 'You signed the partnership agreement.',
     navTerms: 'Agreement', termsTitle: 'Partnership agreement', termsVersion: 'Version {v}', termsPublished: 'Published {d}',
-    termsAccept: 'I confirm I have read the partnership agreement (version {v}) and accept it on behalf of the agency; this electronic signature has the effect of a signature.',
+    termsAccept: 'I confirm I have read the partnership agreement and accept it on behalf of the agency; this electronic signature has the effect of a signature.',
     termsSigner: 'Name of the authorized signatory *', secTerms: 'Partnership agreement & e-signature', err_terms_required: 'You must accept the agreement, enter the signatory name and sign before submitting.',
     termsLive: 'Your agency details are filled into the agreement automatically from the form above.',
     signHere: 'Signature (draw inside the box) *', clearSig: 'Clear signature', sigMissing: 'Signature',
@@ -146,7 +146,7 @@ export function installTerms(ctx) {
     if (!v) return '';
     const done = app.terms_version === v.version && app.terms_accepted_at;
     return `<fieldset class="card" style="display:flex;flex-direction:column;gap:12px" ${locked ? 'disabled' : ''} data-terms="${v.version}">
-      <legend style="font-weight:800;color:var(--deep);padding:0 6px">${esc(t('secTerms'))} · ${esc(t('termsVersion', { v: v.version }))}</legend>
+      <legend style="font-weight:800;color:var(--deep);padding:0 6px">${esc(t('secTerms'))}</legend>
       <p class="muted" style="margin:0;font-size:13px">${esc(t('termsLive'))}</p>
       <div class="terms-live" style="max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff"></div>
       <label class="f">${esc(t('termsSigner'))}<input name="terms_signer" value="${esc(app.terms_signer || app.signatory_name || '')}"></label>
@@ -383,7 +383,7 @@ export function installTerms(ctx) {
       const a = a0 ? await founderOf(a0) : a0;
       const terms = a?.terms_version ? (await sb.from('partner_terms').select('*').eq('version', a.terms_version).maybeSingle()).data : await latest();
       if (!terms) return shell('terms', `<div class="card empty">—</div>`);
-      shell('terms', `<div class="top"><div><h1>${esc(t('termsTitle'))}</h1><p class="muted" style="margin:4px 0 0">${esc(t('termsVersion', { v: terms.version }))}</p></div>
+      shell('terms', `<div class="top"><div><h1>${esc(t('termsTitle'))}</h1></div>
         ${a?.contract_path ? `<button class="btn accent" type="button" id="dl">${esc(t('download'))}</button>` : ''}</div>
         <div id="acc-box"></div>
         <div class="card">${a ? contractHTML(a, ps, terms, { platformSig: !!a.platform_signed_at }) : md(terms.body)}</div>`);
