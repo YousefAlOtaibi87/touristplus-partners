@@ -23,6 +23,7 @@ export function installControl(ctx) {
     sfTitle: 'رسوم خدمة المنصة', sfHint: 'مبلغ ثابت (د.ك) يدفعه المسافر فوق سعر المكتب في حجوزات الطلبات. المكتب ما يشوفه، والعمولة وحصة المكتب على سعر المكتب بس. 0 = بدون رسوم.', sfLabel: 'الرسوم لكل حجز (د.ك)', sfSave: 'حفظ الرسوم', sfConfirm: 'تأكيد: رسوم الخدمة تصير {fee} د.ك على الحجوزات الجديدة؟',
     fExtraRate: 'عمولة الخدمات الإضافية بعد الحجز %', fExtraPkgRate: 'عمولة الخدمات الإضافية لحجوزات العروض الخاصة %', fTiersTitle: 'شرائح عمولة حجوزات الطلبات (عقد 12)', fTiersHint: 'النسبة حسب قيمة الحجز، وينخصم منها خصم مستوى المكتب. الفترة التمهيدية لها الأولوية.', fT1Upto: 'الشريحة 1 حتى (د.ك)', fT1Rate: 'الشريحة 1 %', fT2Upto: 'الشريحة 2 حتى (د.ك)', fT2Rate: 'الشريحة 2 %', fT3Rate: 'الشريحة 3 (فوقها) %', fMinPct: 'أقل نسبة عمولة %', fMinKd: 'أقل عمولة للحجز (د.ك)', fPkgRate: 'عمولة حجوزات العروض الخاصة %', fLevelsTitle: 'مستويات المكاتب (آخر 90 يوم)', fSilverB: 'فضي: حجوزات', fSilverR: 'فضي: أقل تقييم', fSilverD: 'فضي: خصم %', fGoldB: 'ذهبي: حجوزات', fGoldR: 'ذهبي: أقل تقييم', fGoldD: 'ذهبي: خصم %', rsLvl: 'مستوى العمولة', lv_regular: 'عادي', lv_silver: 'فضي 🥈', lv_gold: 'ذهبي 🥇', pgTitle: 'بوابة الدفع', pgRef: 'رقم العقد', pgDate: 'تاريخ التوقيع', pgSetup: 'رسوم التفعيل', pgCard: 'فيزا / ماستركارد', pgGcc: 'البطاقات الخليجية والدولية', pgSettle: 'تحويل المبالغ', pgTerm: 'مدة العقد', pgFees: 'رسوم على المسافر', pgTri: 'المكاتب', rsTitle: 'مستوى تعامل المكاتب والرد على المسافرين (آخر 90 يوم)', rsSub: 'المحادثات تُحسب من رسالة المسافر لين أول رد من المكتب. «بدون رد» = رسالة مرّ عليها أكثر من 24 ساعة بدون رد. الفترة التمهيدية ما تنطبق على الخدمات الإضافية.', rsAgency: 'المكتب', rsChats: 'محادثات', rsTurns: 'رسائل المسافرين', rsAvg: 'متوسط الرد', rsMed: 'الرد المعتاد', rs1h: 'خلال ساعة', rsNo: 'بدون رد', rsExtra: 'تسعير الخدمات الإضافية', rsLast: 'آخر رد', rsLevel: 'المستوى', lvGood: 'ممتاز', lvOk: 'جيد', lvSlow: 'بطيء', lvNone: 'لا توجد بيانات', rsMin: 'د', rsHr: 'س', fPromoBox: 'العروض الخاصة', fPlans: 'رسوم الإعلان (د.ك)', fPromoRates: 'العمولة %', fPromo: 'العادية', fFounders: 'الفترة التمهيدية (أول 3 شهور)', fMaxOffers: 'أقصى عدد خيارات أسعار لكل مكتب في الطلب', fFreeShare: 'تمويل الليلة المجانية: % من عمولة المنصة', fFreeShareNote: 'قيمة الليلة المجانية لا تتجاوز هذه النسبة من عمولة المنصة على الحجزين (حجز الاستحقاق + حجز الاستخدام)، فلا تدفع المنصة أكثر مما كسبت. 0 = إيقاف البرنامج.', fTesters: 'إيميلات المجربين لبوابة الدفع (وحد بكل سطر)',
     fTestersNote: 'هذولي بس يقدرون يدفعون في الوضع التجريبي (مع حسابات الإدارة).', fIntro: 'تفعيل الفترة التمهيدية للمكاتب (عمولة مخفضة بعد تفعيل العقد)', fIntroRate: 'عمولة الفترة التمهيدية %', fIntroDays: 'مدة الفترة التمهيدية (بالأيام)', fIntroNote: 'تطبَّق على حجوزات طلبات الأسعار من تاريخ تفعيل عقد المكتب، وبعد انتهاء المدة ترجع نسبة العقد (10%) تلقائياً. مكاتب في الفترة الحين: {n}. تمديد أو تقليل المدة لمكتب معيّن من صفحة الشركاء.', e_bad_intro_days: 'مدة الفترة التمهيدية بين 0 و 730 يوم.', fWa: 'تسجيل الدخول برقم الهاتف في التطبيق (الرمز يوصل على الواتساب)', fWaNote: 'لا تفعّله إلا بعد موافقة Meta على رقم الواتساب وقالب رمز الدخول (otp_login) وإضافة المفاتيح، وإلا ما بيوصل الرمز للمسافر.', fSave: 'حفظ الإعدادات', fSaved: 'تم حفظ الإعدادات.', fConfirm: 'تأكيد حفظ الإعدادات؟ التغيير يطبّق فوراً على التطبيق والبوابة.',
+    ffTitle: 'المبالغ الثابتة ورسوم خدمة المنصة (الاتفاقية 14)', ffHint: 'المبلغ الثابت يُخصم من حصة المكتب عند الدفع، ورسوم الخدمة تُضاف على المسافر ولا تظهر للمكتب أبداً.', ffHotel: 'قيمة الفندق في الحجز', ffAgency: 'على المكتب (د.ك)', ffTraveler: 'رسوم المسافر (د.ك)', ffUpto: 'حتى', ffAbove: 'أكثر من {a}', ffTicket: 'لكل تذكرة طيران', ffExtra: 'قيمة الخدمة الإضافية بعد الحجز', ffTrExtra: 'رسوم المسافر على الخدمة الإضافية (د.ك)', ffIntro: 'خصم الفترة التمهيدية من المبلغ الثابت %',
     fNotice: '⚠️ حسب الاتفاقية: أي تعديل على الرسوم أو العمولة يُبلَّغ للشركاء قبل 30 يوم من تطبيقه.',
     e_bad_fee: 'الرسوم لازم تكون بين 0 و 1000 د.ك.', e_bad_commission: 'العمولة لازم تكون بين 0 و 30%.', e_bad_max_offers: 'أقصى عدد الخيارات بين 1 و 10.', e_bad_limit: 'حد الليلة المجانية غير صحيح.', e_bad_email: 'في إيميل غير صحيح.', e_too_many_testers: 'الحد الأقصى 20 إيميل.',
     cpNotReady: 'لوحة التحكم تحتاج تحديث قاعدة البيانات (control_panel.sql). هذي النظرة العامة المختصرة لين يتم التحديث.',
@@ -51,6 +52,7 @@ export function installControl(ctx) {
     sfTitle: 'Platform service fee', sfHint: 'Fixed amount (KWD) the traveler pays on top of the agency price on request bookings. Agencies never see it; commission and agency share stay on the agency price. 0 = no fee.', sfLabel: 'Fee per booking (KWD)', sfSave: 'Save fee', sfConfirm: 'Confirm: service fee becomes {fee} KWD on new bookings?',
     fExtraRate: 'Extra services after booking commission %', fExtraPkgRate: 'Extra services on special-offer bookings commission %', fTiersTitle: 'Request-booking commission tiers (agreement v12)', fTiersHint: 'Rate by booking value, minus the agency level discount. The introductory period takes priority.', fT1Upto: 'Tier 1 up to (KWD)', fT1Rate: 'Tier 1 %', fT2Upto: 'Tier 2 up to (KWD)', fT2Rate: 'Tier 2 %', fT3Rate: 'Tier 3 (above) %', fMinPct: 'Minimum commission %', fMinKd: 'Minimum per booking (KWD)', fPkgRate: 'Special-offer bookings commission %', fLevelsTitle: 'Agency levels (last 90 days)', fSilverB: 'Silver: bookings', fSilverR: 'Silver: min rating', fSilverD: 'Silver: discount %', fGoldB: 'Gold: bookings', fGoldR: 'Gold: min rating', fGoldD: 'Gold: discount %', rsLvl: 'Commission level', lv_regular: 'Regular', lv_silver: 'Silver 🥈', lv_gold: 'Gold 🥇', pgTitle: 'Payment gateway', pgRef: 'Contract ref', pgDate: 'signed on', pgSetup: 'Setup fee', pgCard: 'Visa / Mastercard', pgGcc: 'GCC & international cards', pgSettle: 'Settlement', pgTerm: 'Contract term', pgFees: 'Fees on travelers', pgTri: 'Agencies', rsTitle: 'Agency responsiveness to travelers (last 90 days)', rsSub: 'Measured from a traveler message to the agency\'s first reply. "No reply" = a message older than 24 hours with no answer. The introductory period does not apply to extra services.', rsAgency: 'Agency', rsChats: 'Chats', rsTurns: 'Traveler messages', rsAvg: 'Avg reply', rsMed: 'Typical reply', rs1h: 'Within 1h', rsNo: 'No reply', rsExtra: 'Extra-service quote', rsLast: 'Last reply', rsLevel: 'Level', lvGood: 'Excellent', lvOk: 'Good', lvSlow: 'Slow', lvNone: 'No data', rsMin: 'min', rsHr: 'h', fPromoBox: 'Special offers', fPlans: 'Listing fees (KWD)', fPromoRates: 'Commission %', fPromo: 'Standard', fFounders: 'Introductory period (first 3 months)', fMaxOffers: 'Max price options per agency per request', fFreeShare: 'Free night funding: % of platform commission', fFreeShareNote: 'The free night never exceeds this share of the platform commission on the two bookings (earning + using). 0 = program off.', fTesters: 'Payment tester emails (one per line)',
     fTestersNote: 'Only these (plus admins) can pay while in test mode.', fIntro: 'Enable the introductory period for agencies (reduced commission after contract activation)', fIntroRate: 'Introductory commission %', fIntroDays: 'Introductory period (days)', fIntroNote: 'Applies to request bookings from the agency’s contract activation date; the contract rate (10%) returns automatically afterwards. Agencies in the period now: {n}. Extend or shorten it per agency from the Partners page.', e_bad_intro_days: 'Introductory period must be 0–730 days.', fWa: 'Phone number sign-in in the app (code sent on WhatsApp)', fWaNote: 'Turn on only after Meta approves the WhatsApp number and the sign-in template (otp_login) and the keys are added, or travelers will not receive the code.', fSave: 'Save settings', fSaved: 'Settings saved.', fConfirm: 'Save the settings? Changes apply to the app and portal immediately.',
+    ffTitle: 'Fixed fees and platform service fee (agreement 14)', ffHint: 'The fixed fee is deducted from the agency share at payment; the service fee is added for the traveler and never shown to agencies.', ffHotel: 'Hotel value in the booking', ffAgency: 'Agency pays (KD)', ffTraveler: 'Traveler fee (KD)', ffUpto: 'Up to', ffAbove: 'Over {a}', ffTicket: 'Per flight ticket', ffExtra: 'Extra service value after booking', ffTrExtra: 'Traveler fee on extra services (KD)', ffIntro: 'Introductory discount on the fixed fee %',
     fNotice: '⚠️ Per the agreement: any change to fees or commission must be notified to partners 30 days before it applies.',
     e_bad_fee: 'Fees must be between 0 and 1000 KWD.', e_bad_commission: 'Commission must be between 0 and 30%.', e_bad_max_offers: 'Max options must be 1–10.', e_bad_limit: 'Invalid free night cap.', e_bad_email: 'An email is invalid.', e_too_many_testers: 'Maximum 20 emails.',
     cpNotReady: 'The control panel needs the database update (control_panel.sql). Showing the short overview until then.',
@@ -172,23 +174,9 @@ export function installControl(ctx) {
         <p class="notice info" style="margin:0">${esc(t('fNotice'))}</p>
         <fieldset style="border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px;margin:0;display:flex;flex-direction:column;gap:14px"><legend style="font-weight:800;padding:0 6px">${esc(t('fPromoBox'))}</legend>
           <b style="font-size:14px">${esc(t('fPlans'))}</b>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">${fld(t('fWeek'), n('week', plan('week'), '0.001', 0, 1000))}${fld(t('fMonth'), n('month', plan('month'), '0.001', 0, 1000))}${fld(t('fQuarter'), n('quarter', plan('quarter'), '0.001', 0, 1000))}</div>
-          <b style="font-size:14px">${esc(t('fPromoRates'))}</b>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">${fld(t('fPromo'), n('promo_commission', st.promo_commission, '0.1', 0, 30))}${fld(t('fFounders'), n('founders_commission', st.founders_commission, '0.1', 0, 30))}<div></div></div></fieldset>
-        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fMaxOffers'), n('max_offers', st.max_offers, '1', 1, 10))}</div></div><div class="row" style="gap:12px;flex-wrap:wrap;margin-top:12px">${st.commission_tiers ? (() => { const T = st.commission_tiers, G = st.level_rules || {}; return `
-          <div class="grow" style="flex-basis:100%"><b>${esc(t('fTiersTitle'))}</b><p class="muted" style="margin:2px 0 0;font-size:12px">${esc(t('fTiersHint'))}</p></div>
-          <div class="grow">${fld(t('fT1Upto'), n('t1_upto', T[0]?.upto, '1', 1, 100000))}</div><div class="grow">${fld(t('fT1Rate'), n('t1_rate', T[0]?.rate, '0.1', 0, 50))}</div>
-          <div class="grow">${fld(t('fT2Upto'), n('t2_upto', T[1]?.upto, '1', 1, 100000))}</div><div class="grow">${fld(t('fT2Rate'), n('t2_rate', T[1]?.rate, '0.1', 0, 50))}</div>
-          <div class="grow">${fld(t('fT3Rate'), n('t3_rate', T[2]?.rate, '0.1', 0, 50))}</div>
-          <div class="grow">${fld(t('fMinPct'), n('commission_min_pct', st.commission_min_pct, '0.1', 0, 50))}</div><div class="grow">${fld(t('fMinKd'), n('commission_min_kd', st.commission_min_kd, '0.5', 0, 500))}</div>
-          <div class="grow">${fld(t('fPkgRate'), n('package_commission', st.package_commission, '0.1', 0, 50))}</div>
-          <div class="grow" style="flex-basis:100%"><b>${esc(t('fLevelsTitle'))}</b></div>
-          <div class="grow">${fld(t('fSilverB'), n('s_b', G.silver?.bookings, '1', 0, 1000))}</div><div class="grow">${fld(t('fSilverR'), n('s_r', G.silver?.rating, '0.1', 0, 5))}</div><div class="grow">${fld(t('fSilverD'), n('s_d', G.silver?.discount, '0.1', 0, 10))}</div>
-          <div class="grow">${fld(t('fGoldB'), n('g_b', G.gold?.bookings, '1', 0, 1000))}</div><div class="grow">${fld(t('fGoldR'), n('g_r', G.gold?.rating, '0.1', 0, 5))}</div><div class="grow">${fld(t('fGoldD'), n('g_d', G.gold?.discount, '0.1', 0, 10))}</div>`; })() : ''}
-          </div>
-        ${st.intro_days === undefined ? '' : `<label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" name="intro_enabled" style="width:auto" ${st.intro_enabled ? 'checked' : ''}> 🎁 ${esc(t('fIntro'))}</label>
-        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fIntroRate'), n('intro_commission', st.intro_commission, '0.1', 0, 30))}</div>
-          <div class="grow">${fld(t('fIntroDays'), n('intro_days', st.intro_days, '1', 0, 730))}</div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end">${fld(t('fWeek'), n('week', plan('week'), '0.001', 0, 1000))}${fld(t('fMonth'), n('month', plan('month'), '0.001', 0, 1000))}${fld(t('fQuarter'), n('quarter', plan('quarter'), '0.001', 0, 1000))}</div></fieldset>
+        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fMaxOffers'), n('max_offers', st.max_offers, '1', 1, 10))}</div></div>        ${st.intro_days === undefined ? '' : `<label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" name="intro_enabled" style="width:auto" ${st.intro_enabled ? 'checked' : ''}> 🎁 ${esc(t('fIntro'))}</label>
+        <div class="row" style="gap:12px;align-items:flex-start"><div class="grow">${fld(t('fIntroDays'), n('intro_days', st.intro_days, '1', 0, 730))}</div></div>
         <p class="muted" style="margin:-6px 0 0;font-size:13px">${esc(t('fIntroNote', { n: st.intro_active ?? 0 }))}</p>`}
         ${st.free_night_nights === undefined ? '' : `<fieldset style="border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px;margin:0;display:flex;flex-direction:column;gap:12px"><legend style="font-weight:800;padding:0 6px">🎁 ${esc(t('wTitle'))}</legend>
           <label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" name="free_night_enabled" style="width:auto" ${st.free_night_enabled ? 'checked' : ''}> ${esc(t('wOn'))}</label>
@@ -229,7 +217,7 @@ export function installControl(ctx) {
       });
     }
     payCard(st);
-    feeCard();
+    flatFeeCard();
     loadResponsiveness();
     document.getElementById('cp-form').onsubmit = async (e) => {
       e.preventDefault();
@@ -237,11 +225,8 @@ export function installControl(ctx) {
       const f = new FormData(e.target);
       const p = {
         plans: { week: +f.get('week'), month: +f.get('month'), quarter: +f.get('quarter') },
-        promo_commission: +f.get('promo_commission'), founders_commission: +f.get('founders_commission'),
-        max_offers: parseInt(f.get('max_offers'), 10), ...(f.has('extra_commission') ? { extra_commission: +f.get('extra_commission') } : {}), ...(f.has('extra_package_commission') ? { extra_package_commission: +f.get('extra_package_commission') } : {}), ...(f.has('t1_rate') ? { commission_tiers: [{ upto: +f.get('t1_upto'), rate: +f.get('t1_rate') }, { upto: +f.get('t2_upto'), rate: +f.get('t2_rate') }, { upto: null, rate: +f.get('t3_rate') }],
-        commission_min_pct: +f.get('commission_min_pct'), commission_min_kd: +f.get('commission_min_kd'), package_commission: +f.get('package_commission'),
-        level_rules: { silver: { bookings: +f.get('s_b'), rating: +f.get('s_r'), discount: +f.get('s_d') }, gold: { bookings: +f.get('g_b'), rating: +f.get('g_r'), discount: +f.get('g_d'), free_ads_max: Number(st.level_rules?.gold?.free_ads_max ?? 2) } } } : {}), 
-        ...(f.has('intro_days') ? { intro_enabled: f.get('intro_enabled') === 'on', intro_commission: +f.get('intro_commission'), intro_days: parseInt(f.get('intro_days'), 10) } : {}),
+        max_offers: parseInt(f.get('max_offers'), 10),
+        ...(f.has('intro_days') ? { intro_enabled: f.get('intro_enabled') === 'on', intro_days: parseInt(f.get('intro_days'), 10) } : {}),
         ...(f.has('free_night_nights') ? { free_night_enabled: f.get('free_night_enabled') === 'on', free_night_nights: parseInt(f.get('free_night_nights'), 10), free_night_days: parseInt(f.get('free_night_days'), 10),
           free_night_share: +f.get('free_night_share'), free_night_block_weekend: f.get('free_night_block_weekend') === 'on', free_night_block_holidays: f.get('free_night_block_holidays') === 'on',
           free_night_holidays: holList.map((h) => ({ ...h })) } : {}),
@@ -259,25 +244,39 @@ export function installControl(ctx) {
     };
   }
 
-  // Platform service fee: fixed KWD paid by the traveler on top of the agency price. Agencies never see it.
-  async function feeCard() {
+  // Fixed fees (agreement v14): agency fixed fee by hotel value + per ticket, extras after booking, intro discount,
+  // and the platform service fee on the traveler (never shown to agencies).
+  async function flatFeeCard() {
     const main = document.querySelector('main.main') || document.getElementById('app');
     if (!main) return;
-    const { data, error } = await sb.rpc('service_fee');
-    if (error) return; // not set up in the database yet
-    if (!main.isConnected) return; // admin left the page while loading
-    main.insertAdjacentHTML('beforeend', `<section class="card" style="margin-top:16px"><h2 style="margin:0 0 4px">${esc(t('sfTitle'))}</h2>
-      <p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('sfHint'))}</p>
-      <form id="sf-form" class="row" style="gap:12px;align-items:flex-end"><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">${esc(t('sfLabel'))}
-        <input name="fee" type="number" step="0.001" min="0" max="100" value="${esc(Number(data || 0))}" dir="ltr" required></label>
-        <button class="btn" type="submit">${esc(t('sfSave'))}</button></form></section>`);
-    main.querySelector('#sf-form').onsubmit = async (e) => {
+    const { data: F, error } = await sb.rpc('admin_flat_fee');
+    if (error || !F) return; // not set up in the database yet
+    if (!main.isConnected) return;
+    const num = (name, val, step = '0.001') => `<input name="${name}" type="number" step="${step}" min="0" max="100000" value="${esc(val ?? '')}" dir="ltr" required style="width:110px">`;
+    const bandRows = (key, bands, trav) => bands.map((b, i) => `<tr><td>${b.upto == null ? esc(t('ffAbove', { a: bands[i - 1]?.upto ?? 0 })) : `${esc(t('ffUpto'))} ${num(`${key}_upto_${i}`, b.upto, '1')}`}</td>
+      <td>${num(`${key}_fee_${i}`, b.fee)}</td>${trav ? `<td>${num(`tr_${key}_fee_${i}`, trav[i]?.fee)}</td>` : ''}</tr>`).join('');
+    const T = F.traveler || {};
+    main.insertAdjacentHTML('beforeend', `<section class="card" style="margin-top:16px"><h2 style="margin:0 0 4px">${esc(t('ffTitle'))}</h2>
+      <p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('ffHint'))}</p>
+      <form id="ff-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="tbl-wrap"><table><thead><tr><th>${esc(t('ffHotel'))}</th><th>${esc(t('ffAgency'))}</th><th>${esc(t('ffTraveler'))}</th></tr></thead>
+          <tbody>${bandRows('hotel', F.hotel || [], T.hotel || [])}
+          <tr><td>${esc(t('ffTicket'))}</td><td>${num('ticket', F.ticket)}</td><td>${num('tr_ticket', T.ticket)}</td></tr></tbody></table></div>
+        <div class="tbl-wrap"><table><thead><tr><th>${esc(t('ffExtra'))}</th><th>${esc(t('ffAgency'))}</th></tr></thead><tbody>${bandRows('extra', F.extra || [])}</tbody></table></div>
+        <div class="row" style="gap:12px;flex-wrap:wrap"><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">${esc(t('ffTrExtra'))}${num('tr_extra', T.extra)}</label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">${esc(t('ffIntro'))}${num('intro_pct', F.intro_pct, '1')}</label></div>
+        <div><button class="btn" type="submit">${esc(t('sfSave'))}</button></div></form></section>`);
+    main.querySelector('#ff-form').onsubmit = async (e) => {
       e.preventDefault();
-      const fee = Number(new FormData(e.target).get('fee'));
-      if (!(fee >= 0 && fee <= 100)) return toast(t('e_bad_fee'));
-      if (!confirm(t('sfConfirm', { fee }))) return;
+      const f = new FormData(e.target), g = (k) => Number(f.get(k));
+      const bands = (key, src, pre = '') => src.map((b, i) => ({ upto: b.upto == null ? null : g(`${key}_upto_${i}`), fee: g(`${pre}${key}_fee_${i}`) }));
+      const p = { hotel: bands('hotel', F.hotel || []), ticket: g('ticket'), extra: bands('extra', F.extra || []), intro_pct: g('intro_pct'),
+        traveler: { hotel: bands('hotel', F.hotel || [], 'tr_'), ticket: g('tr_ticket'), extra: g('tr_extra') } };
+      const all = [...p.hotel, ...p.extra, ...p.traveler.hotel].flatMap((b) => [b.fee, b.upto ?? 0]).concat([p.ticket, p.intro_pct, p.traveler.ticket, p.traveler.extra]);
+      if (all.some((x) => !Number.isFinite(x) || x < 0) || p.intro_pct > 100) return toast(t('e_bad_fee'));
+      if (!confirm(t('fConfirm'))) return;
       const btn = e.target.querySelector('button'); btn.disabled = true;
-      const { error: err } = await sb.rpc('admin_set_service_fee', { p_fee: fee });
+      const { error: err } = await sb.rpc('admin_set_flat_fee', { p });
       btn.disabled = false;
       if (err) return toast(/bad_fee/.test(err.message) ? t('e_bad_fee') : t('errGeneric'));
       toast(t('fSaved'));
@@ -310,13 +309,13 @@ export function installControl(ctx) {
       : (Number(r.median_reply_min) <= 60 && Number(r.unanswered) === 0) ? ['good', t('lvGood')]
       : (Number(r.median_reply_min) <= 240 && Number(r.unanswered) <= 1) ? ['', t('lvOk')] : ['bad', t('lvSlow')];
     const rows = (data || []).map((r) => { const lv = level(r); return `<tr><td><b>${esc(r.agency_name || '')}</b> <span class="muted" dir="ltr">${esc(r.agency_code || '')}</span></td>
-      <td><span class="badge ${lv[0]}">${esc(lv[1])}</span></td><td>${esc(t('lv_' + (r.agency_level || 'regular')))}</td><td>${esc(r.chats)}</td><td>${esc(r.traveler_turns)}</td>
+      <td><span class="badge ${lv[0]}">${esc(lv[1])}</span></td><td>${esc(r.chats)}</td><td>${esc(r.traveler_turns)}</td>
       <td>${esc(dur(r.median_reply_min))}</td><td>${esc(dur(r.avg_reply_min))}</td><td>${r.within_1h_pct == null ? '—' : esc(r.within_1h_pct) + '%'}</td>
       <td>${Number(r.unanswered) ? `<b style="color:var(--bad)">${esc(r.unanswered)}</b>` : '0'}</td>
       <td>${r.extra_quote_avg_hrs == null ? '—' : esc(r.extra_quote_avg_hrs) + ' ' + esc(t('rsHr'))}</td><td>${r.last_reply ? esc(when(r.last_reply)) : '—'}</td></tr>`; }).join('');
     main.insertAdjacentHTML('beforeend', `<section class="card" style="margin-top:16px"><h2 style="margin:0 0 4px">${esc(t('rsTitle'))}</h2><p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('rsSub'))}</p>
-      <div class="tbl-wrap"><table><thead><tr><th>${esc(t('rsAgency'))}</th><th>${esc(t('rsLevel'))}</th><th>${esc(t('rsLvl'))}</th><th>${esc(t('rsChats'))}</th><th>${esc(t('rsTurns'))}</th><th>${esc(t('rsMed'))}</th><th>${esc(t('rsAvg'))}</th><th>${esc(t('rs1h'))}</th><th>${esc(t('rsNo'))}</th><th>${esc(t('rsExtra'))}</th><th>${esc(t('rsLast'))}</th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="11" class="muted">${esc(t('lvNone'))}</td></tr>`}</tbody></table></div></section>`);
+      <div class="tbl-wrap"><table><thead><tr><th>${esc(t('rsAgency'))}</th><th>${esc(t('rsLevel'))}</th><th>${esc(t('rsChats'))}</th><th>${esc(t('rsTurns'))}</th><th>${esc(t('rsMed'))}</th><th>${esc(t('rsAvg'))}</th><th>${esc(t('rs1h'))}</th><th>${esc(t('rsNo'))}</th><th>${esc(t('rsExtra'))}</th><th>${esc(t('rsLast'))}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="10" class="muted">${esc(t('lvNone'))}</td></tr>`}</tbody></table></div></section>`);
   }
 
   return { viewControl };
