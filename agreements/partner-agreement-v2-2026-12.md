@@ -124,7 +124,7 @@
 4. **التحايل:** خلال اثني عشر (12) شهراً من أول تواصل عن طريق المنصة، تستحق المنصة المبلغ الثابت كاملاً، إضافةً إلى الجزاء المقرر، عن أي حجز يُجريه المكتب للمسافر نفسه خارج المنصة نتيجةً لذلك التواصل.
 5. **حماية البيانات الشخصية:** يستخدم المكتب بيانات المسافر (الأسماء، وبيانات جوازات السفر، ومستندات طلب التأشيرة عند الحاجة) لغرض تنفيذ الحجز فقط، ويُحظر استخدامها لأغراض تسويقية أو مشاركتها مع أي طرف لا يلزم لتنفيذ الحجز. ويلتزم بحفظها بشكل آمن وحذفها بعد انتهاء الغرض منها والمدة النظامية للحفظ، وبإبلاغ المنصة خلال اثنتي عشرة (12) ساعة من علمه بأي اختراق أو تسريب، لتتمكن المنصة من الالتزام بمهلة الإبلاغ الرسمية (24 ساعة) وفقاً للائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات رقم 26 لسنة 2024.
 6. **السرية:** مع مراعاة البند (10) من المادة (3)، تُعدّ المبالغ الثابتة وبيانات المنصة ومعلومات المكاتب الأخرى معلومات سرية، ويستمر الالتزام بسريتها لمدة سنتين بعد انتهاء الاتفاقية.
-7. **العلامة التجارية:** اسم TheTouristPlus وشعارها علامة تجارية مسجّلة، ولا يجوز للمكتب استخدامها إلا بإذن كتابي.
+7. **العلامة التجارية:** اسم TheTouristPlus وشعارها علامة تجارية مسجّلة، ولا يجوز للمكتب استخدامها إلا بإذن كتابي، ويُستثنى من ذلك استخدامها للتعريف بوجود المكتب في التطبيق والترويج لكود الشريك الخاص به وفقاً للملحق رقم (2).
 
 ## المادة (9): المخالفات والجزاءات
 
@@ -198,6 +198,20 @@
 | شهري — ثلاثون (30) يوماً | 15 د.ك |
 | فصلي — تسعون (90) يوماً | 45 د.ك |
 
+## الملحق رقم (2): برنامج كود الشريك
+
+ينظّم هذا الملحق برنامج «كود الشريك»، ويسري من تاريخ التشغيل الذي تعلنه المنصة في بوابة الشركاء، ولا يُلزم المكتب بالمشاركة فيه.
+
+1. **طلب الكود:** يطلب المكتب كود الشريك من بوابة الشركاء بإرفاق رابط منشور أو مقطع على حسابه الرسمي في إنستقرام يعرّف فيه بوجوده في تطبيق TheTouristPlus. وتراجع المنصة الطلب، ولها قبوله أو رفضه أو طلب تعديله، ولا يعمل الكود إلا بعد قبوله. ويختلف كود الشريك عن الكود التعريفي الوارد في البند (6) من المادة (2).
+2. **استخدام المسافر للكود:** يُدخل المسافر كود الشريك في التطبيق خلال سبعة (7) أيام من تسجيله وقبل أول حجز مدفوع له، ويقتصر ذلك على المستخدمين الجدد المسجّلين بعد تاريخ تشغيل البرنامج. ولكل مسافر كود واحد فقط لا يجوز تغييره بعد إدخاله، ولا يحتسب الكود إذا أدخله المكتب أو العاملون فيه أو حسابات تابعة له.
+3. **مدة الاحتساب:** يُحتسب المسافر لصالح المكتب لمدة ستة (6) أشهر من تاريخ إدخاله الكود.
+4. **المكافأة:** يستحق المكتب رصيداً قدره دينار ونصف (1.5 د.ك) عن كل حجز رحلة مدفوع يجريه المسافر المحتسب له خلال مدة الاحتساب، أياً كان المكتب الذي نفّذ الحجز، ويُضاف الرصيد بعد تاريخ عودة المسافر من الرحلة. ولا يُستحق الرصيد عن الحجوزات الملغاة أو المستردة أو التجريبية، ولا عن الخدمات الإضافية أو شرائح eSIM.
+5. **استخدام الرصيد:** الرصيد ليس نقداً، ولا يجوز سحبه أو تحويله أو استبداله بمبلغ نقدي. ويُستخدم تلقائياً لتخفيض المبلغ الثابت المستحق على حجوزات المكتب نفسه عند الدفع، أو لسداد رسوم الإعلان عن العروض الخاصة الواردة في المادة (10)، ويُستهلك الأقدم انتهاءً أولاً. وصلاحية كل رصيد اثنا عشر (12) شهراً من تاريخ إضافته، ثم ينتهي دون تعويض.
+6. **ميزة المسافر:** يحصل المسافر المحتسب للمكتب خلال مدة الاحتساب على خصم قدره عشرة بالمئة (10%) على شرائح eSIM التي يشتريها من التطبيق، بما لا ينزل بالسعر عن الحد الأدنى الذي تحدده المنصة.
+7. **الخصوصية:** يرى المكتب في بوابة الشركاء كوده ورصيده وإحصاءات شهرية مجمّعة فقط (عدد المسجّلين بالكود وعدد المكافآت وقيمتها)، دون أسماء المسافرين أو بيانات التواصل معهم أو تفاصيل حجوزاتهم. ولا يمنح الكود المكتب أي أولوية على طلبات المسافر، ولا يغيّر أحكام إخفاء الهوية الواردة في المادة (8).
+8. **الترويج:** يجوز للمكتب استخدام اسم TheTouristPlus وشعارها في حساباته للتعريف بوجوده في التطبيق والترويج لكوده، دون الإيحاء بأنه مالك المنصة أو وكيلها، ودون أي ادعاء غير صحيح عن الأسعار أو الخدمات، وللمنصة أن تطلب تعديل أو حذف أي محتوى مخالف.
+9. **إساءة الاستخدام:** يحق للمنصة إلغاء أي رصيد أو إيقاف كود المكتب عند ثبوت التحايل، ومنه إنشاء حسابات وهمية أو إدخال الكود لحسابات المكتب أو العاملين فيه أو أقاربهم بقصد الحصول على المكافأة، دون الإخلال بأحكام المادة (9).
+10. **التعديل والإيقاف:** للمنصة تعديل قيمة المكافأة أو نسبة الخصم أو المدد الواردة في هذا الملحق أو إيقاف البرنامج وفقاً للبند (4) من المادة (12)، ويبقى الرصيد المستحق قبل تاريخ السريان صالحاً حتى انتهاء صلاحيته.
 
 ---
 
@@ -331,7 +345,7 @@ Every Traveller coming through the Platform is a customer of the Platform and ma
 4. **Circumvention:** Within twelve (12) months of first contact through the Platform, the Platform is due the full Fixed Fee, plus the applicable penalty, for any booking the Agency makes for the same Traveller outside the Platform as a result of that contact.
 5. **Personal data protection:** The Agency uses Traveller data (names, passport details and visa documents where needed) only to deliver the Booking; using it for marketing or sharing it with any party not needed for the Booking is prohibited. It keeps the data securely, deletes it after its purpose and the statutory retention period, and informs the Platform within twelve (12) hours of becoming aware of any breach or leak, so the Platform can meet the official 24-hour notification deadline under the Data Privacy Protection Regulation No. 26 of 2024 of the Communication and Information Technology Regulatory Authority.
 6. **Confidentiality:** Subject to Clause (10) of Article (3), fixed fees, service fees, Platform data and information about other agencies are confidential, and confidentiality continues for two years after the Agreement ends.
-7. **Trademark:** The TheTouristPlus name and logo are a registered trademark and may not be used by the Agency without written permission.
+7. **Trademark:** The TheTouristPlus name and logo are a registered trademark and may not be used by the Agency without written permission, except to announce the Agency's presence on the app and promote its Partner Code under Annex (2).
 
 ## Article (9): Violations and Penalties
 
@@ -405,3 +419,17 @@ The Platform applies penalties progressively according to the severity of the vi
 | Monthly — thirty (30) days | KWD 15 |
 | Quarterly — ninety (90) days | KWD 45 |
 
+## Annex (2): Partner Code Programme
+
+This Annex governs the "Partner Code" programme. It applies from the launch date the Platform announces in the partners portal, and the Agency is not obliged to take part.
+
+1. **Requesting a code:** The Agency requests a Partner Code in the partners portal by attaching a link to a post or reel on its official Instagram account announcing its presence on the TheTouristPlus app. The Platform reviews the request and may accept it, reject it or ask for changes; the code works only once accepted. The Partner Code is separate from the identification code in Clause (6) of Article (2).
+2. **Traveller use of the code:** The Traveller enters the Partner Code in the app within seven (7) days of registering and before their first paid Booking; this is limited to new users who register after the programme's launch date. Each Traveller has one code only, which cannot be changed once entered, and a code entered by the Agency, its staff or accounts linked to it does not count.
+3. **Attribution period:** The Traveller is attributed to the Agency for six (6) months from the date the code is entered.
+4. **Reward:** The Agency earns a credit of one and a half Kuwaiti dinars (KWD 1.5) for each paid trip Booking made by its attributed Traveller during the attribution period, whichever agency delivers the Booking; the credit is added after the Traveller's return date. No credit is earned on cancelled, refunded or test Bookings, nor on additional services or eSIMs.
+5. **Using the credit:** Credit is not cash and may not be withdrawn, transferred or exchanged for money. It is used automatically to reduce the Fixed Fee due on the Agency's own Bookings at payment, or to pay Special Offer advertising fees under Article (10), oldest-expiring first. Each credit is valid for twelve (12) months from the date it is added and then expires without compensation.
+6. **Traveller benefit:** During the attribution period the attributed Traveller gets a ten percent (10%) discount on eSIMs bought in the app, without the price falling below the minimum set by the Platform.
+7. **Privacy:** In the partners portal the Agency sees only its code, its credit balance and aggregated monthly figures (number of sign-ups with the code, number and value of rewards), without Traveller names, contact details or booking details. The code gives the Agency no priority on the Traveller's requests and does not change the anonymity provisions of Article (8).
+8. **Promotion:** The Agency may use the TheTouristPlus name and logo on its accounts to announce its presence on the app and promote its code, without implying it owns or represents the Platform and without any untrue claim about prices or services; the Platform may ask for any non-compliant content to be changed or removed.
+9. **Abuse:** The Platform may cancel any credit or suspend the Agency's code where circumvention is established, including creating fake accounts or entering the code for accounts of the Agency, its staff or their relatives to obtain rewards, without prejudice to Article (9).
+10. **Changes and suspension:** The Platform may change the reward amount, the discount rate or the periods in this Annex, or suspend the programme, in accordance with Clause (4) of Article (12); credit earned before the effective date remains valid until it expires.
