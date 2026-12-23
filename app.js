@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { install } from './extra.js?v=62';
+import { install } from './extra.js?v=63';
 import { AIRLINES } from './airlines.js?v=1';
 import { setupSuggest, airlineField, hotelField } from './suggest.js?v=2';
 // Departure cities a traveler can pick in the app (IATA code). Requests from older app versions are Kuwait.
@@ -22,7 +22,7 @@ import { installPayouts } from './payouts.js?v=4';
 import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=3';
 import { installBookFlow } from './bookflow.js?v=1';
 import { installMfKyc } from './mfkyc.js?v=2';
-import { installReferral } from './referral.js?v=1';
+import { installReferral } from './referral.js?v=2';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
