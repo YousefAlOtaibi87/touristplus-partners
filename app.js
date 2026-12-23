@@ -22,6 +22,7 @@ import { installPayouts } from './payouts.js?v=4';
 import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=3';
 import { installBookFlow } from './bookflow.js?v=1';
 import { installMfKyc } from './mfkyc.js?v=2';
+import { installReferral } from './referral.js?v=1';
 
 const CFG = window.TP_CONFIG || {};
 const $app = document.getElementById('app');
@@ -217,6 +218,7 @@ setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
 const X = install({ sb, state, t, esc, money, place, fmtDate, shell, toast, STR, SERVICES, TYPES, route, terms: TM, suggest: { airlineField, hotelField }, support: SP });
 const LV = installLevel({ sb, t, esc, fmtDate, shell, STR });
+const RF = installReferral({ sb, t, esc, fmtDate, shell, toast, STR });
 const INV = installInvoices({ sb, t, esc, fmtDate, shell, STR, state });
 const BF = installBookFlow({ sb, t, esc, money, fmtDate, STR, toast: (m) => toast(m), route: () => route() });
 const MK = installMfKyc({ sb, t, esc, fmtDate, shell, STR, state, toast: (m) => toast(m), route: () => route(), downloadTripartite, buildTripartite, loadZip, saveBlob });
@@ -323,6 +325,7 @@ async function route() {
     if (view === 'issue' && id) return IS.viewIssue(id);
     if (view === 'strengths') return X.viewStrengths();
     if (view === 'esim') return ES.viewEsim();
+    if (view === 'referrals') return RF.viewReferralsAdmin();
     if (view === 'transfers') return TR.viewTransfers();
     if (view === 'company' && id) return O.viewCompany(id);
     if (view === 'terms') return TM.viewTerms();
@@ -333,6 +336,7 @@ async function route() {
   if (view === 'packages') return X.viewPackages();
   if (view === 'level') { location.hash = '#/'; return; }
   if (view === 'invoices') return INV.viewInvoices();
+  if (view === 'referral') return RF.viewReferral();
   if (view === 'mf') return MK.viewMf();
   if (view === 'terms') return TM.viewTerms();
   if (view === 'package' && id) return X.viewPackage(id);
@@ -474,12 +478,14 @@ function shell(active, inner) {
         ${link('push', '#/push', t('navPush'))}
         ${link('esim', '#/esim', t('navEsim'))}
         ${link('transfers', '#/transfers', t('navTransfers'))}
+        ${link('referrals', '#/referrals', t('navReferrals'))}
         ${link('terms', '#/terms', t('navTerms'))}` : `${link('requests', '#/requests', t('navRequests'), state.openCount)}
         ${link('offers', '#/offers', t('navOffers'))}
         ${link('bookings', '#/bookings', t('navBookings'))}
         ${link('packages', '#/packages', t('navPackages'))}
         ${link('documents', '#/documents', t('navDocs'))}
         ${link('invoices', '#/invoices', t('navInvoices'))}
+        ${link('referral', '#/referral', t('navReferral'))}
         ${link('notices', '#/notices', t('navNotices'), (state.unread || 0) + (state.supportUnread || 0))}
         ${link('terms', '#/terms', t('navTerms'))}`}
       </nav>
