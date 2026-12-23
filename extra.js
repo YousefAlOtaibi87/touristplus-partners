@@ -132,6 +132,9 @@ export function install(ctx) {
       sb.from('packages').select('*').eq('agency_id', state.agency.id).order('created_at', { ascending: false }),
       promoSettings(), founderUntil(), Promise.resolve({ data: null }),
     ]);
+    // «كود المكتب» credit can pay a whole ad plan (no invoice). Missing/off → no buttons.
+    const { data: rf } = await sb.rpc('my_referral').then((r) => r, () => ({ data: null }));
+    const credit = rf?.enabled ? Number(rf.balance || 0) : 0;
     // Gold (agreement v13): free ads, at most free_ads_max offers live at the same time.
     const goldFree = lvl?.level === 'gold' && Number(lvl?.free_ads_max) > 0;
     const goldRoom = goldFree && Number(lvl?.free_ads_live || 0) < Number(lvl.free_ads_max);
@@ -153,7 +156,7 @@ export function install(ctx) {
       ${p.review_status === 'rejected' ? (p.review_note ? `<p class="notice bad" style="margin:0">${esc(p.review_note)}</p>` : '')
         : fUntil ? (isLive(p) && Date.parse(p.featured_until) >= Date.parse(fUntil) - 60000 ? ''
           : `<button class="btn accent" type="button" data-free="${p.id}" ${p.active ? '' : 'disabled'}>${esc(t('founderBtn', { d: fmtDate(fUntil) }))}</button>`)
-        : `<div class="row" style="gap:6px;flex-wrap:wrap">${goldFree && (goldRoom || isLive(p)) ? ps.plans.map((pl) => `<button class="btn accent small" type="button" data-goldfree="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t('goldFreeBtn', { plan: pl.label }))}</button>`).join('') : ''}${ps.plans.map((pl) => `<button class="btn small ${isLive(p) ? 'ghost' : 'accent'}" type="button" data-promo="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t(isLive(p) ? 'renewBtn' : 'publishBtn', { plan: pl.label, fee: pl.fee }))}</button>`).join('')}</div>`}
+        : `<div class="row" style="gap:6px;flex-wrap:wrap">${goldFree && (goldRoom || isLive(p)) ? ps.plans.map((pl) => `<button class="btn accent small" type="button" data-goldfree="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t('goldFreeBtn', { plan: pl.label }))}</button>`).join('') : ''}${ps.plans.filter((pl) => credit >= Number(pl.fee)).map((pl) => `<button class="btn accent small" type="button" data-rfpay="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t('rfPayBtn', { plan: pl.label, fee: pl.fee }))}</button>`).join('')}${ps.plans.map((pl) => `<button class="btn small ${isLive(p) ? 'ghost' : 'accent'}" type="button" data-promo="${p.id}" data-plan="${esc(pl.key)}" ${p.active ? '' : 'disabled'}>${esc(t(isLive(p) ? 'renewBtn' : 'publishBtn', { plan: pl.label, fee: pl.fee }))}</button>`).join('')}</div>`}
     </div>`).join('');
     shell('packages', `
       <div class="top"><div><h1>${esc(t('packagesTitle'))}</h1><p class="muted" style="margin:4px 0 0">${esc(t('packagesSub'))}</p></div>
@@ -165,6 +168,12 @@ export function install(ctx) {
       ${cards ? `<div class="list">${cards}</div>` : `<div class="card empty">${esc(t('noPackages'))}</div>`}`);
     document.querySelectorAll('[data-promo]').forEach((b) => (b.onclick = () => startPromo(b.dataset.promo, b, b.dataset.plan)));
     document.querySelectorAll('[data-free]').forEach((b) => (b.onclick = () => founderPublish(b.dataset.free, b)));
+    document.querySelectorAll('[data-rfpay]').forEach((b) => (b.onclick = async () => {
+      b.disabled = true;
+      const { data: until, error: re } = await sb.rpc('referral_pay_promo', { p_package: b.dataset.rfpay, p_plan: b.dataset.plan || 'week' });
+      if (re) { b.disabled = false; return toast(/not_enough_credit/.test(re.message) ? t('rfNoCredit') : t('errGeneric')); }
+      toast(t('founderDone', { d: fmtDate(until) })); viewPackages();
+    }));
     document.querySelectorAll('[data-goldfree]').forEach((b) => (b.onclick = async () => {
       b.disabled = true;
       const { data: until, error: ge } = await sb.rpc('gold_free_ad', { p_package: b.dataset.goldfree, p_plan: b.dataset.plan || 'week' });
