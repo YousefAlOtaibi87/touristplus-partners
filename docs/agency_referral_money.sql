@@ -1,4 +1,4 @@
--- «كود المكتب» — money wiring. DRAFT FOR REVIEW. NOT APPLIED. Needs Yousef's direct approval (moves money).
+-- «كود المكتب» — money wiring. Approved by Yousef 23/12 (migration agency_referral_money). Program stays OFF until enabled.
 -- Builds on docs/agency_referral_code.sql (applied 23/12). Idempotent.
 -- Everything happens inside the database, so the payments / esim-pay Edge Functions are NOT changed:
 --   A) agency credit offsets the fixed fee of that agency's own booking, at the moment the payment turns 'paid'
@@ -58,8 +58,7 @@ begin
 end $$;
 revoke all on function public.referral_apply_credit() from public, anon, authenticated;
 
-drop trigger if exists payments_referral_credit on public.payments;
-create trigger payments_referral_credit before update of status on public.payments
+create or replace trigger payments_referral_credit before update of status on public.payments
   for each row when (new.status = 'paid' and old.status is distinct from 'paid')
   execute function public.referral_apply_credit();
 
@@ -118,8 +117,7 @@ begin
 end $$;
 revoke all on function public.referral_esim_discount() from public, anon, authenticated;
 
-drop trigger if exists esim_orders_referral_discount on public.esim_orders;
-create trigger esim_orders_referral_discount before insert on public.esim_orders
+create or replace trigger esim_orders_referral_discount before insert on public.esim_orders
   for each row execute function public.referral_esim_discount();
 
 -- Agency page: show credit used too (monthly).
