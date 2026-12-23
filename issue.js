@@ -7,7 +7,7 @@ export function installIssue(ctx) {
   const { sb, state, t, esc, shell, toast, place, STR } = ctx;
   Object.assign(STR.ar, {
     erTitle: 'طلبات خدمات إضافية من المسافر', erNone: 'ما في طلبات خدمات إضافية.', erPrice: 'السعر الإجمالي (د.ك)', erNote: 'ملاحظة للمسافر (اختياري)',
-    erQuote: 'أرسل السعر', erDecline: 'اعتذار', erConfirm: 'تأكيد الخدمة', erDetails: 'تفاصيل الخدمة المؤكدة (الوقت، المكان، رقم التأكيد…)', erProof: 'مستند تأكيد الخدمة وسعرها', erProofHint: 'إلزامي مثل باقي الحجوزات (PDF أو صورة، 10MB كحد أقصى). يبقى محفوظ عندنا للمطابقة، والمسافر توصله فاتورة باسم التطبيق.', erProofNeed: 'أرفق مستند تأكيد الخدمة وسعرها، واكتب التفاصيل.', erProofOpen: 'مستند التأكيد', erRate: 'عمولة المنصة على هذي الخدمة', erNoPromo: 'الفترة التمهيدية ما تنطبق على الخدمات الإضافية.',
+    erQuote: 'أرسل السعر', erDecline: 'اعتذار', erConfirm: 'تأكيد الخدمة', erDetails: 'تفاصيل الخدمة المؤكدة (الوقت، المكان، رقم التأكيد…)', erProof: 'مستند تأكيد الخدمة وسعرها', erProofHint: 'إلزامي مثل باقي الحجوزات (PDF أو صورة، 10MB كحد أقصى). يبقى محفوظ عندنا للمطابقة، والمسافر توصله فاتورة باسم التطبيق.', erProofNeed: 'أرفق مستند تأكيد الخدمة وسعرها، واكتب التفاصيل.', erProofOpen: 'مستند التأكيد', erRate: 'المبلغ الثابت للمنصة على هذي الخدمة', erNoPromo: 'حسب شرائح الخدمات الإضافية في الملحق (1).',
     erHint: 'المسافر يقدر يطلب خدمات إضافية من مكتبكم لين تاريخ عودته. الطلب يوصل لكم بس، والتواصل يكون من خلال المنصة.',
     er_transfer: 'مواصلات', er_tour: 'جولة', er_night: 'ليلة إضافية', er_insurance: 'تأمين', er_visa: 'تأشيرة', er_other: 'خدمة أخرى',
     ers_requested: 'ينتظر سعركم', ers_quoted: 'أُرسل السعر', ers_accepted: 'وافق المسافر · بانتظار الدفع', ers_paid: 'مدفوع · أكّد الخدمة', ers_confirmed: 'مؤكدة',
@@ -29,7 +29,7 @@ export function installIssue(ctx) {
   });
   Object.assign(STR.en, {
     erTitle: 'Extra service requests from the traveler', erNone: 'No extra service requests.', erPrice: 'Total price (KWD)', erNote: 'Note to the traveler (optional)',
-    erQuote: 'Send price', erDecline: 'Decline', erConfirm: 'Confirm service', erDetails: 'Confirmed service details (time, place, confirmation number…)', erProof: 'Document confirming the service and its price', erProofHint: 'Required, like every booking (PDF or image, max 10MB). It stays on file with us for reconciliation; the traveler gets an invoice in the app\'s name.', erProofNeed: 'Attach the document confirming the service and its price, and write the details.', erProofOpen: 'Confirmation document', erRate: 'Platform commission on this service', erNoPromo: 'The introductory period does not apply to extra services.',
+    erQuote: 'Send price', erDecline: 'Decline', erConfirm: 'Confirm service', erDetails: 'Confirmed service details (time, place, confirmation number…)', erProof: 'Document confirming the service and its price', erProofHint: 'Required, like every booking (PDF or image, max 10MB). It stays on file with us for reconciliation; the traveler gets an invoice in the app\'s name.', erProofNeed: 'Attach the document confirming the service and its price, and write the details.', erProofOpen: 'Confirmation document', erRate: 'Platform fixed fee on this service', erNoPromo: 'Per the extra-services bands in Annex (1).',
     erHint: 'The traveler can request extra services from your agency until the return date. Requests reach you only; all contact goes through the platform.',
     er_transfer: 'Transfer', er_tour: 'Tour', er_night: 'Extra night', er_insurance: 'Insurance', er_visa: 'Visa', er_other: 'Other service',
     ers_requested: 'Awaiting your price', ers_quoted: 'Price sent', ers_accepted: 'Accepted · awaiting payment', ers_paid: 'Paid · confirm the service', ers_confirmed: 'Confirmed',
@@ -156,7 +156,7 @@ export function installIssue(ctx) {
           <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(t('er_' + x.kind))}</b><span class="badge">${esc(t('ers_' + x.status))}</span></div>
           <div style="white-space:pre-wrap">${esc(x.details)}</div>
           ${x.price ? `<div><b dir="ltr">${esc(Number(x.price).toFixed(3))} KWD</b>${x.agency_note ? ` · ${esc(x.agency_note)}` : ''}</div>` : ''}
-          ${x.commission_rate != null ? `<div class="muted" style="font-size:13px">${esc(t('erRate'))}: <b dir="ltr">${esc(Number(x.commission_rate))}%</b> · ${esc(t('erNoPromo'))}</div>` : ''}
+          ${x.commission_rate != null && x.price ? `<div class="muted" style="font-size:13px">${esc(t('erRate'))}: <b dir="ltr">${esc((Number(x.price) * Number(x.commission_rate) / 100).toFixed(3))} KWD</b> · ${esc(t('erNoPromo'))}</div>` : ''}
           ${x.confirm_details ? `<div class="notice good" style="margin:0;white-space:pre-wrap">${esc(x.confirm_details)}</div>` : ''}
           ${x.proof_path ? `<div><button type="button" class="btn ghost small" data-open="${esc(x.proof_path)}">📎 ${esc(t('erProofOpen'))}: ${esc(x.proof_name || '')}</button></div>` : ''}
           ${admin ? '' : ['requested', 'quoted'].includes(x.status) ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end">
