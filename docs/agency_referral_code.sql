@@ -1,5 +1,5 @@
--- «كود المكتب» (agency referral code) — DRAFT FOR REVIEW. NOT APPLIED to the database.
--- Approved spec: board row agency_code_build_1223 (23/12). Needs Yousef's direct approval before it is run.
+-- «كود المكتب» (agency referral code). APPLIED 2026-12-23 with Yousef's direct approval (migration agency_referral_code).
+-- Spec: board row agency_code_build_1223. Program is switched OFF (referral_settings.enabled=false).
 -- Idempotent: safe to run twice. Touches no existing table, no payment flow, no price.
 -- What is NOT here on purpose (each needs its own approval because it moves money):
 --   * using the credit against an agency's fixed fees (payments / payouts)
