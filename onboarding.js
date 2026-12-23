@@ -303,9 +303,9 @@ export function installOnboarding(ctx) {
         ${a.status === 'approved' && a.terms_version ? `<div class="row" style="gap:8px">${a.contract_path
           ? `<button class="btn ghost small" type="button" data-signed="${esc(a.contract_path)}">📄 ${esc(t('signedCopy'))}</button><button class="btn ghost small" type="button" data-resign="${a.id}">✉️ ${esc(t('resendNotice'))}</button>`
           : `<button class="btn accent small" type="button" data-signnow="${a.id}" data-rate="${esc(a.commission_rate ?? 10)}">✍️ ${esc(t('reviewSign'))}</button>`}</div>` : ''}
-        ${a.status === 'contract' ? `<p class="notice ${a.terms_accepted_at ? 'good' : 'info'}" style="margin:0">${esc(a.terms_accepted_at ? t('acceptedOn', { v: a.terms_version, d: fmtDate(a.terms_accepted_at), n: a.terms_signer || '—' }) : t('waitAgency'))} · ${esc(t('rateFixed', { r: a.commission_rate ?? 10 }))}</p>` : ''}
+        ${a.status === 'contract' ? `<p class="notice ${a.terms_accepted_at ? 'good' : 'info'}" style="margin:0">${esc(a.terms_accepted_at ? t('acceptedOn', { v: a.terms_version, d: fmtDate(a.terms_accepted_at), n: a.terms_signer || '—' }) : t('waitAgency'))}</p>` : ''}
         ${a.status === 'submitted' || a.status === 'contract' ? `<div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap" data-app="${a.id}" data-st="${a.status}" data-signed="${a.terms_accepted_at ? 1 : ''}" data-rate="${esc(a.commission_rate ?? 10)}">
-          ${a.status === 'submitted' ? `<label class="f" style="width:140px">${esc(t('rate'))}<input type="number" name="rate" min="0" max="100" step="0.1" value="10" dir="ltr"></label>
+          ${a.status === 'submitted' ? `
           <button class="btn accent" type="button" data-pre>${esc(t('preapprove'))}</button>` : ''}
           ${a.status === 'contract' && a.terms_accepted_at ? `<button class="btn accent" type="button" data-approve>✍️ ${esc(t('reviewSign'))}</button>` : ''}
           <label class="f grow">${esc(t('rejectReason'))}<input name="reason"></label>
@@ -326,7 +326,7 @@ export function installOnboarding(ctx) {
       const id = box.dataset.app;
       box.querySelector('[data-pre]')?.addEventListener('click', async (e) => {
         e.target.disabled = true;
-        const rate = Number(box.querySelector('[name=rate]').value || 10);
+        const rate = Number(box.dataset.rate || 10);
         await preapprove(id, rate);
         viewApplications(id);
       });
@@ -446,12 +446,12 @@ export function installOnboarding(ctx) {
           ${statusBox}
           <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>${esc(t('contractStatus'))}</h2>
             ${step(a.status !== 'draft', t('stSubmitted'), a.submitted_at ? fmtDate(a.submitted_at) : '')}
-            ${step(!!a.preapproved_at || a.status === 'approved', t('stPreapproved'), a.preapproved_at ? `${fmtDate(a.preapproved_at)} · ${t('rateFixed', { r: a.commission_rate ?? 10 })}` : '')}
+            ${step(!!a.preapproved_at || a.status === 'approved', t('stPreapproved'), a.preapproved_at ? fmtDate(a.preapproved_at) : '')}
             ${step(agencySigned, t('stAgencySigned'), agencySigned ? `${a.terms_signer || ''} · ${fmtDate(a.terms_accepted_at)}` : '')}
             ${step(platformSigned, t('stPlatformSigned'), platformSigned ? `${a.platform_signer || ''} · ${fmtDate(a.platform_signed_at)}` : '')}
             ${step(!!a.contract_sent_at, t('stSent'), a.contract_sent_at ? fmtDate(a.contract_sent_at) : '')}
             <div class="row" style="gap:8px;flex-wrap:wrap">
-              ${a.status === 'submitted' ? `<label class="f" style="width:140px">${esc(t('rate'))}<input type="number" id="c-rate" min="0" max="100" step="0.1" value="${esc(a.commission_rate ?? 10)}" dir="ltr"></label>
+              ${a.status === 'submitted' ? `
                 <button class="btn accent" type="button" id="c-pre">${esc(t('preapprove'))}</button>` : ''}
               ${agencySigned && !platformSigned && (a.status === 'contract' || a.status === 'approved') ? `<button class="btn accent" type="button" id="c-sign">✍️ ${esc(t('reviewSign'))}</button>` : ''}
               ${platformSigned ? `<button class="btn" type="button" id="c-pdf">📄 ${esc(t('signedCopy'))}</button><button class="btn ghost" type="button" id="c-resend">✉️ ${esc(t('resendNotice'))}</button>` : ''}
