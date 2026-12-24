@@ -15,7 +15,7 @@ export function installEsim(ctx) {
     esSingle: 'شريحة وحدة تغطي كل الدول', esCombo: 'شريحة لكل دولة ({n} رموز QR)', esNone: 'ما في باقة تغطي هذا الاختيار.', esUncovered: 'دول ما لها باقات: {c}',
     esTestBuy: 'طلب تجريبي', esTestDone: 'تم إنشاء طلب تجريبي.', esRealConfirm: 'المورّد الحالي حقيقي وبيخصم من رصيدك. متأكد؟',
     esOrderCols: ['التاريخ', 'المورد', 'الدول', 'الأيام', 'السعر', 'التكلفة', 'الصافي', 'الحالة', ''], os_pending_payment: 'بانتظار الدفع', os_paid: 'مدفوع', os_provisioning: 'جاري التفعيل', os_ready: 'جاهزة', os_failed: 'فشل', os_refunded: 'مسترجع', os_cancelled: 'ملغي',
-    esShowQr: 'رمز QR', esRetry: 'إعادة المحاولة', esTest: 'تجريبي', esQrTitle: 'رمز تثبيت الشريحة', esManual: 'التثبيت اليدوي', esSmdp: 'عنوان SM-DP+', esCode: 'رمز التفعيل',
+    esShowQr: 'رمز QR', esRetry: 'إعادة المحاولة', esRefund: 'إلغاء واسترجاع', esRefundAsk: 'يتأكد النظام إن الشريحة ما انثبتت، يلغيها عند المورد، ويرجع المبلغ كامل للمسافر. تكمل؟', esRefundOk: 'انلغت الشريحة ورجع المبلغ للمسافر', esRefundManual: 'انلغت الشريحة بس الاسترجاع ما تم — سوّه يدوي من MyFatoorah', esRefundNo: 'ما ينفع الاسترجاع: الشريحة انثبتت أو استُخدمت', esRefund180: 'ما ينفع الاسترجاع: مرت 180 يوم من الشراء', esTest: 'تجريبي', esQrTitle: 'رمز تثبيت الشريحة', esManual: 'التثبيت اليدوي', esSmdp: 'عنوان SM-DP+', esCode: 'رمز التفعيل',
     esNoOrders: 'ما في طلبات بعد.', esNoPkgs: 'ما في باقات بعد — اضغط «تحديث الباقات من المورّد».', esNeedKey: 'لتفعيل eSIM Access أضف المفاتيح ESIM_ACCESS_CODE و ESIM_SECRET_KEY في أسرار Supabase (Edge Functions → Secrets).',
     esAppNote: 'في التطبيق (عند التفعيل): المسافر يشتري ويدفع، يوصله إشعار، يمسح QR، ويقدر يرجع للرمز أي وقت من «شرائحي» لو مسحه أو طلع من الشاشة.',
     esSuppliers: 'الموردين', esSupNote: 'التطبيق يعرض للمسافر أرخص الباقات من كل الموردين المفعّلين، والطلب يروح تلقائياً لمورد الباقة. المسافر ما يشوف اسم المورد.',
@@ -38,7 +38,7 @@ export function installEsim(ctx) {
     esSingle: 'One eSIM covering all countries', esCombo: 'One eSIM per country ({n} QR codes)', esNone: 'No package covers this selection.', esUncovered: 'Countries without packages: {c}',
     esTestBuy: 'Test order', esTestDone: 'Test order created.', esRealConfirm: 'The current supplier is real and will charge your balance. Sure?',
     esOrderCols: ['Date', 'Supplier', 'Countries', 'Days', 'Price', 'Cost', 'Net', 'Status', ''], os_pending_payment: 'Awaiting payment', os_paid: 'Paid', os_provisioning: 'Activating', os_ready: 'Ready', os_failed: 'Failed', os_refunded: 'Refunded', os_cancelled: 'Cancelled',
-    esShowQr: 'QR code', esRetry: 'Retry', esTest: 'Test', esQrTitle: 'eSIM install code', esManual: 'Manual install', esSmdp: 'SM-DP+ address', esCode: 'Activation code',
+    esShowQr: 'QR code', esRetry: 'Retry', esRefund: 'Cancel & refund', esRefundAsk: 'The system checks the eSIM was not installed, cancels it at the supplier and refunds the traveller in full. Continue?', esRefundOk: 'eSIM cancelled and refunded', esRefundManual: 'eSIM cancelled but the refund failed — do it manually in MyFatoorah', esRefundNo: 'No refund: the eSIM was installed or used', esRefund180: 'No refund: more than 180 days since purchase', esTest: 'Test', esQrTitle: 'eSIM install code', esManual: 'Manual install', esSmdp: 'SM-DP+ address', esCode: 'Activation code',
     esNoOrders: 'No orders yet.', esNoPkgs: 'No packages yet — press “Sync packages from supplier”.', esNeedKey: 'To use eSIM Access add ESIM_ACCESS_CODE and ESIM_SECRET_KEY to the Supabase secrets (Edge Functions → Secrets).',
     esAppNote: 'In the app (once enabled): the traveler buys and pays, gets a notification, scans the QR, and can always reopen the code under “My eSIMs” if it was lost or the screen closed.',
     esSuppliers: 'Suppliers', esSupNote: 'The app offers travelers the cheapest packages across all active suppliers, and each order goes to the supplier of its package. Travelers never see the supplier.',
@@ -87,7 +87,8 @@ export function installEsim(ctx) {
       <td>${r.cost_kwd != null ? esc(kwd(r.cost_kwd)) : '—'}</td><td>${r.cost_kwd != null ? `<b>${esc(kwd(Number(r.price_kwd) - Number(r.cost_kwd) - Number(r.pay_fee_kwd || 0)))}</b>` : '—'}</td>
       <td><span class="badge ${r.status === 'ready' ? 'good' : r.status === 'failed' ? 'bad' : 'accent'}" title="${esc(r.error || '')}">${esc(t('os_' + r.status))}</span></td>
       <td>${r.status === 'ready' ? `<button class="btn ghost small" type="button" data-qr="${r.id}">${esc(t('esShowQr'))}</button>` : ''}
-          ${['paid', 'provisioning', 'failed'].includes(r.status) ? `<button class="btn ghost small" type="button" data-prov="${r.id}">${esc(t('esRetry'))}</button>` : ''}</td></tr>`;
+          ${['paid', 'provisioning', 'failed'].includes(r.status) ? `<button class="btn ghost small" type="button" data-prov="${r.id}">${esc(t('esRetry'))}</button>` : ''}
+          ${['paid', 'provisioning', 'failed', 'ready'].includes(r.status) && (!r.paid_at || Date.now() - Date.parse(r.paid_at) <= 180 * 86400000) ? `<button class="btn ghost small" type="button" data-esrefund="${r.id}">${esc(t('esRefund'))}</button>` : ''}</td></tr>`;
 
     shell('esim', `<div class="top"><div><h1>${esc(t('esTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:760px">${esc(t('esSub'))}</p></div>
         <span class="badge ${s.enabled_in_app ? 'good' : 'accent'}" style="font-size:14px">${esc(t(s.enabled_in_app ? 'esLive' : 'esHidden'))}</span></div>
@@ -218,6 +219,14 @@ export function installEsim(ctx) {
         catch (ex) { toast(ex.message); b.disabled = false; }
       }));
     };
+    // eSIM is the refundable add-on (terms): the server checks 180 days and that no profile was installed.
+    document.querySelectorAll('[data-esrefund]').forEach((b) => (b.onclick = async () => {
+      if (!confirm(t('esRefundAsk'))) return;
+      b.disabled = true;
+      try { const r = await call({ action: 'refund', order_id: b.dataset.esrefund }); toast(t(r.refunded || r.cancelled ? 'esRefundOk' : 'esRefundManual')); }
+      catch (ex) { toast(/refund_failed/.test(ex.message) ? t('esRefundManual') : /installed_no_refund/.test(ex.message) ? t('esRefundNo') : /over_180_days/.test(ex.message) ? t('esRefund180') : ex.message); }
+      viewEsim();
+    }));
     document.querySelectorAll('[data-prov]').forEach((b) => (b.onclick = async () => { b.disabled = true; try { await call({ action: 'provision', order_id: b.dataset.prov }); } catch (ex) { toast(ex.message); } viewEsim(); }));
     const qov = document.getElementById('qr-ov');
     qov.onclick = (e) => { if (e.target === qov) qov.style.display = 'none'; };

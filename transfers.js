@@ -63,7 +63,7 @@ export function installTransfers(ctx) {
           ${o.supplier_ref ? `<div class="muted" style="font-size:12px">${esc(t('trRefNo'))}: <span dir="ltr">${esc(o.supplier_ref)}</span></div>` : ''}
           ${o.supplier_paid_at ? `<div class="muted" style="font-size:12px">${esc(t('trPaidOn'))}: ${esc(fmtDate(o.supplier_paid_at))}</div>` : ''}
           ${o.decline_reason ? `<div class="muted" style="font-size:12px;max-width:200px">${esc(o.decline_reason)}</div>` : ''}</td>
-        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}${o.status === 'confirmed' ? btn('refund', o, 'trRefund') : ''}</div></td></tr>`;
+        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}</div></td></tr>`;
     };
     shell('transfers', `${head}${orders.length
       ? `<div class="tbl-wrap"><table><thead><tr>${t('trCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${orders.map(row).join('')}</tbody></table></div>`
