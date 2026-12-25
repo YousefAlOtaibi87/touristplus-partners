@@ -25,6 +25,7 @@ export function installIssue(ctx) {
     isSave: 'حفظ', isSaved: 'تم الحفظ', isIssue: '✓ تأكيد الحجز وإرسال القسيمة للمسافر', isIssued: 'تم تأكيد الحجز وإرسال القسيمة للمسافر.',
     fEdit: 'تعديل الطيران', fEditSave: 'حفظ تعديل الطيران', fEditHint: 'إذا تغيّرت رحلة الطيران بعد التأكيد، عدّلها هنا. يوصل المسافر تنبيه في التطبيق وإيميل بالتفاصيل الجديدة.', fEditDone: 'تم حفظ التعديل، وتم إبلاغ المسافر بالتطبيق والإيميل.', fEditBad: 'أكمل بيانات الطيران (رقم الحجز ورحلة الذهاب) قبل الحفظ.', isMissing: 'باقي قبل التأكيد:', isReady: 'كل شي مكتمل، تقدر تأكد الحجز.', isDone: 'الحجز مؤكد', isRef: 'رقم الحجز',
     isNote: 'لا تكتب اسم مكتبك أو أرقامه في الحقول. الملفات المرفقة تراجعها إدارة المنصة ولا تظهر للمسافر.',
+    tyTitle: 'رسالة شكر للمسافر بعد عودته', tyNote: 'رسالة الشكر', tyHint: 'تطلع للمسافر أول ما يرجع الكويت، مع اسم مكتبكم التجاري، ومعاها طلب تقييم الخدمة. لا تكتب أرقام أو إيميلات أو روابط. مطلوبة قبل تأكيد الحجز.', tyPh: 'مثال: حمدالله على السلامة، نتمنى رحلتكم كانت ممتعة ونتشرف بخدمتكم دائماً', tyArrive: 'وقت وصول رحلة العودة للكويت (بتوقيت الكويت)', tyBad: 'رسالة الشكر لازم تكون بين 5 و300 حرف وبدون أرقام أو إيميلات أو روابط.', tyArriveBad: 'وقت الوصول غير صحيح.', m_thanks: 'رسالة الشكر للمسافر',
     m_hotel: 'تفاصيل الفندق', m_file_hotel: 'ملف تأكيد الفندق', m_file_ticket: 'ملف التذاكر', m_flight_tickets: 'اسم ورقم التذكرة لكل مسافر',
   });
   Object.assign(STR.en, {
@@ -47,13 +48,14 @@ export function installIssue(ctx) {
     isSave: 'Save', isSaved: 'Saved', isIssue: '✓ Confirm booking and send the voucher', isIssued: 'Booking confirmed and voucher sent to the traveler.',
     fEdit: 'Edit flight', fEditSave: 'Save flight change', fEditHint: 'If the flight changes after confirmation, update it here. The traveler gets an app notification and an e-mail with the new details.', fEditDone: 'Change saved; the traveler was notified in the app and by e-mail.', fEditBad: 'Complete the flight details (booking ref and outbound flight) before saving.', isMissing: 'Still missing:', isReady: 'Everything is complete. You can confirm the booking.', isDone: 'Booking confirmed', isRef: 'Booking ref',
     isNote: 'Do not write your agency name or numbers in the fields. Attached files are reviewed by the platform and never shown to the traveler.',
+    tyTitle: 'Thank-you message after the trip', tyNote: 'Thank-you message', tyHint: 'Shown to the traveler as soon as they land back in Kuwait, with your agency trade name, together with a rating request. No numbers, e-mails or links. Required before confirming.', tyPh: 'e.g. Welcome back! We hope you enjoyed your trip and look forward to serving you again.', tyArrive: 'Return flight arrival in Kuwait (Kuwait time)', tyBad: 'The thank-you message must be 5–300 characters with no numbers, e-mails or links.', tyArriveBad: 'The arrival time is not valid.', m_thanks: 'Thank-you message to the traveler',
     m_hotel: 'Hotel details', m_file_hotel: 'Hotel confirmation file', m_file_ticket: 'Ticket file', m_flight_tickets: 'Name and ticket number for each passenger',
   });
   const BOARDS = ['ro', 'bb', 'hb', 'fb', 'ai'];
   const EXTRA = ['transfers', 'tours', 'visa', 'insurance'];
   const MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
   const H_KEYS = { name: 'hName', confirmation: 'hConf', room: 'hRoom', check_in: 'hIn', check_out: 'hOut', board: 'hBoard', cancel: 'hCancel' };
-  const F_KEYS = { pnr: 'fPnr', out: 'fOut', ret: 'fRet', baggage: 'fBag' };
+  const F_KEYS = { pnr: 'fPnr', out: 'fOut', ret: 'fRet', baggage: 'fBag', arrival: 'tyArrive' };
   const missLabel = (m) => {
     let x = m.match(/^hotel(\d+)\.(\w+)$/);
     if (x) return `${t('isHotel')} ${x[1]}: ${t(H_KEYS[x[2]] || x[2])}`;
@@ -63,7 +65,7 @@ export function installIssue(ctx) {
     if (x) return t('x_' + x[1]);
     x = m.match(/^file\.(\w+)$/);
     if (x) return t('k_' + x[1]);
-    return m === 'hotel' ? t('m_hotel') : m;
+    return m === 'hotel' ? t('m_hotel') : m === 'thanks' ? t('m_thanks') : m;
   };
   const input = (name, label, value, opts = {}) => `<label class="f">${esc(label)}${opts.req === false ? '' : ' *'}<input name="${esc(name)}" ${opts.type ? `type="${opts.type}"` : ''} ${opts.ltr ? 'dir="ltr"' : ''} maxlength="${opts.max || 160}" value="${esc(value || '')}" ${opts.ro ? 'disabled' : ''}></label>`;
   // Flight leg: number typed, date and time picked. Stored as "NO · YYYY-MM-DD · HH:MM" so the app and voucher keep working.
@@ -134,6 +136,13 @@ export function installIssue(ctx) {
       ${issued && !admin ? `<p class="muted" style="margin:0;font-size:13px">${esc(t('fEditHint'))}</p>` : ''}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${input('pnr', t('fPnr'), fl.pnr, { ltr: true, max: 20, ro })}${leg('out', t('fOut'), fl.out, r.depart, ro, r.cabin || '')}${r.ret ? leg('ret', t('fRet'), fl.ret, r.ret, ro, r.cabin || '') : ''}${bagFields(fl.baggage, ro)}</div>
       <div style="display:grid;gap:6px">${tickets.map((tk, i) => `<div data-ticket="${i}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${input('name', `${t('fPax')} ${i + 1}`, tk.name, { ltr: true, ro })}${input('number', `${t('fTicket')} ${i + 1}`, tk.number, { ltr: true, max: 30, ro })}</div>`).join('')}</div></section>` : '';
+    // Thank-you message (required before confirming) + return arrival time in Kuwait when there is a return flight.
+    const needArr = sv.includes('flights') && !!r.ret;
+    const arrVal = b?.ret_arrival_at ? new Date(new Date(b.ret_arrival_at).getTime() + 3 * 3600_000).toISOString().slice(0, 16) : '';
+    const thanksBlock = `<section class="card" style="display:grid;gap:10px" id="is-thanks"><h2 style="margin:0">${esc(t('tyTitle'))}</h2>
+      <p class="muted" style="margin:0;font-size:13px">${esc(t('tyHint'))}</p>
+      <label class="f">${esc(t('tyNote'))} *<textarea name="thanks_note" maxlength="300" rows="2" placeholder="${esc(t('tyPh'))}" ${ro ? 'disabled' : ''}>${esc(b?.thanks_note || '')}</textarea></label>
+      ${needArr ? `<label class="f">${esc(t('tyArrive'))} *<input name="ret_arrival" type="datetime-local" dir="ltr" value="${esc(arrVal)}" ${ro ? 'disabled' : ''}></label>` : ''}</section>`;
     const extras = EXTRA.filter((k) => sv.includes(k));
     const extraBlock = extras.length ? `<section class="card" style="display:grid;gap:10px" id="is-extras"><h2 style="margin:0">${esc(t('isExtras'))}</h2>
       ${extras.map((k) => `<label class="f">${esc(t('x_' + k))} *<textarea name="${k}" maxlength="500" rows="2" ${ro ? 'disabled' : ''}>${esc(ex[k] || '')}</textarea></label>`).join('')}</section>` : '';
@@ -145,7 +154,7 @@ export function installIssue(ctx) {
       <p class="muted" style="margin:4px 0 0">${esc(place(r.destination || ''))} · <span dir="ltr">${esc(r.depart || '')} → ${esc(r.ret || '')}</span> · ${pax}</p></div>
       ${issued ? `<span class="badge good">${esc(t('isDone'))} · ${esc(t('isRef'))} <span dir="ltr">${esc(b.ref)}</span></span>` : ''}</div>
       ${ro ? '' : `<p class="notice">${esc(t('isSub'))}</p>`}
-      <form id="is-form" style="display:grid;gap:14px">${hotelBlock}${flightBlock}${extraBlock}</form>
+      <form id="is-form" style="display:grid;gap:14px">${hotelBlock}${flightBlock}${extraBlock}${thanksBlock}</form>
       <section class="card" style="display:grid;gap:10px;margin-top:14px"><h2 style="margin:0">${esc(t('isFiles'))}</h2>
         ${fileList ? `<ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px">${fileList}</ul>` : ''}
         ${ro ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f">${esc(t('isAttach'))}<select id="is-kind">${kinds.map((k) => `<option value="${k}">${esc(t('k_' + k))}</option>`).join('')}</select></label>
@@ -247,6 +256,11 @@ export function installIssue(ctx) {
     const save = async () => {
       const { error: er } = await sb.rpc('agency_save_booking', collect());
       if (er) { toast(t('errGeneric')); return false; }
+      // Thank-you message and return arrival (Kuwait time, UTC+3) are kept on the booking for the "welcome back" message.
+      const note = String(document.querySelector('[name="thanks_note"]')?.value || '').trim();
+      const arr = String(document.querySelector('[name="ret_arrival"]')?.value || '').trim();
+      const { error: e2 } = await sb.rpc('agency_set_trip_thanks', { p_offer: offerId, p_note: note, p_arrival: arr ? `${arr}:00+03:00` : null });
+      if (e2) { toast(/contact_in_note|bad_note/.test(e2.message) ? t('tyBad') : /bad_arrival/.test(e2.message) ? t('tyArriveBad') : t('errGeneric')); return false; }
       return true;
     };
     const fedit = document.getElementById('is-fedit');
