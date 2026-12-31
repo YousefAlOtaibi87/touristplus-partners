@@ -18,6 +18,8 @@ export function installAddons(ctx) {
     adBadEmail: 'في إيميل مو صحيح.',
   });
   Object.assign(STR.en, {
+    scTitle: 'App sections', scSub: 'A closed section shows “Coming soon” to travelers. It changes in the app straight away, no update needed. You (admin) and the test e-mails always see both.',
+    scRequests: '“New request” open to travelers', scPackages: '“Offers” open to travelers', scSaved: 'Saved',
     navAddons: 'Add-on services', adTitle: 'Add-on services',
     adSub: 'Each service lists the companies we work with, one box per company: application status, commission, currency, payout time and our account with them. A service shows as “coming soon” to travelers until at least one of its companies is switched on.',
     adName: 'Company', adOffers: 'What they offer', adCommission: 'Commission', adCurrency: 'Currency', adPayout: 'Payout time',
@@ -30,6 +32,8 @@ export function installAddons(ctx) {
     adMails: 'Booking e-mails', adMailsHint: 'Several addresses separated by commas. After the traveler pays they get the booking e-mail (copy to info@) if the company is live.',
     adCover: 'Cities and countries covered', adCoverHint: 'In English, separated by commas, e.g. ZRH, Zurich, Lucerne, Switzerland (the airport code is enough). The system picks the company by the transfer city.',
     adBadEmail: 'One of the e-mails is not valid.',
+    scTitle: 'أقسام التطبيق', scSub: 'القسم المقفول يطلع للمسافر «قريباً». يتغيّر بالتطبيق على طول بدون تحديث. أنت (المدير) وإيميلات التجربة تشوفون القسمين دايماً.',
+    scRequests: '«طلب جديد» مفتوح للمسافرين', scPackages: '«العروض» مفتوح للمسافرين', scSaved: 'تم الحفظ',
   });
   const ST = ['pending', 'applied', 'approved', 'rejected', 'cancelled'];
   const TONE = { approved: 'good', rejected: 'bad', cancelled: 'bad', applied: 'accent', pending: '' };
@@ -58,12 +62,17 @@ export function installAddons(ctx) {
   </form>`;
 
   async function viewAddons() {
-    const [svc, prov, ml] = await Promise.all([sb.rpc('admin_addons'), sb.rpc('admin_addon_providers'), sb.rpc('admin_transfer_provider_mails')]);
+    const [svc, prov, ml, sec] = await Promise.all([sb.rpc('admin_addons'), sb.rpc('admin_addon_providers'), sb.rpc('admin_transfer_provider_mails'),
+      sb.from('platform_settings').select('requests_enabled, packages_enabled').eq('id', 1).maybeSingle()]);
     MAILS = Object.fromEntries((ml.data || []).map((m) => [m.id, m]));
     const list = svc.data || [], all = prov.data || [];
     const closed = (p) => p.status === 'rejected' || p.status === 'cancelled';
     shell('addons', `<div class="top"><div><h1>${esc(t('adTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:75ch">${esc(t('adSub'))}</p></div></div>
       ${svc.error || prov.error ? `<p class="notice bad">${esc(t('errGeneric'))}</p>` : ''}
+      ${sec.error || !sec.data ? '' : `<section class="card" id="scCard" style="margin:0 0 16px"><h2 style="margin:0 0 4px;font-size:18px">${esc(t('scTitle'))}</h2>
+        <p class="muted" style="margin:0 0 10px;font-size:13px">${esc(t('scSub'))}</p>
+        <label class="ad-switch"><input type="checkbox" data-sec="requests" ${sec.data.requests_enabled ? 'checked' : ''}> ${esc(t('scRequests'))}</label>
+        <label class="ad-switch"><input type="checkbox" data-sec="packages" ${sec.data.packages_enabled ? 'checked' : ''}> ${esc(t('scPackages'))}</label></section>`}
       <label class="ad-switch" style="margin:0 0 12px"><input type="checkbox" id="adClosed" ${showClosed ? 'checked' : ''}> ${esc(t('adShowClosed'))}</label>
       <div class="ad-list">${list.map((s) => {
         const ps = all.filter((p) => p.service === s.key && (showClosed || !closed(p)));
@@ -84,6 +93,16 @@ export function installAddons(ctx) {
       box.lastElementChild.querySelector('[name=name]').focus();
     }));
     document.querySelectorAll('.ad-prov').forEach(bind);
+    // App sections ("New request" / "Offers"): saved at once, the app re-reads them when the tab opens.
+    document.querySelectorAll('#scCard [data-sec]').forEach((cb) => (cb.onchange = async () => {
+      const box = document.querySelectorAll('#scCard [data-sec]');
+      box.forEach((b) => (b.disabled = true));
+      const on = (k) => document.querySelector(`#scCard [data-sec="${k}"]`).checked;
+      const { error } = await sb.rpc('admin_set_app_sections', { p_requests: on('requests'), p_packages: on('packages') });
+      box.forEach((b) => (b.disabled = false));
+      if (error) { cb.checked = !cb.checked; return toast(t('errGeneric')); }
+      toast(t('scSaved'));
+    }));
   }
 
   function bind(f) {
