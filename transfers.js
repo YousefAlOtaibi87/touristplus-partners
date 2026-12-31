@@ -16,7 +16,7 @@ export function installTransfers(ctx) {
     trNeedRef: 'رقم التأكيد مطلوب.', trNeedReason: 'سبب الاعتذار مطلوب.', trDone: 'تم', trRefunded: 'تم الاعتذار ورجع المبلغ كامل',
     trRefundFail: 'انسجل الاعتذار بس المبلغ ما رجع. رجّعه يدوي من MyFatoorah.', trBad: 'حالة الطلب تغيّرت. حدّث الصفحة.', trFail: 'ما تم الطلب، جرّب مرة ثانية.',
     trPax: '{p} ركاب · {b} شنط', trFrom: 'من المطار إلى', trTo: 'إلى المطار من',
-    ts_cancelled: 'ملغي — المبلغ ما رجع', trRefund: 'إلغاء واسترجاع', trBack: 'العودة', trDropoff: 'الوصول', tr_arrival: 'من المطار', tr_departure: 'إلى المطار', tr_roundtrip: 'ذهاب وعودة',
+    ts_cancelled: 'ملغي — المبلغ ما رجع', ts_cancelled_back: 'ألغاه المسافر — رجع المبلغ', ts_cancelled_unpaid: 'ألغاه المسافر قبل الدفع', trUntil: 'إلغاء مجاني لين', trRefund: 'إلغاء واسترجاع', trBack: 'العودة', trDropoff: 'الوصول', tr_arrival: 'من المطار', tr_departure: 'إلى المطار', tr_roundtrip: 'ذهاب وعودة',
     trAskRefund: 'سبب الإلغاء. انتبه: الحجز مؤكد، وبيرجع المبلغ كامل للمسافر على طول: {n}. بلّغ الشركة بالإلغاء بنفسك.', trRefundedOk: 'تم الإلغاء ورجع المبلغ كامل',
   });
   Object.assign(STR.en, {
@@ -33,7 +33,7 @@ export function installTransfers(ctx) {
     trNeedRef: 'The confirmation number is required.', trNeedReason: 'A reason is required.', trDone: 'Done', trRefunded: 'Declined and refunded in full',
     trRefundFail: 'Declined, but the refund failed. Refund it manually in MyFatoorah.', trBad: 'The order status has changed. Refresh the page.', trFail: 'The request failed. Try again.',
     trPax: '{p} pax · {b} bags', trFrom: 'From the airport to', trTo: 'To the airport from',
-    ts_cancelled: 'Cancelled — not refunded', trRefund: 'Cancel and refund', trBack: 'Return', trDropoff: 'Drop-off', tr_arrival: 'From the airport', tr_departure: 'To the airport', tr_roundtrip: 'Round trip',
+    ts_cancelled: 'Cancelled — not refunded', ts_cancelled_back: 'Cancelled by the traveler — refunded', ts_cancelled_unpaid: 'Cancelled before payment', trUntil: 'Free cancellation until', trRefund: 'Cancel and refund', trBack: 'Return', trDropoff: 'Drop-off', tr_arrival: 'From the airport', tr_departure: 'To the airport', tr_roundtrip: 'Round trip',
     trAskRefund: 'Reason for cancelling. Note: this booking is confirmed and the traveler is refunded in full right away: {n}. Tell the company about the cancellation yourself.', trRefundedOk: 'Cancelled and refunded in full',
   });
 
@@ -59,7 +59,8 @@ export function installTransfers(ctx) {
         <td style="white-space:nowrap"><b>${esc(kwd(o.price_kwd))}</b></td>
         <td style="white-space:nowrap"><span dir="ltr">${esc(o.currency || 'CHF')} ${Number(o.net_amount ?? o.net_chf).toFixed(2)}</span><div class="muted" style="font-size:12px">${esc(kwd(o.cost_kwd))}</div></td>
         <td style="white-space:nowrap">${paid ? esc(kwd(Number(o.price_kwd) - Number(o.cost_kwd) - Number(o.pay_fee_kwd || 0))) : '—'}</td>
-        <td><span class="badge ${TONE[o.status] || ''}">${esc(t('ts_' + o.status))}</span>
+        <td><span class="badge ${o.status === 'cancelled' && (o.refund_kwd || !o.paid_at) ? '' : TONE[o.status] || ''}">${esc(t('ts_' + o.status + (o.status !== 'cancelled' ? '' : o.refund_kwd ? '_back' : o.paid_at ? '' : '_unpaid')))}</span>
+          ${o.cancel_deadline && ['awaiting_supplier', 'confirmed'].includes(o.status) ? `<div class="muted" style="font-size:12px">${esc(t('trUntil'))}: ${esc(fmtDate(o.cancel_deadline))}</div>` : ''}
           ${o.supplier_ref ? `<div class="muted" style="font-size:12px">${esc(t('trRefNo'))}: <span dir="ltr">${esc(o.supplier_ref)}</span></div>` : ''}
           ${o.supplier_paid_at ? `<div class="muted" style="font-size:12px">${esc(t('trPaidOn'))}: ${esc(fmtDate(o.supplier_paid_at))}</div>` : ''}
           ${o.decline_reason ? `<div class="muted" style="font-size:12px;max-width:200px">${esc(o.decline_reason)}</div>` : ''}</td>
