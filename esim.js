@@ -66,7 +66,7 @@ export function installEsim(ctx) {
       sb.from('esim_settings').select('*').eq('id', 1).maybeSingle(),
       sb.rpc('admin_esim_overview'),
       sb.from('esim_packages').select('*').order('price_kwd').limit(2000),
-      sb.from('esim_orders').select('*').order('created_at', { ascending: false }).limit(100),
+      sb.rpc('admin_esim_orders').select('*').order('created_at', { ascending: false }).limit(100),
       sb.from('esim_providers').select('*').order('key'),
     ]);
     const pvName = (k) => (provs || []).find((p) => p.key === k)?.name || k;
@@ -185,7 +185,7 @@ export function installEsim(ctx) {
     document.getElementById('pr-go').onclick = loadProfit;
     document.getElementById('pr-xls').onclick = async () => {
       const from = document.getElementById('pr-from').value, to = document.getElementById('pr-to').value;
-      const { data: ords, error } = await sb.from('esim_orders').select('created_at, provider, provider_order_no, countries, days, price_kwd, cost_usd, cost_kwd, pay_method, pay_fee_kwd, status, is_test')
+      const { data: ords, error } = await sb.rpc('admin_esim_orders').select('created_at, provider, provider_order_no, countries, days, price_kwd, cost_usd, cost_kwd, pay_method, pay_fee_kwd, status, is_test')
         .gte('created_at', from).lt('created_at', new Date(Date.parse(to) + 864e5).toISOString()).eq('is_test', false).order('created_at');
       if (error) return toast(t('errGeneric'));
       const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
