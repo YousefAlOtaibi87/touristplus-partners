@@ -8,7 +8,7 @@ export function installAddons(ctx) {
     adSub: 'كل خدمة فيها الشركات اللي نتعامل معها، ولكل شركة خانة لحالها: حالة الطلب والعمولة والعملة ومدة الصرف وحسابنا عندها. الخدمة تطلع للمسافر «قريباً» إلى أن تفعّل شركة وحدة فيها على الأقل.',
     adName: 'اسم الشركة', adOffers: 'وش تقدّم', adCommission: 'العمولة', adCurrency: 'العملة', adPayout: 'مدة صرف الأرباح',
     adAccount: 'حسابنا عندهم', adLink: 'رابط العمولة (https)', adLinkHint: 'اكتب {sub} مكان رمز التتبع، وينحط بداله رمز خاص لكل مسافر عشان تعرف مين حجز. وتقدر تكتب {adref} عشان ينحط اسم المكان بالتطبيق (مثل app-matches).',
-    adStatus: 'حالة الطلب', st_pending: 'ما قدّمنا', st_applied: 'قدّمنا ننتظر الرد', st_approved: 'تمت الموافقة', st_rejected: 'مرفوض', st_cancelled: 'ملغاة',
+    adBedbanksMoved: 'بنوك الغرف انتقلت لصفحتها:', adStatus: 'حالة الطلب', st_pending: 'ما قدّمنا', st_applied: 'قدّمنا ننتظر الرد', st_approved: 'تمت الموافقة', st_rejected: 'مرفوض', st_cancelled: 'ملغاة',
     adNote: 'ملاحظاتك (لك بس)', adActive: 'مفعّلة في التطبيق', adSave: 'حفظ', adSaved: 'تم الحفظ',
     adLinkRequired: 'ما تقدر تفعّل الشركة بدون رابط العمولة.', adNameRequired: 'اكتب اسم الشركة.', adClicks: 'ضغطات المسافرين', adClicks30: 'آخر 30 يوم',
     adLive: 'مفعّلة', adSoon: 'قريباً', adAdd: '+ إضافة شركة', adNew: 'شركة جديدة', adCancel: 'إلغاء', adNone: 'ما في شركات للحين.',
@@ -24,7 +24,7 @@ export function installAddons(ctx) {
     adSub: 'Each service lists the companies we work with, one box per company: application status, commission, currency, payout time and our account with them. A service shows as “coming soon” to travelers until at least one of its companies is switched on.',
     adName: 'Company', adOffers: 'What they offer', adCommission: 'Commission', adCurrency: 'Currency', adPayout: 'Payout time',
     adAccount: 'Our account with them', adLink: 'Affiliate link (https)', adLinkHint: 'Write {sub} where the tracking id goes; each traveler gets their own id so you know who booked. You can also write {adref} for the in-app placement (e.g. app-matches).',
-    adStatus: 'Application', st_pending: 'Not applied', st_applied: 'Applied, waiting', st_approved: 'Approved', st_rejected: 'Rejected', st_cancelled: 'Cancelled',
+    adBedbanksMoved: 'Bed banks moved to their own page:', adStatus: 'Application', st_pending: 'Not applied', st_applied: 'Applied, waiting', st_approved: 'Approved', st_rejected: 'Rejected', st_cancelled: 'Cancelled',
     adNote: 'Your notes (private)', adActive: 'Live in the app', adSave: 'Save', adSaved: 'Saved',
     adLinkRequired: 'Add the affiliate link before switching the company on.', adNameRequired: 'Write the company name.', adClicks: 'Traveler taps', adClicks30: 'last 30 days',
     adLive: 'Live', adSoon: 'Coming soon', adAdd: '+ Add company', adNew: 'New company', adCancel: 'Cancel', adNone: 'No companies yet.',
@@ -74,7 +74,8 @@ export function installAddons(ctx) {
         <label class="ad-switch"><input type="checkbox" data-sec="requests" ${sec.data.requests_enabled ? 'checked' : ''}> ${esc(t('scRequests'))}</label>
         <label class="ad-switch"><input type="checkbox" data-sec="packages" ${sec.data.packages_enabled ? 'checked' : ''}> ${esc(t('scPackages'))}</label></section>`}
       <label class="ad-switch" style="margin:0 0 12px"><input type="checkbox" id="adClosed" ${showClosed ? 'checked' : ''}> ${esc(t('adShowClosed'))}</label>
-      <div class="ad-list">${list.map((s) => {
+      <p class="notice" style="margin:0 0 12px">${esc(t('adBedbanksMoved'))} <a href="#/bedbanks">${esc(t('navBedbanks'))}</a></p>
+      <div class="ad-list">${list.filter((s) => s.key !== 'bedbanks').map((s) => {
         const ps = all.filter((p) => p.service === s.key && (showClosed || !closed(p)));
         return `<section class="card ad-card" data-key="${esc(s.key)}">
           <div class="row between" style="gap:8px;flex-wrap:wrap"><h2 style="margin:0;font-size:18px">${esc(isAr() ? s.name_ar : s.name_en)}</h2>
