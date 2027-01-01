@@ -17,8 +17,10 @@ export function installProviders(ctx) {
     pvMails: 'إيميلات الحجوزات الآلية (توصيل)', pvOffers: 'وش يقدّمون', pvLink: 'رابط العمولة (https)', pvNote: 'ملاحظات (لك بس)', pvAcct: 'حسابنا عندهم',
     bm_api: 'API', bm_email: 'إيميل آلي', bm_manual: 'يدوي من موقعهم / لوحتهم', bm_affiliate: 'رابط أفلييت', bm_: '—',
     pvNoExtra: 'خانات طريقة الحجز والإلغاء والتواصل تشتغل بعد تطبيق ملف SQL المرفق بالـ PR.',
-    pvPrices: 'الأسعار بالنظام (للعرض بس)', pvPricesNone: 'ما في أسعار لهذا المزوّد بالنظام.', pvPricesErr: 'ما قدرنا نحمّل الأسعار.', pvNet: 'الصافي للشركة', pvHidden: 'مخفي عن المسافرين', pvShown: 'يطلع للمسافرين', pvRows: '{n} سعر', pvTours: 'جولات', pvOffersList: 'عروض',
-    pvPcols: ['الخيار', 'السيارة', 'الاتجاه', 'لين كم راكب', 'الصافي'], pvDir: { arrival: 'من المطار', departure: 'إلى المطار', roundtrip: 'ذهاب وعودة' },
+    pvPrices: 'الأسعار بالنظام (للعرض بس)', pvPricesNone: 'ما في أسعار مخزّنة لهذا المزوّد بالنظام للحين.', pvPricesErr: 'ما قدرنا نحمّل الأسعار.', pvNet: 'الصافي للشركة', pvHidden: 'مخفي عن المسافرين', pvShown: 'يطلع للمسافرين', pvRows: '{n} سعر', pvTours: 'جولات', pvOffersList: 'عروض',
+    pvPcols: ['الخيار', 'السيارة', 'الاتجاه', 'لين كم راكب', 'الصافي', 'سعر المسافر'], pvRcols: ['المسار', 'E-Class صافي', 'V-Class صافي', ''], pvTcols: ['الجولة', 'الوحدة', 'السعر المعلن', 'خصم الوكيل', 'ساعات الإلغاء', ''], pvOcols: ['الخيار', 'الفترة', 'السعر', 'العمولة'], pvXcols: ['الخدمة', 'السيارة', 'المقاعد', 'الوحدة', 'الصافي', 'السنة'],
+    pvRoutes: 'مسارات التوصيل', pvRates: 'جدول أسعار الشركة (مرجع)', pvRatesNote: 'هذا جدول الشركة كما وصلنا، للمرجع. الأسعار اللي يشوفها المسافر هي اللي فوق.', pvNight: 'التوصيل من 10 بالليل لين 6 الصبح عليه إضافة {n}% على المسافر.',
+    pvPricesAff: 'هذا المزوّد بالعمولة (رابط أفلييت)، والأسعار من موقعهم مباشرة، فما في أسعار مخزّنة عندنا.', pvPricesApi: 'أسعار هذا المزوّد تجي مباشرة من نظامهم (API) وقت البحث، فما في أسعار مخزّنة عندنا.', pvSiteLink: 'موقع المزوّد', pvDir: { arrival: 'من المطار', departure: 'إلى المطار', roundtrip: 'ذهاب وعودة' },
     pvVeh: { sedan: 'سيارة صغيرة', van: 'فان', two_vans: 'فانين', sprinter_11: 'ميني باص 11', sprinter_15: 'ميني باص 15' },
     pvWarnOn: 'تأكد إن المزوّد له سعر وطريقة حجز قبل التفعيل — بيطلع للمسافرين على طول. تكمل؟',
     pvLinkReq: 'ما تقدر تفعّل بدون رابط العمولة.', pvBad: 'تأكد من البيانات', pvBadEmail: 'في إيميل مو صحيح.', pvShowClosed: 'إظهار المرفوض والملغى',
@@ -36,7 +38,9 @@ export function installProviders(ctx) {
     bm_api: 'API', bm_email: 'Automatic e-mail', bm_manual: 'Manual on their site / panel', bm_affiliate: 'Affiliate link', bm_: '—',
     pvNoExtra: 'Booking method, cancellation and contact work once the SQL file in the PR is applied.',
     pvPrices: 'Prices in the system (view only)', pvPricesNone: 'No prices for this provider in the system.', pvPricesErr: 'We could not load the prices.', pvNet: 'Net to the company', pvHidden: 'Hidden from travelers', pvShown: 'Shown to travelers', pvRows: '{n} prices', pvTours: 'Tours', pvOffersList: 'Offers',
-    pvPcols: ['Option', 'Vehicle', 'Direction', 'Up to pax', 'Net'], pvDir: { arrival: 'From the airport', departure: 'To the airport', roundtrip: 'Round trip' },
+    pvPcols: ['Option', 'Vehicle', 'Direction', 'Up to pax', 'Net', 'Traveler price'], pvRcols: ['Route', 'E-Class net', 'V-Class net', ''], pvTcols: ['Tour', 'Unit', 'Public price', 'Agent discount', 'Cancel hours', ''], pvOcols: ['Option', 'Period', 'Price', 'Commission'], pvXcols: ['Service', 'Vehicle', 'Seats', 'Unit', 'Net', 'Year'],
+    pvRoutes: 'Transfer routes', pvRates: 'Company rate sheet (reference)', pvRatesNote: 'The company sheet as received, for reference. What travelers see is above.', pvNight: 'Pickups from 22:00 to 06:00 carry a {n}% night supplement for the traveler.',
+    pvPricesAff: 'This provider works on commission (affiliate link); prices come straight from their site, so nothing is stored here.', pvPricesApi: 'This provider\'s prices come live from their system (API) at search time, so nothing is stored here.', pvSiteLink: 'Provider site', pvDir: { arrival: 'From the airport', departure: 'To the airport', roundtrip: 'Round trip' },
     pvVeh: { sedan: 'Sedan', van: 'Van', two_vans: 'Two vans', sprinter_11: 'Minibus 11', sprinter_15: 'Minibus 15' },
     pvWarnOn: 'Make sure the provider has a price and a booking method — travelers will see it straight away. Continue?',
     pvLinkReq: 'Add the affiliate link before switching it on.', pvBad: 'Check the details', pvBadEmail: 'One of the e-mails is not valid.', pvShowClosed: 'Show rejected and cancelled',
@@ -116,26 +120,38 @@ export function installProviders(ctx) {
     return /link_required/.test(error.message) ? t('pvLinkReq') : t('errGeneric');
   }
 
-  // Read only: what the system holds for this provider (chauffeur services with their net rates, tours, offers). Nothing here edits a price.
+  // Read only: every price the system holds for this provider, in every service (admin_provider_prices). Nothing here edits a price.
   async function showPrices(p) {
     const box = document.getElementById('pv-prices');
     if (!box) return;
-    const { data, error } = await sb.rpc('admin_partner_items', { p_provider: p.id });
+    const { data, error } = await sb.rpc('admin_provider_prices', { p_provider: p.id });
     if (!document.body.contains(box)) return;
     const head = `<h3 style="margin:0 0 8px">${esc(t('pvPrices'))}</h3>`;
     if (error) { box.innerHTML = `${head}<p class="notice bad">${esc(t('pvPricesErr'))}</p>`; return; }
-    const ch = data?.chauffeur || [], tours = data?.tours || [], offers = data?.offers || [];
-    if (!ch.length && !tours.length && !offers.length) { box.innerHTML = `${head}<p class="muted">${esc(t('pvPricesNone'))}</p>`; return; }
-    const cur = esc(String(p.currency || '').split(' ')[0]);
-    const prod = (c) => {
-      const rows = (c.prices || []).filter((r) => r.active);
-      const tr = rows.map((r) => `<tr><td>${esc(r.variant || '')}</td><td>${esc(r.vehicle ? (t('pvVeh')[r.vehicle] || r.vehicle) : '—')}</td><td>${esc(r.direction ? (t('pvDir')[r.direction] || r.direction) : '—')}</td><td>${esc(r.pax)}</td><td dir="ltr" style="white-space:nowrap">${cur} ${Number(r.net).toFixed(2)}</td></tr>`).join('');
-      return `<details style="margin:6px 0"><summary><b>${esc(c.title)}</b> · ${esc(t('pvRows', { n: rows.length }))} · <span class="badge ${c.active ? 'good' : ''}">${esc(t(c.active ? 'pvShown' : 'pvHidden'))}</span></summary>
-        <div class="tbl-wrap"><table><thead><tr>${t('pvPcols').map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div></details>`;
-    };
-    box.innerHTML = `${head}${ch.map(prod).join('')}
-      ${tours.length ? `<p><b>${esc(t('pvTours'))}:</b> ${tours.map((x) => esc(x.title)).join('، ')}</p>` : ''}
-      ${offers.length ? `<p><b>${esc(t('pvOffersList'))}:</b> ${offers.map((x) => esc(x.title)).join('، ')}</p>` : ''}`;
+    const ch = data?.chauffeur || [], tours = data?.tours || [], offers = data?.offers || [], rates = data?.rates || [], routes = data?.routes || [];
+    const money = (cur, n) => (n === null || n === undefined || n === '' ? '—' : `<span dir="ltr" style="white-space:nowrap">${esc(cur || '')} ${Number(n).toFixed(2)}</span>`);
+    const kwd = (n) => `<span dir="ltr" style="white-space:nowrap">${Number(n).toFixed(3)} KWD</span>`;
+    const badge = (on) => `<span class="badge ${on ? 'good' : ''}">${esc(t(on ? 'pvShown' : 'pvHidden'))}</span>`;
+    const table = (cols, rows) => `<div class="tbl-wrap"><table><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    const group = (title, n, on, body) => `<details style="margin:6px 0"><summary><b>${esc(title)}</b> · ${esc(t('pvRows', { n }))}${on === null ? '' : ` · ${badge(on)}`}</summary>${body}</details>`;
+    const parts = [];
+    for (const c of ch) {
+      const rows = c.prices || [];
+      parts.push(group(c.title, rows.length, !!c.active, table(t('pvPcols'), rows.map((r) => `<tr><td>${esc(r.variant || '')}</td><td>${esc(r.vehicle ? (t('pvVeh')[r.vehicle] || r.vehicle) : '—')}</td><td>${esc(r.direction ? (t('pvDir')[r.direction] || r.direction) : '—')}</td><td>${esc(r.pax)}</td><td>${money(c.currency, r.net)}</td><td>${kwd(r.kwd)}</td></tr>`))
+        + (Number(c.night_pct) > 0 ? `<p class="muted" style="font-size:12px">${esc(t('pvNight', { n: c.night_pct }))}</p>` : '')));
+    }
+    if (routes.length) parts.push(group(t('pvRoutes'), routes.length, null, table(t('pvRcols'), routes.map((r) => `<tr><td>${esc(r.origin || '')} ← ${esc(r.destination || '')}</td><td>${money('CHF', r.eclass)}</td><td>${money('CHF', r.vclass)}</td><td>${badge(!!r.active)}</td></tr>`))));
+    if (tours.length) parts.push(group(t('pvTours'), tours.length, null, table(t('pvTcols'), tours.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.unit || '')}</td><td>${money(r.currency, r.public_price)}</td><td>${r.discount_pct ? esc(r.discount_pct + '%') : '—'}</td><td>${r.cancel_hours ? esc(r.cancel_hours) : '—'}</td><td>${badge(!!r.active)}</td></tr>`))));
+    for (const o of offers) {
+      const rows = o.prices || [];
+      parts.push(group(o.title, rows.length, !!o.active, table(t('pvOcols'), rows.map((r) => `<tr><td>${esc(r.label || '')}</td><td dir="ltr">${esc(r.from || '')} → ${esc(r.to || '')}</td><td>${money(o.currency, r.public_price)}</td><td>${r.commission_pct != null ? esc(r.commission_pct + '%') : '—'}</td></tr>`))));
+    }
+    if (rates.length) parts.push(group(t('pvRates'), rates.length, null, `<p class="muted" style="font-size:12px">${esc(t('pvRatesNote'))}</p>` + table(t('pvXcols'), rates.map((r) => `<tr><td>${esc(r.service || r.section || '')}</td><td>${esc(r.vehicle || '—')}</td><td>${r.seats ? esc(r.seats) : '—'}</td><td>${esc(r.unit || '')}</td><td>${money(r.currency, r.net)}</td><td>${esc(r.year || '')}</td></tr>`))));
+    if (!parts.length) {
+      box.innerHTML = `${head}<p class="muted">${esc(t(data?.booking_method === 'affiliate' ? 'pvPricesAff' : data?.booking_method === 'api' ? 'pvPricesApi' : 'pvPricesNone'))}</p>${data?.link ? `<p><a href="${esc(data.link)}" target="_blank" rel="noopener">${esc(t('pvSiteLink'))}</a></p>` : ''}`;
+      return;
+    }
+    box.innerHTML = head + parts.join('');
   }
 
   function viewEdit(svc, p, hasExtra) {
