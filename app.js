@@ -20,6 +20,7 @@ import { installFlags } from './flags.js?v=2';
 import { installSupport } from './support.js?v=2';
 import { installIssue } from './issue.js?v=11';
 import { installPayouts } from './payouts.js?v=4';
+import { installBedbanks } from './bedbanks.js?v=1';
 import { downloadTripartite, buildTripartite, loadZip, saveBlob } from './tripartite.js?v=3';
 import { installBookFlow } from './bookflow.js?v=1';
 import { installMfKyc } from './mfkyc.js?v=2';
@@ -215,6 +216,7 @@ const EV = installEvents({ sb, t, esc, shell, toast, place, STR });
 const AD = installAddons({ sb, t, esc, shell, toast, STR });
 const FL = installFlags({ sb, state, t, esc, shell, toast, fmtDate, STR });
 const PO = installPayouts({ sb, t, esc, shell, toast, fmtDate, money, STR });
+const BB = installBedbanks({ sb, t, esc, shell, toast, fmtDate, STR });
 const IS = installIssue({ sb, state, t, esc, shell, toast, place, STR });
 setupSuggest({ sb, esc, lang: () => state.lang });
 const SP = installSupport({ sb, state, t, esc, fmtDate, toast, STR, onCount: async () => { state.supportUnread = await SP.count(); } });
@@ -323,6 +325,7 @@ async function route() {
     if (view === 'addons') return AD.viewAddons();
     if (view === 'flags') return FL.viewFlags();
     if (view === 'payouts') return PO.viewPayouts();
+    if (view === 'bedbanks') return BB.viewBedbanks(id || '');
     if (view === 'mfkyc' && id) return MK.viewMfAdmin(id);
     if (view === 'issue' && id) return IS.viewIssue(id);
     if (view === 'strengths') return X.viewStrengths();
@@ -470,6 +473,7 @@ function shell(active, inner) {
         ${link('promos', '#/promos', t('navPromos'))}
         ${link('users', '#/users', t('navUsers'))}
         ${link('payouts', '#/payouts', t('navPayouts'))}
+        ${link('bedbanks', '#/bedbanks', t('navBedbanks'))}
         ${link('flags', '#/flags', t('navFlags'), state.openFlags)}
         ${link('perf', '#/perf', t('navPerf'))}
         ${link('insights', '#/insights', t('navInsights'))}
