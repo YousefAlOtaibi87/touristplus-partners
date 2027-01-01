@@ -8,6 +8,8 @@ export function installTransfers(ctx) {
     trNone: 'ما في طلبات بعد.', trErr: 'ما قدرنا نحمّل الطلبات. حدّث الصفحة.', trTest: 'تجربة',
     trHours: 'تنبيه info@ لو الشركة ما أكدت خلال (ساعات)', trHoursSave: 'حفظ', trHoursBad: 'اكتب رقم من 1 إلى 168.',
     trCols: ['الطلب', 'التوصيل', 'المسافر', 'السعر', 'للمورّد', 'الربح', 'الحالة', ''],
+    ts_quote_requested: 'طلب تسعير — ينتظر ردك', ts_cancelled: 'ملغي', trQuote: 'أرسل السعر', trQuoteNo: 'ما نقدر', trSite: 'موقع الشركة',
+    trAskNet: 'سعر الشركة الصافي (الرقم بس). سعر المسافر يتحسب تلقائياً بنفس عمولة التوصيل، وصالح 24 ساعة.', trAskCur: 'العملة: EUR أو CHF', trAskVeh: 'السيارة: sedan أو van أو two_vans أو sprinter_11 أو sprinter_15 أو eclass أو vclass', trAskNote: 'ملاحظة تطلع للمسافر (اختياري، مثل نوع السيارة)', trAskNo: 'سبب الاعتذار (يوصل للمسافر)', trQuoted: 'انرسل السعر للمسافر: {n}', trBadNum: 'اكتب رقم صحيح وعملة وسيارة من القائمة.',
     ts_pending_payment: 'بانتظار الدفع', ts_awaiting_supplier: 'بانتظار التأكيد', ts_confirmed: 'مؤكد', ts_declined: 'اعتذار — المبلغ ما رجع', ts_refunded: 'تم الاسترجاع',
     trConfirm: 'تأكيد', trDecline: 'اعتذار', trPaid: 'تم الدفع للمورّد', trPaidOn: 'دفعنا للمورّد', trRefNo: 'رقم التأكيد',
     trAskRef: 'اكتب رقم التأكيد من المورّد. بعد التأكيد توصل للمسافر فاتورة وإيميل، ويوصل للمورّد إيميل إن الحجز مؤكد. اسم المسافر ورقمه ينرسلون للمورّد تلقائياً قبل الموعد بيوم.',
@@ -25,6 +27,8 @@ export function installTransfers(ctx) {
     trNone: 'No orders yet.', trErr: 'Could not load the orders. Refresh the page.', trTest: 'Test',
     trHours: 'Alert info@ if the company has not confirmed within (hours)', trHoursSave: 'Save', trHoursBad: 'Enter a number from 1 to 168.',
     trCols: ['Order', 'Transfer', 'Traveler', 'Price', 'Supplier', 'Profit', 'Status', ''],
+    ts_quote_requested: 'Quote request — needs your price', ts_cancelled: 'Cancelled', trQuote: 'Send price', trQuoteNo: 'Cannot do', trSite: 'Company site',
+    trAskNet: 'The company net price (number only). The traveler price is worked out with the usual transfer commission and stays valid 24 hours.', trAskCur: 'Currency: EUR or CHF', trAskVeh: 'Vehicle: sedan, van, two_vans, sprinter_11, sprinter_15, eclass or vclass', trAskNote: 'Note shown to the traveler (optional, e.g. the car model)', trAskNo: 'Reason (sent to the traveler)', trQuoted: 'Price sent to the traveler: {n}', trBadNum: 'Enter a valid number, currency and a vehicle from the list.',
     ts_pending_payment: 'Awaiting payment', ts_awaiting_supplier: 'Awaiting confirmation', ts_confirmed: 'Confirmed', ts_declined: 'Declined — not refunded', ts_refunded: 'Refunded',
     trConfirm: 'Confirm', trDecline: 'Decline', trPaid: 'Supplier paid', trPaidOn: 'Supplier paid', trRefNo: 'Confirmation no.',
     trAskRef: 'Enter the supplier confirmation number. The traveler then gets an invoice and an e-mail, and the supplier is told the booking is confirmed. The traveler name and number go to the supplier automatically one day before the service.',
@@ -39,7 +43,7 @@ export function installTransfers(ctx) {
 
   const kwd = (n) => `${Number(n).toFixed(3)} ${state.lang === 'ar' ? 'د.ك' : 'KWD'}`;
   const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString(state.lang === 'ar' ? 'ar-KW' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  const TONE = { awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad', cancelled: 'bad' };
+  const TONE = { quote_requested: 'accent', awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad', cancelled: 'bad' };
 
   async function viewTransfers() {
     const [{ data, error }, { data: cfg }] = await Promise.all([sb.rpc('admin_transfer_orders'), sb.from('transfer_settings').select('confirm_hours').eq('id', 1).maybeSingle()]);
@@ -54,7 +58,7 @@ export function installTransfers(ctx) {
       const paid = !!o.paid_at && !['declined', 'cancelled', 'refunded'].includes(o.status);
       return `<tr>
         <td style="white-space:nowrap"><b dir="ltr">${esc(o.ref)}</b>${o.is_test ? ` <span class="badge">${esc(t('trTest'))}</span>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDate(o.created_at))}</div></td>
-        <td>${/_airport$/.test(o.direction) ? `${esc(t(o.direction === 'to_airport' ? 'trTo' : 'trFrom'))} ` : ''}<b>${esc(dest)}</b>${['arrival', 'departure', 'roundtrip'].includes(o.direction) ? ` · ${esc(t('tr_' + o.direction))}` : ''}${o.company ? `<div class="muted" style="font-size:12px">${esc(o.company)}</div>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDay(o.service_date))} · <span dir="ltr">${esc(o.pickup_time)}</span>${o.flight_no ? ` · <span dir="ltr">${esc(o.flight_no)}</span>` : ''}</div><div class="muted" style="font-size:12px">${esc(o.hotel)}</div>${o.dropoff ? `<div class="muted" style="font-size:12px">${esc(t('trDropoff'))}: ${esc(o.dropoff)}</div>` : ''}${o.return_date ? `<div class="muted" style="font-size:12px">${esc(t('trBack'))}: ${esc(fmtDay(o.return_date))} · <span dir="ltr">${esc(o.return_time || '')}</span>${o.return_flight ? ` · <span dir="ltr">${esc(o.return_flight)}</span>` : ''}</div>` : ''}</td>
+        <td>${/_airport$/.test(o.direction) ? `${esc(t(o.direction === 'to_airport' ? 'trTo' : 'trFrom'))} ` : ''}<b>${esc(dest)}</b>${['arrival', 'departure', 'roundtrip'].includes(o.direction) ? ` · ${esc(t('tr_' + o.direction))}` : ''}${o.company ? `<div class="muted" style="font-size:12px">${esc(o.company)}${o.company_link ? ` · <a href="${esc(o.company_link)}" target="_blank" rel="noopener">${esc(t('trSite'))}</a>` : ''}</div>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDay(o.service_date))} · <span dir="ltr">${esc(o.pickup_time)}</span>${o.flight_no ? ` · <span dir="ltr">${esc(o.flight_no)}</span>` : ''}</div><div class="muted" style="font-size:12px">${esc(o.hotel)}</div>${o.dropoff ? `<div class="muted" style="font-size:12px">${esc(t('trDropoff'))}: ${esc(o.dropoff)}</div>` : ''}${o.return_date ? `<div class="muted" style="font-size:12px">${esc(t('trBack'))}: ${esc(fmtDay(o.return_date))} · <span dir="ltr">${esc(o.return_time || '')}</span>${o.return_flight ? ` · <span dir="ltr">${esc(o.return_flight)}</span>` : ''}</div>` : ''}</td>
         <td>${esc(o.lead_name)}<div class="muted" style="font-size:12px" dir="ltr">${esc(o.lead_phone)}</div><div class="muted" style="font-size:12px">${esc(t('trPax', { p: o.pax, b: o.bags }))}</div>${o.notes ? `<div class="muted" style="font-size:12px;max-width:220px">${esc(o.notes)}</div>` : ''}</td>
         <td style="white-space:nowrap"><b>${esc(kwd(o.price_kwd))}</b></td>
         <td style="white-space:nowrap"><span dir="ltr">${esc(o.currency || 'CHF')} ${Number(o.net_amount ?? o.net_chf).toFixed(2)}</span><div class="muted" style="font-size:12px">${esc(kwd(o.cost_kwd))}</div></td>
@@ -63,7 +67,7 @@ export function installTransfers(ctx) {
           ${o.supplier_ref ? `<div class="muted" style="font-size:12px">${esc(t('trRefNo'))}: <span dir="ltr">${esc(o.supplier_ref)}</span></div>` : ''}
           ${o.supplier_paid_at ? `<div class="muted" style="font-size:12px">${esc(t('trPaidOn'))}: ${esc(fmtDate(o.supplier_paid_at))}</div>` : ''}
           ${o.decline_reason ? `<div class="muted" style="font-size:12px;max-width:200px">${esc(o.decline_reason)}</div>` : ''}</td>
-        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}</div></td></tr>`;
+        <td><div class="row" style="gap:6px;flex-wrap:wrap">${o.status === 'quote_requested' ? btn('quote', o, 'trQuote', '') + btn('quote_no', o, 'trQuoteNo') : ''}${o.status === 'awaiting_supplier' ? btn('confirm', o, 'trConfirm', '') + btn('decline', o, 'trDecline') : ''}${o.status === 'confirmed' && !o.supplier_paid_at ? btn('supplier_paid', o, 'trPaid') : ''}</div></td></tr>`;
     };
     shell('transfers', `${head}${orders.length
       ? `<div class="tbl-wrap"><table><thead><tr>${t('trCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${orders.map(row).join('')}</tbody></table></div>`
@@ -81,6 +85,27 @@ export function installTransfers(ctx) {
     all.forEach((b) => (b.onclick = async () => {
       const o = orders.find((x) => x.id === b.dataset.id), action = b.dataset.tr;
       const body = { action, order_id: o.id };
+      // Price quotes (companies we book on their own site): answered with database functions, not the payment service.
+      if (action === 'quote' || action === 'quote_no') {
+        let args;
+        if (action === 'quote') {
+          const net = prompt(t('trAskNet')); if (net === null) return;
+          const cur = prompt(t('trAskCur'), 'EUR'); if (cur === null) return;
+          const veh = prompt(t('trAskVeh'), o.pax > 7 ? 'sprinter_11' : o.pax > 3 ? 'van' : 'sedan'); if (veh === null) return;
+          const note = prompt(t('trAskNote'), ''); if (note === null) return;
+          const n = Number(String(net).replace(',', '.'));
+          if (!(n > 0) || !['EUR', 'CHF'].includes(cur.trim().toUpperCase()) || !['sedan', 'van', 'two_vans', 'sprinter_11', 'sprinter_15', 'eclass', 'vclass'].includes(veh.trim())) return toast(t('trBadNum'));
+          args = ['admin_quote_transfer', { p_order: o.id, p_net: n, p_currency: cur.trim().toUpperCase(), p_vehicle: veh.trim(), p_note: note.trim() || null }];
+        } else {
+          const v = prompt(t('trAskNo')); if (v === null) return;
+          if (!v.trim()) return toast(t('trNeedReason'));
+          args = ['admin_quote_decline', { p_order: o.id, p_reason: v.trim() }];
+        }
+        all.forEach((x) => (x.disabled = true));
+        const { data: pr, error: qe } = await sb.rpc(...args);
+        toast(qe ? t(/bad_status/.test(qe.message || '') ? 'trBad' : 'trFail') : action === 'quote' ? t('trQuoted', { n: kwd(pr) }) : t('trDone'));
+        return viewTransfers();
+      }
       if (action === 'confirm') {
         const v = prompt(t('trAskRef')); if (v === null) return;
         if (!v.trim()) return toast(t('trNeedRef'));

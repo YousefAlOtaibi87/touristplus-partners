@@ -8,7 +8,7 @@ const originName = (c) => { const o = ORIGINS[c || 'KWI']; return o ? `${o[docum
 import { installOnboarding } from './onboarding.js?v=28';
 import { installTerms } from './terms.js?v=28';
 import { installEsim } from './esim.js?v=5';
-import { installTransfers } from './transfers.js?v=4';
+import { installTransfers } from './transfers.js?v=5';
 import { installDisney } from './disney.js?v=3';
 import { installControl } from './control.js?v=25';
 import { installLevel } from './level.js?v=2';
