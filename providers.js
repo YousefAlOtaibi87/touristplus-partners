@@ -17,6 +17,9 @@ export function installProviders(ctx) {
     pvMails: 'إيميلات الحجوزات الآلية (توصيل)', pvOffers: 'وش يقدّمون', pvLink: 'رابط العمولة (https)', pvNote: 'ملاحظات (لك بس)', pvAcct: 'حسابنا عندهم',
     bm_api: 'API', bm_email: 'إيميل آلي', bm_manual: 'يدوي من موقعهم / لوحتهم', bm_affiliate: 'رابط أفلييت', bm_: '—',
     pvNoExtra: 'خانات طريقة الحجز والإلغاء والتواصل تشتغل بعد تطبيق ملف SQL المرفق بالـ PR.',
+    pvPrices: 'الأسعار بالنظام (للعرض بس)', pvPricesNone: 'ما في أسعار لهذا المزوّد بالنظام.', pvPricesErr: 'ما قدرنا نحمّل الأسعار.', pvNet: 'الصافي للشركة', pvHidden: 'مخفي عن المسافرين', pvShown: 'يطلع للمسافرين', pvRows: '{n} سعر', pvTours: 'جولات', pvOffersList: 'عروض',
+    pvPcols: ['الخيار', 'السيارة', 'الاتجاه', 'لين كم راكب', 'الصافي'], pvDir: { arrival: 'من المطار', departure: 'إلى المطار', roundtrip: 'ذهاب وعودة' },
+    pvVeh: { sedan: 'سيارة صغيرة', van: 'فان', two_vans: 'فانين', sprinter_11: 'ميني باص 11', sprinter_15: 'ميني باص 15' },
     pvWarnOn: 'تأكد إن المزوّد له سعر وطريقة حجز قبل التفعيل — بيطلع للمسافرين على طول. تكمل؟',
     pvLinkReq: 'ما تقدر تفعّل بدون رابط العمولة.', pvBad: 'تأكد من البيانات', pvBadEmail: 'في إيميل مو صحيح.', pvShowClosed: 'إظهار المرفوض والملغى',
   });
@@ -32,6 +35,9 @@ export function installProviders(ctx) {
     pvMails: 'Automatic booking e-mails (transfers)', pvOffers: 'What they offer', pvLink: 'Affiliate link (https)', pvNote: 'Notes (private)', pvAcct: 'Our account with them',
     bm_api: 'API', bm_email: 'Automatic e-mail', bm_manual: 'Manual on their site / panel', bm_affiliate: 'Affiliate link', bm_: '—',
     pvNoExtra: 'Booking method, cancellation and contact work once the SQL file in the PR is applied.',
+    pvPrices: 'Prices in the system (view only)', pvPricesNone: 'No prices for this provider in the system.', pvPricesErr: 'We could not load the prices.', pvNet: 'Net to the company', pvHidden: 'Hidden from travelers', pvShown: 'Shown to travelers', pvRows: '{n} prices', pvTours: 'Tours', pvOffersList: 'Offers',
+    pvPcols: ['Option', 'Vehicle', 'Direction', 'Up to pax', 'Net'], pvDir: { arrival: 'From the airport', departure: 'To the airport', roundtrip: 'Round trip' },
+    pvVeh: { sedan: 'Sedan', van: 'Van', two_vans: 'Two vans', sprinter_11: 'Minibus 11', sprinter_15: 'Minibus 15' },
     pvWarnOn: 'Make sure the provider has a price and a booking method — travelers will see it straight away. Continue?',
     pvLinkReq: 'Add the affiliate link before switching it on.', pvBad: 'Check the details', pvBadEmail: 'One of the e-mails is not valid.', pvShowClosed: 'Show rejected and cancelled',
   });
@@ -110,6 +116,28 @@ export function installProviders(ctx) {
     return /link_required/.test(error.message) ? t('pvLinkReq') : t('errGeneric');
   }
 
+  // Read only: what the system holds for this provider (chauffeur services with their net rates, tours, offers). Nothing here edits a price.
+  async function showPrices(p) {
+    const box = document.getElementById('pv-prices');
+    if (!box) return;
+    const { data, error } = await sb.rpc('admin_partner_items', { p_provider: p.id });
+    if (!document.body.contains(box)) return;
+    const head = `<h3 style="margin:0 0 8px">${esc(t('pvPrices'))}</h3>`;
+    if (error) { box.innerHTML = `${head}<p class="notice bad">${esc(t('pvPricesErr'))}</p>`; return; }
+    const ch = data?.chauffeur || [], tours = data?.tours || [], offers = data?.offers || [];
+    if (!ch.length && !tours.length && !offers.length) { box.innerHTML = `${head}<p class="muted">${esc(t('pvPricesNone'))}</p>`; return; }
+    const cur = esc(String(p.currency || '').split(' ')[0]);
+    const prod = (c) => {
+      const rows = (c.prices || []).filter((r) => r.active);
+      const tr = rows.map((r) => `<tr><td>${esc(r.variant || '')}</td><td>${esc(r.vehicle ? (t('pvVeh')[r.vehicle] || r.vehicle) : '—')}</td><td>${esc(r.direction ? (t('pvDir')[r.direction] || r.direction) : '—')}</td><td>${esc(r.pax)}</td><td dir="ltr" style="white-space:nowrap">${cur} ${Number(r.net).toFixed(2)}</td></tr>`).join('');
+      return `<details style="margin:6px 0"><summary><b>${esc(c.title)}</b> · ${esc(t('pvRows', { n: rows.length }))} · <span class="badge ${c.active ? 'good' : ''}">${esc(t(c.active ? 'pvShown' : 'pvHidden'))}</span></summary>
+        <div class="tbl-wrap"><table><thead><tr>${t('pvPcols').map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div></details>`;
+    };
+    box.innerHTML = `${head}${ch.map(prod).join('')}
+      ${tours.length ? `<p><b>${esc(t('pvTours'))}:</b> ${tours.map((x) => esc(x.title)).join('، ')}</p>` : ''}
+      ${offers.length ? `<p><b>${esc(t('pvOffersList'))}:</b> ${offers.map((x) => esc(x.title)).join('، ')}</p>` : ''}`;
+  }
+
   function viewEdit(svc, p, hasExtra) {
     const f = (name, label, val, attrs = '') => `<label class="f">${esc(label)}<input name="${name}" value="${esc(val || '')}" ${attrs}></label>`;
     const ta = (name, label, val) => `<label class="f">${esc(label)}<textarea name="${name}" rows="2" maxlength="1000" dir="auto">${esc(val || '')}</textarea></label>`;
@@ -133,7 +161,9 @@ export function installProviders(ctx) {
           ${ta('cancel_policy', t('pvCancel'), p.cancel_policy)}${f('contact', t('pvContact'), p.contact, 'maxlength="300" dir="auto"')}` : `<p class="notice">${esc(t('pvNoExtra'))}</p>`}
         ${ta('note', t('pvNote'), p.admin_note)}
         <div><button class="btn" type="submit">${esc(t('pvSave'))}</button></div>
-      </form>`);
+      </form>
+      <div id="pv-prices" class="card" style="max-width:900px;margin-top:14px"><h3 style="margin:0">${esc(t('pvPrices'))}</h3><p class="muted">…</p></div>`);
+    showPrices(p);
     const form = document.getElementById('pv-form');
     form.onsubmit = async (e) => {
       e.preventDefault();
