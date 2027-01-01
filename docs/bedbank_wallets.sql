@@ -77,3 +77,8 @@ create trigger bedbank_wallets_touch before update on public.bedbank_wallets for
 -- تحقق:
 -- select tablename, rowsecurity from pg_tables where tablename like 'bedbank%';
 -- select * from public.bedbank_wallet_balances;
+
+-- 1/1/2027: GlobalTix (رصيد Credits مسبق بالدرهم، الحين صفر). بدون حركات ولا أسعار.
+insert into public.bedbank_wallets (name, currency, external_ref, notes)
+values ('GlobalTix', 'AED', 'Partner 24580', 'رصيد Credits مسبق — الحجز يدوي من partner.globaltix.com ويحتاج رصيد مشحون')
+on conflict (name) do nothing;
