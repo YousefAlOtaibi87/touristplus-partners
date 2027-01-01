@@ -46,21 +46,35 @@ export function installBedbanks(ctx) {
     const { data, error } = await sb.from('bedbank_wallet_balances').select('*').order('name');
     if (error) return shell('bedbanks', `<div class="top"><h1>${esc(t('bbTitle'))}</h1></div><p class="notice bad">${esc(t('errGeneric'))}</p>`);
     const rows = data || [], low = rows.filter((w) => w.active && w.low);
-    const body = rows.map((w) => `<tr style="${w.active ? '' : 'opacity:.75'}">
-      <td><a href="#/bedbanks/${esc(w.id)}"><b>${esc(w.name)}</b></a> <span class="muted" dir="ltr" style="font-size:12px">${esc(w.currency)}</span></td>
-      <td><span class="badge ${TONE[w.status] || ''}">${esc(t('st_' + w.status) || w.status)}</span></td>
-      <td style="font-size:13px;max-width:320px;white-space:normal">${esc(lastLine(w.notes))}</td>
-      <td style="font-size:13px">${w.updated_at ? esc(fmtDate(w.updated_at)) : ''}</td>
-      <td dir="ltr"><b class="${w.low ? 'bad' : ''}">${esc(amt(w.balance, w.currency))}</b>${w.low ? ` <span class="badge bad">${esc(t('bbLow'))}</span>` : ''}</td>
-      <td dir="ltr">${esc(amt(w.total_deposited, w.currency))}</td><td dir="ltr">${esc(amt(w.total_spent, w.currency))}</td>
-      <td dir="ltr">${esc(amt(w.alert_threshold, w.currency))}</td>
-      <td><span class="badge">${esc(t('bs_' + w.source))}</span></td>
-      <td><span class="badge ${w.active ? 'good' : ''}">${esc(t(w.active ? 'bbOn' : 'bbOff'))}</span>
-        <button class="btn ghost small" type="button" data-toggle="${esc(w.id)}" data-on="${w.active ? '1' : ''}">${esc(t(w.active ? 'bbDoOff' : 'bbDoOn'))}</button></td>
-      <td><a class="btn ghost small" href="#/bedbanks/${esc(w.id)}">${esc(t('bbHistory'))}</a></td></tr>`).join('');
+    const kv = (label, v, cls = '') => `<div style="min-width:110px"><div class="muted" style="font-size:12px">${esc(label)}</div><div class="${cls}" style="font-weight:700" dir="ltr">${v}</div></div>`;
+    const body = rows.map((w) => `<article class="card" style="display:flex;flex-direction:column;gap:12px;${w.active ? 'border-inline-start:4px solid var(--good)' : 'border-inline-start:4px solid var(--line)'}">
+      <div class="row between" style="gap:10px;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <a href="#/bedbanks/${esc(w.id)}" style="font-size:17px;font-weight:800">${esc(w.name)}</a>
+          <span class="badge ${TONE[w.status] || ''}">${esc(t('st_' + w.status) || w.status)}</span>
+          <span class="badge ${w.active ? 'good' : ''}">${esc(t(w.active ? 'bbOn' : 'bbOff'))}</span>
+          ${w.low && w.active ? `<span class="badge bad">${esc(t('bbLow'))}</span>` : ''}
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ${w.active ? 'ghost' : ''} small" type="button" data-toggle="${esc(w.id)}" data-on="${w.active ? '1' : ''}">${esc(t(w.active ? 'bbDoOff' : 'bbDoOn'))}</button>
+          <a class="btn ghost small" href="#/bedbanks/${esc(w.id)}">${esc(t('bbHistory'))}</a>
+        </div>
+      </div>
+      <div style="background:#F8FAFC;border-radius:10px;padding:10px 12px">
+        <div class="muted" style="font-size:12px;margin-bottom:4px">${esc(t('bbCols')[2])}${w.updated_at ? ` · ${esc(t('bbCols')[3])}: ${esc(fmtDate(w.updated_at))}` : ''}</div>
+        <div style="line-height:1.7;white-space:normal;overflow-wrap:anywhere">${esc(lastLine(w.notes)) || '<span class="muted">—</span>'}</div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        ${kv(t('bbCols')[4], esc(amt(w.balance, w.currency)), w.low && w.active ? 'bad' : '')}
+        ${kv(t('bbCols')[5], esc(amt(w.total_deposited, w.currency)))}
+        ${kv(t('bbCols')[6], esc(amt(w.total_spent, w.currency)))}
+        ${kv(t('bbCols')[7], esc(amt(w.alert_threshold, w.currency)))}
+        ${kv(t('bbCols')[8], esc(t('bs_' + w.source)))}
+      </div>
+    </article>`).join('');
     shell('bedbanks', `<div class="top"><div><h1>${esc(t('bbTitle'))}</h1><p class="muted" style="margin:4px 0 0">${esc(t('bbSub'))}</p></div></div>
       ${low.length ? `<p class="notice bad" role="alert">⚠️ ${esc(t('bbLowBanner').replace('{n}', low.length))}: ${low.map((w) => esc(w.name)).join('، ')}</p>` : ''}
-      <div class="card" style="margin-top:12px">${rows.length ? `<div class="tbl-wrap"><table><thead><tr>${t('bbCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>` : `<p class="muted" style="margin:0">${esc(t('bbNone'))}</p>`}</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">${rows.length ? body : `<div class="card"><p class="muted" style="margin:0">${esc(t('bbNone'))}</p></div>`}</div>
       <h2 style="margin:18px 0 10px">${esc(t('bbAdd'))}</h2>
       <form id="bb-new" data-keep class="card" style="display:flex;flex-direction:column;gap:12px;max-width:560px" novalidate>
         ${field('bb-name', t('bbName'), 'required maxlength="120"')}
@@ -95,7 +109,7 @@ export function installBedbanks(ctx) {
     const rows = (tx || []).map((x) => `<tr><td>${esc(fmtDate(x.occurred_at))}</td><td>${esc(t('bk_' + x.kind))}</td>
       <td dir="ltr" class="${x.signed_amount < 0 ? 'bad' : 'good'}">${esc(amt(x.signed_amount, w.currency))}</td>
       <td dir="ltr">${esc(x.reference || '')}</td><td><span class="badge">${esc(t('bs_' + x.source))}</span></td>
-      <td class="muted" style="font-size:13px">${esc(x.notes || '')}</td></tr>`).join('');
+      <td class="muted" style="font-size:13px;white-space:normal;min-width:200px">${esc(x.notes || '')}</td></tr>`).join('');
     const today = new Date().toISOString().slice(0, 10);
     shell('bedbanks', `<div class="top"><div><h1>${esc(w.name)}</h1><p style="margin:6px 0 0"><span class="badge ${TONE[w.status] || ''}">${esc(t('st_' + w.status) || w.status)}</span> <span class="badge ${w.active ? 'good' : ''}">${esc(t(w.active ? 'bbOn' : 'bbOff'))}</span> <span class="muted" dir="ltr">${esc(w.currency)}</span>${w.updated_at ? ` <span class="muted" style="font-size:13px">· ${esc(fmtDate(w.updated_at))}</span>` : ''}</p></div>
         <a class="btn ghost small" href="#/bedbanks">${esc(t('bbBack'))}</a></div>
