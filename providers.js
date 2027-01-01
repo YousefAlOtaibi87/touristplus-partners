@@ -8,7 +8,7 @@ export function installProviders(ctx) {
   Object.assign(STR.ar, {
     navProviders: 'صفحات المزوّدين', pvTitle: 'المزوّدين حسب الخدمة',
     pvSub: 'كل خدمة بصفحتها. الترتيب: المفعّل أول، بعده الموافق، بعده اللي ننتظره. التشغيل والإيقاف يطلع ويختفي من التطبيق على طول.',
-    pvSvc: { transfer: 'توصيل وسائق', activities: 'أنشطة وجولات', disney: 'ديزني', matches: 'مباريات', cars: 'سيارات', trains: 'قطارات', ski: 'تزلج', cruise: 'كروز' },
+    pvSvc: { transfer: 'توصيل وسائق', activities: 'أنشطة وجولات', disney: 'ديزني', matches: 'مباريات', cars: 'سيارات', trains: 'قطارات', ski: 'تزلج', cruise: 'كروز', hotels: 'فنادق مباشرة' },
     pvCols: ['المزوّد', '', 'الحالة', 'بالتطبيق', 'العملة', 'العمولة / الهامش', 'الدول والمدن', 'طريقة الحجز', 'الدفع لهم', 'سياسة الإلغاء', 'التواصل', 'آخر تحديث'],
     st_pending: 'ما قدّمنا', st_applied: 'قدّمنا ننتظر الرد', st_approved: 'تمت الموافقة', st_rejected: 'مرفوض', st_cancelled: 'ملغاة',
     pvOn: 'مفعّل', pvOff: 'موقوف', pvEdit: 'تعديل', pvBack: 'رجوع', pvSave: 'حفظ', pvSaved: 'انحفظ', pvNone: 'ما في مزوّدين بهالخدمة.',
@@ -28,7 +28,7 @@ export function installProviders(ctx) {
   Object.assign(STR.en, {
     navProviders: 'Provider pages', pvTitle: 'Providers by service',
     pvSub: 'One page per service. Order: live first, then approved, then waiting. On/off shows or hides it in the app straight away.',
-    pvSvc: { transfer: 'Transfers & chauffeur', activities: 'Activities & tours', disney: 'Disney', matches: 'Matches', cars: 'Cars', trains: 'Trains', ski: 'Ski', cruise: 'Cruises' },
+    pvSvc: { transfer: 'Transfers & chauffeur', activities: 'Activities & tours', disney: 'Disney', matches: 'Matches', cars: 'Cars', trains: 'Trains', ski: 'Ski', cruise: 'Cruises', hotels: 'Direct hotels' },
     pvCols: ['Provider', '', 'Status', 'In app', 'Currency', 'Commission / margin', 'Countries & cities', 'Booking method', 'How we pay them', 'Cancellation', 'Contact', 'Last update'],
     st_pending: 'Not applied', st_applied: 'Applied, waiting', st_approved: 'Approved', st_rejected: 'Rejected', st_cancelled: 'Cancelled',
     pvOn: 'On', pvOff: 'Off', pvEdit: 'Edit', pvBack: 'Back', pvSave: 'Save', pvSaved: 'Saved', pvNone: 'No providers for this service.',
@@ -45,7 +45,7 @@ export function installProviders(ctx) {
     pvWarnOn: 'Make sure the provider has a price and a booking method — travelers will see it straight away. Continue?',
     pvLinkReq: 'Add the affiliate link before switching it on.', pvBad: 'Check the details', pvBadEmail: 'One of the e-mails is not valid.', pvShowClosed: 'Show rejected and cancelled',
   });
-  const SERVICES = ['transfer', 'activities', 'disney', 'matches', 'cars', 'trains', 'ski', 'cruise'];
+  const SERVICES = ['transfer', 'activities', 'disney', 'matches', 'cars', 'trains', 'ski', 'cruise', 'hotels'];
   const ST = ['pending', 'applied', 'approved', 'rejected', 'cancelled'];
   const TONE = { approved: 'good', rejected: 'bad', cancelled: 'bad', applied: 'accent', pending: '' };
   const METHODS = ['', 'api', 'email', 'manual', 'affiliate'];
