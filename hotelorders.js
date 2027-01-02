@@ -17,7 +17,7 @@ export function installHotelOrders(ctx) {
     hoDone: 'تم', hoRefunded: 'رجع المبلغ للمسافر: {n}', hoRefundFail: 'انسجل بس المبلغ ما رجع. رجّعه يدوي من MyFatoorah.', hoBad: 'حالة الحجز تغيّرت. حدّث الصفحة.', hoFail: 'ما تم الطلب، جرّب مرة ثانية.',
     hoNights: '{n} ليالي · {r} غرف · {g} أشخاص', hoBoard_half_board: 'نصف إقامة', hoBoard_full_board: 'إقامة كاملة',
     bkTitle: 'حجوزات بنوك الغرف', bkSub: 'للإدارة بس: اسم البنك والصافي وأسعار البنوك الثانية ما تطلع للمسافر. الربح = سعر المسافر − الصافي بالدينار (قبل رسوم الدفع).',
-    bkCols: ['الحجز', 'الفندق', 'البنك', 'رقم الحجز عند البنك', 'الصافي', 'سعر المسافر', 'الربح', 'أسعار البنوك الثانية وقت الحجز', 'الحالة'],
+    bkCols: ['الحجز', 'الفندق', 'البنك', 'رقم الحجز عند البنك', 'الصافي', 'سعر المسافر', 'الربح', 'أسعار البنوك الثانية وقت الحجز', 'التأكيد عند البنك', 'الحالة'],
     bkNone: 'ما في حجوزات من بنوك الغرف بعد.', bkErr: 'ما قدرنا نحمّل حجوزات البنوك. حدّث الصفحة.', bkOnlyOne: 'ما في بنك ثاني', bkNights: '{n} ليالي',
     bs_pending_payment: 'بانتظار الدفع', bs_paid: 'مدفوع', bs_booking: 'جاري الحجز عند البنك', bs_confirmed: 'مؤكد', bs_book_failed: 'فشل الحجز',
     bs_cancel_requested: 'طلب إلغاء', bs_cancelled: 'ملغي', bs_refunded: 'تم الاسترجاع', bs_expired: 'انتهت المهلة',
@@ -38,7 +38,7 @@ export function installHotelOrders(ctx) {
     hoDone: 'Done', hoRefunded: 'Refunded to the traveler: {n}', hoRefundFail: 'Recorded, but the refund failed. Refund it manually in MyFatoorah.', hoBad: 'The booking status has changed. Refresh the page.', hoFail: 'The request failed. Try again.',
     hoNights: '{n} nights · {r} rooms · {g} guests', hoBoard_half_board: 'Half board', hoBoard_full_board: 'Full board',
     bkTitle: 'Bed-bank bookings', bkSub: 'Admin only: the bank name, net price and other banks\' prices are never shown to travelers. Profit = traveler price − net in KWD (before payment fees).',
-    bkCols: ['Booking', 'Hotel', 'Bank', 'Bank booking no.', 'Net', 'Traveler price', 'Profit', 'Other banks at booking time', 'Status'],
+    bkCols: ['Booking', 'Hotel', 'Bank', 'Bank booking no.', 'Net', 'Traveler price', 'Profit', 'Other banks at booking time', 'Bank confirmation', 'Status'],
     bcInstant: 'Instant confirmation', bcWaiting: 'Waiting for the bank', bcNot: 'Not confirmed instantly — refund the traveler in full',
     bcCancelled: 'Cancelled at the bank', bcCancelFail: 'Not cancelled at the bank — cancel it yourself', bcRejected: 'The bank rejected it',
     bkNone: 'No bed-bank bookings yet.', bkErr: 'Could not load the bed-bank bookings. Refresh the page.', bkOnlyOne: 'No other bank', bkNights: '{n} nights',
@@ -56,7 +56,7 @@ export function installHotelOrders(ctx) {
   // Confirmation state (row grn_instant_only_0102): we sell instant confirmation only; a booking the bank did not confirm at once
   // was cancelled at the bank by the server service and its traveler gets a full refund.
   const confirmLine = (o) => {
-    const l = (k, tone = '') => `<div class="muted" style="font-size:12px;margin-top:4px${tone ? `;color:var(--${tone})` : ''}">${esc(t(k))}</div>`;
+    const l = (k, tone = '') => `<div class="muted" style="font-size:12px;margin-top:2px${tone ? `;color:var(--${tone})` : ''}">${esc(t(k))}</div>`;
     if (o.status === 'confirmed' || (o.grn_status === 'confirmed' && ['cancel_requested', 'cancelled', 'refunded'].includes(o.status))) return l('bcInstant');
     if (o.status === 'booking') return l('bcWaiting');
     if (o.status !== 'book_failed' && !(o.status === 'refunded' && o.grn_status && o.grn_status !== 'confirmed')) return '';
@@ -84,7 +84,8 @@ export function installHotelOrders(ctx) {
         <td ${num}><b>${esc(kwd(o.price_kwd))}</b></td>
         <td ${num}>${SOLD.includes(o.status) ? esc(kwd(Number(o.price_kwd) - netK)) : '—'}</td>
         <td style="font-size:13px">${others.length ? others.map((x) => `<div><b>${esc(x.bank)}</b>: <span dir="ltr">${esc(kwd(x.net_kwd))}</span></div>`).join('') : `<span class="muted">${esc(t('bkOnlyOne'))}</span>`}</td>
-        <td><span class="badge ${BTONE[o.status] || ''}">${esc(t('bs_' + o.status))}</span>${confirmLine(o)}</td></tr>`;
+        <td style="min-width:170px">${confirmLine(o) || '<span class="muted">—</span>'}</td>
+        <td><span class="badge ${BTONE[o.status] || ''}">${esc(t('bs_' + o.status))}</span></td></tr>`;
     };
     return `${head}<div class="tbl-wrap"><table><thead><tr>${t('bkCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
   }
