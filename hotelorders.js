@@ -21,6 +21,8 @@ export function installHotelOrders(ctx) {
     bkNone: 'ما في حجوزات من بنوك الغرف بعد.', bkErr: 'ما قدرنا نحمّل حجوزات البنوك. حدّث الصفحة.', bkOnlyOne: 'ما في بنك ثاني', bkNights: '{n} ليالي',
     bs_pending_payment: 'بانتظار الدفع', bs_paid: 'مدفوع', bs_booking: 'جاري الحجز عند البنك', bs_confirmed: 'مؤكد', bs_book_failed: 'فشل الحجز',
     bs_cancel_requested: 'طلب إلغاء', bs_cancelled: 'ملغي', bs_refunded: 'تم الاسترجاع', bs_expired: 'انتهت المهلة',
+    bcInstant: 'تأكيد فوري', bcWaiting: 'بانتظار رد البنك', bcNot: 'ما تأكد فوراً — يرجع المبلغ كامل للمسافر',
+    bcCancelled: 'انلغى عند البنك', bcCancelFail: 'ما انلغى عند البنك — ألغِه بنفسك', bcRejected: 'البنك رفض الحجز',
   });
   Object.assign(STR.en, {
     navHotelOrders: 'Hotel bookings', hoTitle: 'Direct hotel bookings',
@@ -37,6 +39,8 @@ export function installHotelOrders(ctx) {
     hoNights: '{n} nights · {r} rooms · {g} guests', hoBoard_half_board: 'Half board', hoBoard_full_board: 'Full board',
     bkTitle: 'Bed-bank bookings', bkSub: 'Admin only: the bank name, net price and other banks\' prices are never shown to travelers. Profit = traveler price − net in KWD (before payment fees).',
     bkCols: ['Booking', 'Hotel', 'Bank', 'Bank booking no.', 'Net', 'Traveler price', 'Profit', 'Other banks at booking time', 'Status'],
+    bcInstant: 'Instant confirmation', bcWaiting: 'Waiting for the bank', bcNot: 'Not confirmed instantly — refund the traveler in full',
+    bcCancelled: 'Cancelled at the bank', bcCancelFail: 'Not cancelled at the bank — cancel it yourself', bcRejected: 'The bank rejected it',
     bkNone: 'No bed-bank bookings yet.', bkErr: 'Could not load the bed-bank bookings. Refresh the page.', bkOnlyOne: 'No other bank', bkNights: '{n} nights',
     bs_pending_payment: 'Awaiting payment', bs_paid: 'Paid', bs_booking: 'Booking with the bank', bs_confirmed: 'Confirmed', bs_book_failed: 'Booking failed',
     bs_cancel_requested: 'Cancel requested', bs_cancelled: 'Cancelled', bs_refunded: 'Refunded', bs_expired: 'Expired',
@@ -49,9 +53,19 @@ export function installHotelOrders(ctx) {
   // Bed-bank bookings (grn_hotel_orders, admin-only RLS). Counted as sold once paid and not cancelled/refunded.
   const SOLD = ['paid', 'booking', 'confirmed', 'cancel_requested'];
   const BTONE = { paid: 'accent', booking: 'accent', confirmed: 'good', book_failed: 'bad', cancel_requested: 'bad', cancelled: 'bad' };
+  // Confirmation state (row grn_instant_only_0102): we sell instant confirmation only; a booking the bank did not confirm at once
+  // was cancelled at the bank by the server service and its traveler gets a full refund.
+  const confirmLine = (o) => {
+    const l = (k, tone = '') => `<div class="muted" style="font-size:12px;margin-top:4px${tone ? `;color:var(--${tone})` : ''}">${esc(t(k))}</div>`;
+    if (o.status === 'confirmed' || (o.grn_status === 'confirmed' && ['cancel_requested', 'cancelled', 'refunded'].includes(o.status))) return l('bcInstant');
+    if (o.status === 'booking') return l('bcWaiting');
+    if (o.status !== 'book_failed' && !(o.status === 'refunded' && o.grn_status && o.grn_status !== 'confirmed')) return '';
+    const bank = ['failed', 'rejected'].includes(o.grn_status) ? l('bcRejected') : o.grn_booking_reference ? l(o.cancelled_at ? 'bcCancelled' : 'bcCancelFail', o.cancelled_at ? '' : 'bad') : '';
+    return bank + (o.status === 'book_failed' ? l('bcNot', 'bad') : '');
+  };
   const missing = (e) => e && (e.code === 'PGRST205' || e.code === '42P01'); // table not created yet = no bookings
   async function bankSection() {
-    const { data, error } = await sb.from('grn_hotel_orders').select('id, created_at, status, hotel_name, check_in, nights, bank, grn_booking_reference, grn_booking_id, net_amount, net_currency, fx_rate, price_kwd, bank_prices, is_test')
+    const { data, error } = await sb.from('grn_hotel_orders').select('id, created_at, status, hotel_name, check_in, nights, bank, grn_booking_reference, grn_booking_id, grn_status, cancelled_at, net_amount, net_currency, fx_rate, price_kwd, bank_prices, is_test')
       .order('created_at', { ascending: false }).limit(500);
     const head = `<h2 style="margin:22px 0 4px">${esc(t('bkTitle'))}</h2><p class="muted" style="margin:0 0 10px;max-width:760px">${esc(t('bkSub'))}</p>`;
     if (error && !missing(error)) return `${head}<p class="notice bad">${esc(t('bkErr'))}</p>`;
@@ -70,7 +84,7 @@ export function installHotelOrders(ctx) {
         <td ${num}><b>${esc(kwd(o.price_kwd))}</b></td>
         <td ${num}>${SOLD.includes(o.status) ? esc(kwd(Number(o.price_kwd) - netK)) : '—'}</td>
         <td style="font-size:13px">${others.length ? others.map((x) => `<div><b>${esc(x.bank)}</b>: <span dir="ltr">${esc(kwd(x.net_kwd))}</span></div>`).join('') : `<span class="muted">${esc(t('bkOnlyOne'))}</span>`}</td>
-        <td><span class="badge ${BTONE[o.status] || ''}">${esc(t('bs_' + o.status))}</span></td></tr>`;
+        <td><span class="badge ${BTONE[o.status] || ''}">${esc(t('bs_' + o.status))}</span>${confirmLine(o)}</td></tr>`;
     };
     return `${head}<div class="tbl-wrap"><table><thead><tr>${t('bkCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
   }
