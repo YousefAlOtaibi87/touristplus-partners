@@ -17,6 +17,7 @@ export function installBedbanks(ctx) {
     bk_topup: 'شحن', bk_booking_debit: 'خصم حجز', bk_refund: 'استرجاع', bk_adjustment: 'تعديل',
     bs_manual: 'يدوي', bs_api: 'API', bbEdit: 'تعديل البيانات', bbBack: 'رجوع',
     bbSaved: 'انحفظ', bbErr: 'ما انحفظ: {e}', bbBad: 'تأكد من البيانات',
+    bbSales: 'مبيعات كل بنك', bbSalesSub: 'الحجوزات المدفوعة اللي ما انلغت. الربح = سعر المسافر − الصافي بالدينار (قبل رسوم الدفع).', bbSalesCols: ['البنك', 'عدد الحجوزات', 'المبيعات', 'الربح'],
   });
   Object.assign(STR.en, {
     navBedbanks: 'Bed banks', bbEditBtn: 'Edit', bbTitle: 'Bed banks',
@@ -32,6 +33,7 @@ export function installBedbanks(ctx) {
     bk_topup: 'Top-up', bk_booking_debit: 'Booking debit', bk_refund: 'Refund', bk_adjustment: 'Adjustment',
     bs_manual: 'Manual', bs_api: 'API', bbEdit: 'Edit details', bbBack: 'Back',
     bbSaved: 'Saved', bbErr: 'Not saved: {e}', bbBad: 'Check the details',
+    bbSales: 'Sales per bank', bbSalesSub: 'Paid bookings that were not cancelled. Profit = traveler price − net in KWD (before payment fees).', bbSalesCols: ['Bank', 'Bookings', 'Sales', 'Profit'],
   });
   const CURS = ['EUR', 'USD', 'GBP', 'AED', 'KWD', 'SAR', 'CHF'];
   const KINDS = ['topup', 'booking_debit', 'refund', 'adjustment'];
@@ -42,9 +44,28 @@ export function installBedbanks(ctx) {
   const field = (id, label, attrs = '') => `<label class="f">${esc(label)}<input id="${id}" ${attrs}></label>`;
   const fail = (e) => toast(t('bbErr').replace('{e}', e?.message || ''));
 
+  // Bookings, sales and profit per bank, from the bed-bank orders table (admin-only RLS). A missing table = zeros.
+  const kwd = (n) => `${Number(n || 0).toFixed(3)} KWD`;
+  function salesHtml(wallets, orders) {
+    const by = new Map(wallets.map((w) => [w.name, { n: 0, sales: 0, profit: 0 }]));
+    for (const o of orders) {
+      const k = o.bank || 'GRN Connect', s = by.get(k) || { n: 0, sales: 0, profit: 0 };
+      s.n += 1; s.sales += Number(o.price_kwd); s.profit += Number(o.price_kwd) - Number(o.net_amount) * Number(o.fx_rate); by.set(k, s);
+    }
+    if (!by.size) return '';
+    const num = 'dir="ltr" style="text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums"';
+    const C = t('bbSalesCols');
+    return `<h2 style="margin:18px 0 4px">${esc(t('bbSales'))}</h2><p class="muted" style="margin:0 0 10px">${esc(t('bbSalesSub'))}</p>
+      <div class="tbl-wrap"><table><thead><tr>${C.map((c, i) => `<th style="text-align:${i ? 'center' : 'start'}">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+      ${[...by.entries()].map(([name, s]) => `<tr><td style="font-weight:800">${esc(name)}</td><td ${num}>${s.n}</td><td ${num}>${esc(kwd(s.sales))}</td><td ${num}><b>${esc(kwd(s.profit))}</b></td></tr>`).join('')}</tbody></table></div>`;
+  }
+
   async function viewBedbanks(id) {
     if (id) return viewWallet(id);
-    const { data, error } = await sb.from('bedbank_wallet_balances').select('*').order('name');
+    const [{ data, error }, { data: ord, error: oe }] = await Promise.all([
+      sb.from('bedbank_wallet_balances').select('*').order('name'),
+      sb.from('grn_hotel_orders').select('bank, status, price_kwd, net_amount, fx_rate').in('status', ['paid', 'booking', 'confirmed', 'cancel_requested']).limit(5000),
+    ]);
     if (error) return shell('bedbanks', `<div class="top"><h1>${esc(t('bbTitle'))}</h1></div><p class="notice bad">${esc(t('errGeneric'))}</p>`);
     const rows = data || [], low = rows.filter((w) => w.active && w.low);
     const C = t('bbCols'), num = 'dir="ltr" style="text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums"';
@@ -67,6 +88,7 @@ export function installBedbanks(ctx) {
     shell('bedbanks', `<div class="top"><div><h1>${esc(t('bbTitle'))}</h1><p class="muted" style="margin:4px 0 0">${esc(t('bbSub'))}</p></div></div>
       ${low.length ? `<p class="notice bad" role="alert">⚠️ ${esc(t('bbLowBanner').replace('{n}', low.length))}: ${low.map((w) => esc(w.name)).join('، ')}</p>` : ''}
       <div style="margin-top:12px">${rows.length ? `<div class="tbl-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` : `<div class="card"><p class="muted" style="margin:0">${esc(t('bbNone'))}</p></div>`}</div>
+      ${salesHtml(rows, oe ? [] : ord || [])}
       <h2 style="margin:18px 0 10px">${esc(t('bbAdd'))}</h2>
       <form id="bb-new" data-keep class="card" style="display:flex;flex-direction:column;gap:12px;max-width:560px" novalidate>
         ${field('bb-name', t('bbName'), 'required maxlength="120"')}
