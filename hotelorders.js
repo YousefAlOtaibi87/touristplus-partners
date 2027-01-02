@@ -16,6 +16,11 @@ export function installHotelOrders(ctx) {
     hoNeedRef: 'رقم التأكيد مطلوب.', hoNeedReason: 'السبب مطلوب.', hoBadAmount: 'اكتب مبلغ أكبر من صفر وما يزيد عن المدفوع.',
     hoDone: 'تم', hoRefunded: 'رجع المبلغ للمسافر: {n}', hoRefundFail: 'انسجل بس المبلغ ما رجع. رجّعه يدوي من MyFatoorah.', hoBad: 'حالة الحجز تغيّرت. حدّث الصفحة.', hoFail: 'ما تم الطلب، جرّب مرة ثانية.',
     hoNights: '{n} ليالي · {r} غرف · {g} أشخاص', hoBoard_half_board: 'نصف إقامة', hoBoard_full_board: 'إقامة كاملة',
+    bkTitle: 'حجوزات بنوك الغرف', bkSub: 'للإدارة بس: اسم البنك والصافي وأسعار البنوك الثانية ما تطلع للمسافر. الربح = سعر المسافر − الصافي بالدينار (قبل رسوم الدفع).',
+    bkCols: ['الحجز', 'الفندق', 'البنك', 'رقم الحجز عند البنك', 'الصافي', 'سعر المسافر', 'الربح', 'أسعار البنوك الثانية وقت الحجز', 'الحالة'],
+    bkNone: 'ما في حجوزات من بنوك الغرف بعد.', bkErr: 'ما قدرنا نحمّل حجوزات البنوك. حدّث الصفحة.', bkOnlyOne: 'ما في بنك ثاني', bkNights: '{n} ليالي',
+    bs_pending_payment: 'بانتظار الدفع', bs_paid: 'مدفوع', bs_booking: 'جاري الحجز عند البنك', bs_confirmed: 'مؤكد', bs_book_failed: 'فشل الحجز',
+    bs_cancel_requested: 'طلب إلغاء', bs_cancelled: 'ملغي', bs_refunded: 'تم الاسترجاع', bs_expired: 'انتهت المهلة',
   });
   Object.assign(STR.en, {
     navHotelOrders: 'Hotel bookings', hoTitle: 'Direct hotel bookings',
@@ -30,16 +35,50 @@ export function installHotelOrders(ctx) {
     hoNeedRef: 'The confirmation number is required.', hoNeedReason: 'A reason is required.', hoBadAmount: 'Enter an amount above zero and no more than what was paid.',
     hoDone: 'Done', hoRefunded: 'Refunded to the traveler: {n}', hoRefundFail: 'Recorded, but the refund failed. Refund it manually in MyFatoorah.', hoBad: 'The booking status has changed. Refresh the page.', hoFail: 'The request failed. Try again.',
     hoNights: '{n} nights · {r} rooms · {g} guests', hoBoard_half_board: 'Half board', hoBoard_full_board: 'Full board',
+    bkTitle: 'Bed-bank bookings', bkSub: 'Admin only: the bank name, net price and other banks\' prices are never shown to travelers. Profit = traveler price − net in KWD (before payment fees).',
+    bkCols: ['Booking', 'Hotel', 'Bank', 'Bank booking no.', 'Net', 'Traveler price', 'Profit', 'Other banks at booking time', 'Status'],
+    bkNone: 'No bed-bank bookings yet.', bkErr: 'Could not load the bed-bank bookings. Refresh the page.', bkOnlyOne: 'No other bank', bkNights: '{n} nights',
+    bs_pending_payment: 'Awaiting payment', bs_paid: 'Paid', bs_booking: 'Booking with the bank', bs_confirmed: 'Confirmed', bs_book_failed: 'Booking failed',
+    bs_cancel_requested: 'Cancel requested', bs_cancelled: 'Cancelled', bs_refunded: 'Refunded', bs_expired: 'Expired',
   });
 
   const kwd = (n) => `${Number(n).toFixed(3)} ${state.lang === 'ar' ? 'د.ك' : 'KWD'}`;
   const fmtDay = (d) => new Date(`${d}T00:00:00`).toLocaleDateString(state.lang === 'ar' ? 'ar-KW' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const TONE = { awaiting_supplier: 'accent', confirmed: 'good', declined: 'bad', cancelled: 'bad' };
 
+  // Bed-bank bookings (grn_hotel_orders, admin-only RLS). Counted as sold once paid and not cancelled/refunded.
+  const SOLD = ['paid', 'booking', 'confirmed', 'cancel_requested'];
+  const BTONE = { paid: 'accent', booking: 'accent', confirmed: 'good', book_failed: 'bad', cancel_requested: 'bad', cancelled: 'bad' };
+  const missing = (e) => e && (e.code === 'PGRST205' || e.code === '42P01'); // table not created yet = no bookings
+  async function bankSection() {
+    const { data, error } = await sb.from('grn_hotel_orders').select('id, created_at, status, hotel_name, check_in, nights, bank, grn_booking_reference, grn_booking_id, net_amount, net_currency, fx_rate, price_kwd, bank_prices, is_test')
+      .order('created_at', { ascending: false }).limit(500);
+    const head = `<h2 style="margin:22px 0 4px">${esc(t('bkTitle'))}</h2><p class="muted" style="margin:0 0 10px;max-width:760px">${esc(t('bkSub'))}</p>`;
+    if (error && !missing(error)) return `${head}<p class="notice bad">${esc(t('bkErr'))}</p>`;
+    const rows = error ? [] : data || [];
+    if (!rows.length) return `${head}<p class="muted">${esc(t('bkNone'))}</p>`;
+    const num = 'style="white-space:nowrap;font-variant-numeric:tabular-nums"';
+    const row = (o) => {
+      const netK = Number(o.net_amount) * Number(o.fx_rate), bank = o.bank || 'GRN Connect';
+      const others = (Array.isArray(o.bank_prices) ? o.bank_prices : []).filter((x) => x && x.bank !== bank);
+      return `<tr>
+        <td style="white-space:nowrap"><b dir="ltr">${esc(String(o.id).slice(0, 8).toUpperCase())}</b>${o.is_test ? ` <span class="badge">${esc(t('hoTest'))}</span>` : ''}<div class="muted" style="font-size:12px">${esc(fmtDate(o.created_at))}</div></td>
+        <td><b>${esc(o.hotel_name || '—')}</b><div class="muted" style="font-size:12px">${esc(fmtDay(o.check_in))} · ${esc(t('bkNights', { n: o.nights }))}</div></td>
+        <td style="white-space:nowrap"><b>${esc(bank)}</b></td>
+        <td dir="ltr" style="white-space:nowrap">${esc(o.grn_booking_reference || o.grn_booking_id || '—')}</td>
+        <td ${num}><span dir="ltr">${esc(o.net_currency)} ${Number(o.net_amount).toFixed(2)}</span><div class="muted" style="font-size:12px">${esc(kwd(netK))}</div></td>
+        <td ${num}><b>${esc(kwd(o.price_kwd))}</b></td>
+        <td ${num}>${SOLD.includes(o.status) ? esc(kwd(Number(o.price_kwd) - netK)) : '—'}</td>
+        <td style="font-size:13px">${others.length ? others.map((x) => `<div><b>${esc(x.bank)}</b>: <span dir="ltr">${esc(kwd(x.net_kwd))}</span></div>`).join('') : `<span class="muted">${esc(t('bkOnlyOne'))}</span>`}</td>
+        <td><span class="badge ${BTONE[o.status] || ''}">${esc(t('bs_' + o.status))}</span></td></tr>`;
+    };
+    return `${head}<div class="tbl-wrap"><table><thead><tr>${t('bkCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
+  }
+
   async function viewHotelOrders() {
-    const { data, error } = await sb.rpc('admin_hotel_orders');
+    const [{ data, error }, bankHtml] = await Promise.all([sb.rpc('admin_hotel_orders'), bankSection()]);
     const head = `<div class="top"><div><h1>${esc(t('hoTitle'))}</h1><p class="muted" style="margin:4px 0 0;max-width:760px">${esc(t('hoSub'))}</p></div></div>`;
-    if (error) return shell('hotelorders', `${head}<p class="notice bad">${esc(t('hoErr'))}</p>`);
+    if (error) return shell('hotelorders', `${head}<p class="notice bad">${esc(t('hoErr'))}</p>${bankHtml}`);
     const orders = data || [];
     const btn = (act, o, label, kind = 'ghost') => `<button class="btn ${kind} small" type="button" data-ho="${act}" data-id="${esc(o.id)}">${esc(t(label))}</button>`;
     const row = (o) => {
@@ -61,7 +100,7 @@ export function installHotelOrders(ctx) {
     };
     shell('hotelorders', `${head}${orders.length
       ? `<div class="tbl-wrap"><table><thead><tr>${t('hoCols').map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${orders.map(row).join('')}</tbody></table></div>`
-      : `<p class="muted">${esc(t('hoNone'))}</p>`}`);
+      : `<p class="muted">${esc(t('hoNone'))}</p>`}${bankHtml}`);
 
     const all = [...document.querySelectorAll('[data-ho]')];
     all.forEach((b) => (b.onclick = async () => {
